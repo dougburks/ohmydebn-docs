@@ -15,7 +15,8 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 - In Cinnamon's Wayland session, the theme and background pickers (`Ctrl + Super + T` and `Ctrl + Super + B`) now open. Before, they never appeared, and each press left one more running in the background at full speed.
 - In Cinnamon's Wayland session, the window switcher (`Ctrl + Alt + Tab`) now opens and lists all your windows. Before, it didn't open at all.
 - In Cinnamon's Wayland session, an update that brings a new version of gTile now reloads it in place. Changes that need Cinnamon itself restarted ask you to log out and back in instead, since Cinnamon can't restart there without ending your session.
-- In Cinnamon's Wayland session, System > Relaunch in the OhMyDebn menu and switching to an Aether theme no longer try to restart Cinnamon either. Relaunch asks you to log out and back in instead, and window borders take a new Aether theme's colors at your next login.
+- In Cinnamon's Wayland session, System > Relaunch in the OhMyDebn menu no longer tries to restart Cinnamon either. It asks you to log out and back in instead.
+- Applying a theme from Aether now updates window title bars right away, as picking a theme from the theme picker does. Before, Cinnamon restarted each time to apply them.
 - On newer systems such as Linux Mint 27, the theme intro, the update window and the speed tests no longer print a deprecation warning when they start.
 
 ## 4.17.0
