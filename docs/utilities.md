@@ -42,7 +42,7 @@ velo counts only its own test traffic, while the Network Speed Test above counts
 
 Open the OhMyDebn menu and choose Trigger > Capture:
 
-- `Screenshot` - capture a region, a window, or the whole display (the [Capture hotkeys](hotkeys.md#capture) do the same without the menu)
+- `Screenshot` - capture a region, a window, or the whole display (the [Capture hotkeys](hotkeys.md#capture) do the same without the menu). In Cinnamon's Wayland session, Window asks you to click the window you want, and saves it to your Pictures folder.
 - `Screenrecord` - start or stop Cinnamon's built-in screen recorder, or launch [SimpleScreenRecorder](https://www.maartenbaert.be/simplescreenrecorder/) for more control; SimpleScreenRecorder installs itself the first time you pick it
 - `Color` - pick a color from anywhere on screen with gcolor3
 
