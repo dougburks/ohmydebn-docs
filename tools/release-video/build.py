@@ -2,11 +2,12 @@
 """Builds a release's social media video from the raw clips record.sh made:
 1920x1080, 30 fps, H.264 with a silent AAC track. Every frame is drawn
 with PIL (title cards, captions, pans over the docs screenshots, the
-recordings, theme backgrounds) and piped to ffmpeg.
+recordings and, in some releases, theme backgrounds) and piped to ffmpeg.
 
 Each release edits this for its own New and Improvements items: VERSION,
-the scenes between scene_new and scene_fixes, FIXES and UPDATED, and the
-segment lists cut to its recordings. This is 4.16.0's, and git history
+the scenes between scene_new and scene_fixes, FIXES and UPDATED (empty
+when no component was updated), and the segment lists cut to its
+recordings. This is 4.17.0's, and git history
 keeps each release's from then on.
 
 Usage: build.py <work dir> <output.mp4>
@@ -17,7 +18,7 @@ import subprocess
 import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-VERSION = "4.16"  # as the title cards show it
+VERSION = "4.17"  # as the title cards show it
 W, H, FPS = 1920, 1080, 30
 # This repo's own screenshots, for the opening pans.
 IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "images")
@@ -257,12 +258,12 @@ def scene_new(t, dur):
     return img
 
 
-MENU_SEGS = [(0.3, 6.3, 1.0)]
-# The three unlock dialogs, without the blank screen between them: the
-# first keeps the locked, blank screen just before it opens.
-LOCK_SEGS = [(2.0, 6.6, 1.0), (7.85, 11.5, 1.0), (13.1, 17.6, 1.0)]
-THEME_AT = [0.0, 4.6, 4.6 + 3.65]
-THEME_NAMES = ["OhMyDebn", "Retro 82", "Jade Horse"]
+# Cut to record.sh's sleeps: the list opening, "screenshot" typed and
+# held, then "workspace". HOTKEY_CAPTION_AT is when, in the cut clip, the
+# second search starts and the caption changes with it.
+HOTKEY_SEGS = [(0.5, 12.6, 1.0)]
+HOTKEY_CAPTION_AT = 6.5
+MENU_SEGS = [(0.4, 6.6, 1.0)]
 
 
 def zoom(img, z, fx=0.5, fy=0.5):
@@ -275,88 +276,56 @@ def zoom(img, z, fx=0.5, fy=0.5):
     return img.resize((W, H), Image.BICUBIC, box=(x, y, x + cw, y + ch))
 
 
+# The whole list first, then closer to its top rows once a search has
+# cut it down (typing starts 2.4 s into the cut clip). Kept above the
+# caption: at 1.6 the filtered rows end well before it.
+HOTKEY_ZOOM_FROM = (1.15, 0.5, 0.5)  # zoom, focus x, focus y
+HOTKEY_ZOOM_TO = (1.6, 0.5, 0.28)
+
+
+def scene_hotkeys(t, dur):
+    k = ease((t - 2.0) / 0.9)
+    z, fx, fy = (a + (b - a) * k for a, b in zip(HOTKEY_ZOOM_FROM, HOTKEY_ZOOM_TO))
+    img = zoom(HOTKEYS.at(t), z, fx, fy)
+    if t < HOTKEY_CAPTION_AT:
+        caption(img, t, HOTKEY_CAPTION_AT, "New:", "Every hotkey that works on your desktop, in one list",
+                keys=["Super", "K"], accent=CYAN)
+    else:
+        caption(img, t - HOTKEY_CAPTION_AT, dur - HOTKEY_CAPTION_AT, "Type to find any hotkey",
+                "Yours included. Enter runs OhMyDebn's and your own.", accent=VIOLET)
+    return img
+
+
+MENU_ZOOM = (1.6, 0.5, 0.27)
+
+
 def scene_menu(t, dur):
     # The menu is small on a 2540-wide screen: closer, around it.
-    z = 1.6 + 0.5 * ease(t / 1.6)
-    img = zoom(MENU.at(t), z, 0.5, 0.27)
-    caption(img, t, dur, "New: XScreenSaver lock screen", "OhMyDebn menu > Appearance > Lock Screen",
-            accent=CYAN)
-    return img
-
-
-def scene_lock(t, dur):
-    img = zoom(LOCK.at(t), 2.0, 0.5, 0.5)
-    i = max(k for k, at in enumerate(THEME_AT) if t >= at)
-    end = THEME_AT[i + 1] if i + 1 < len(THEME_AT) else dur
-    if i == 0:
-        caption(img, t, end, "A hardened screen locker", "Same lock settings and hotkeys", accent=VIOLET)
-    else:
-        caption(img, t - THEME_AT[i], end - THEME_AT[i], "Takes your theme's colors", THEME_NAMES[i],
-                accent=VIOLET)
-    return img
-
-
-BACKGROUNDS = [("ethereal/backgrounds/3-roadster-starlight.webp", "Ethereal"),
-               ("hackerman/backgrounds/2-geometric.webp", "Hackerman")]
-_bgs = {}
-
-
-def background(path, w, h):
-    if path not in _bgs:
-        im = Image.open(os.path.join(THEMES, path)).convert("RGB")
-        s = max(w / im.width, h / im.height)
-        im = im.resize((math.ceil(im.width * s), math.ceil(im.height * s)), Image.LANCZOS)
-        x, y = (im.width - w) // 2, (im.height - h) // 2
-        _bgs[path] = im.crop((x, y, x + w, y + h)).convert("RGBA")
-    return _bgs[path]
-
-
-def scene_backgrounds(t, dur):
-    img = BACKDROP.copy().convert("RGBA")
-    gap, tw, th = 40, 860, 560
-    gx = (W - (2 * tw + gap)) // 2
-    gy = 150
-    z = 1 + 0.03 * ease(t / dur)
-    for i, (path, name) in enumerate(BACKGROUNDS):
-        p = ease_out((t - 0.2 * i) / 0.6)
-        if p <= 0:
-            continue
-        sw, sh = int(tw * (0.88 + 0.12 * p) * z), int(th * (0.88 + 0.12 * p) * z)
-        im = background(path, tw, th).resize((sw, sh), Image.BILINEAR)
-        m = Image.new("L", (sw, sh), 0)
-        ImageDraw.Draw(m).rounded_rectangle([0, 0, sw - 1, sh - 1], 18, fill=int(255 * p))
-        im.putalpha(m)
-        x = gx + i * (tw + gap) + (tw - sw) // 2
-        img.alpha_composite(im, (x, gy + (th - sh) // 2))
-        layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        d = ImageDraw.Draw(layer)
-        f = font(BOLD, 40)
-        nw = d.textlength(name, font=f)
-        d.text((gx + i * (tw + gap) + (tw - nw) / 2, 50), name, font=f, fill=TEXT + (int(255 * p),))
-        img.alpha_composite(layer)
-    caption(img, t - 0.8, dur - 0.8, "Themes updated to Omarchy 4.5's final release",
-            "Two backgrounds, touched up", accent=VIOLET)
+    z, fx, fy = MENU_ZOOM
+    img = zoom(MENU.at(t), z + 0.4 * ease(t / 1.6), fx, fy)
+    caption(img, t, dur, "Also in the OhMyDebn menu", "Learn > Keybindings", accent=CYAN)
     return img
 
 
 FIXES = [
-    ("SO-CRATES opens in your browser by itself", CYAN),
-    ("Docker and Tailscale fixed on MX Linux and LCOS", EMERALD),
-    ("SSH and Remote Desktop servers: firewall notes, and status on Devuan and LCOS", EMERALD),
+    ("Firewall examples now use your own network", CYAN),
+    ("Apps a distro can't run now say so, instead of failing", EMERALD),
+    ("Firefox installs on Linux Mint and Pop!_OS", EMERALD),
+    ("Chromium installs on desktops in other languages", EMERALD),
 ]
-UPDATED = "OpenCode 2.2.6  ·  Codex 0.167  ·  Crush 0.100  ·  Oh My Pi 18.18  ·  SO-CRATES 5.3  ·  fastfetch 2.71"
+UPDATED = ""
 
 
 def scene_fixes(t, dur):
     img = BACKDROP.copy().convert("RGBA")
-    text_center(img, 170, "Plus fixes and updates", font(BOLD, 96), TEXT, clamp(t / 0.4),
+    text_center(img, 170, "Plus improvements and fixes" if not UPDATED else "Plus fixes and updates", font(BOLD, 96), TEXT, clamp(t / 0.4),
                 int((1 - ease_out(t / 0.5)) * 24))
     layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     f = font(REG, 42)
     rows = [d.textlength(line, font=f) for line, _ in FIXES]
     x0 = (W - max(rows) - 48) / 2
-    y = 380
+    y = 380 if UPDATED else 420
     for i, (line, accent) in enumerate(FIXES):
         p = ease_out((t - 0.4 - 0.25 * i) / 0.4)
         if p > 0:
@@ -366,9 +335,10 @@ def scene_fixes(t, dur):
             d.text((x0 + 48, yy), line, font=f, fill=TEXT + (a,))
         y += 92
     img.alpha_composite(layer)
-    p = clamp((t - 1.4) / 0.5)
-    text_center(img, 760, "Updated", font(BOLD, 40), CYAN, p)
-    text_center(img, 830, UPDATED, font(REG, 36), DIM, p)
+    if UPDATED:
+        p = clamp((t - 1.4) / 0.5)
+        text_center(img, 760, "Updated", font(BOLD, 40), CYAN, p)
+        text_center(img, 830, UPDATED, font(REG, 36), DIM, p)
     return img
 
 
@@ -401,16 +371,15 @@ if __name__ == "__main__":
 
     BACKDROP = backdrop()
     LOGO = logo(600)
+    HOTKEYS = Clip(os.path.join(RAW, "hotkeys.mp4"), HOTKEY_SEGS)
     MENU = Clip(os.path.join(RAW, "menu.mp4"), MENU_SEGS)
-    LOCK = Clip(os.path.join(RAW, "lock.mp4"), LOCK_SEGS)
 
     scenes = [
         (scene_intro, 3.6),
         (scene_what, 8.4),
         (scene_new, 2.2),
+        (scene_hotkeys, HOTKEYS.length),
         (scene_menu, MENU.length),
-        (scene_lock, LOCK.length),
-        (scene_backgrounds, 5.0),
         (scene_fixes, 6.0),
         (scene_outro, 4.6),
     ]
