@@ -11,6 +11,7 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 ### Fixes
 
 - After an upgrade that brings a newer Alacritty, such as Linux Mint 22 to Mint 27, terminal windows no longer warn that `import` and `shell` are deprecated: updating OhMyDebn converts your terminal settings, keeping a copy of the old ones. The doctor points out settings that still need converting.
+- In Cinnamon's Wayland session, OhMyDebn's terminal windows now have a title bar in your theme, like your other apps. Before, they had a plain grey one.
 - In Cinnamon's Wayland session, the theme and background pickers (`Ctrl + Super + T` and `Ctrl + Super + B`) now open. Before, they never appeared, and each press left one more running in the background at full speed.
 - On newer systems such as Linux Mint 27, the theme intro, the update window and the speed tests no longer print a deprecation warning when they start.
 
