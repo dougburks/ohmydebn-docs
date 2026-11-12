@@ -1,6 +1,6 @@
 ## Choosing a base distro
 
-OhMyDebn installs on top of an existing Debian-based distro: Debian 13, or a supported derivative like Linux Mint 22, Linux Mint Debian Edition (LMDE) 7, Kali Linux (Rolling), Parrot OS 7, Ubuntu 24.04/26.04, Pop!_OS 24.04, Zorin OS 18, Devuan 6 (Excalibur), LCOS, MX Linux 25, or Raspberry Pi OS. If you already have a favorite, start there - see the sections below for any distro-specific notes.
+OhMyDebn installs on top of an existing Debian-based distro: Debian 13, or a supported derivative like Linux Mint 22/27, Linux Mint Debian Edition (LMDE) 7, Kali Linux (Rolling), Parrot OS 7, Ubuntu 24.04/26.04, Pop!_OS 24.04, Zorin OS 18, Devuan 6 (Excalibur), LCOS, MX Linux 25, or Raspberry Pi OS. If you already have a favorite, start there - see the sections below for any distro-specific notes.
 
 If you don't have a favorite, we recommend [Linux Mint Cinnamon Edition](https://linuxmint.com/download.php) on x86_64 hardware. Mint develops the Cinnamon desktop, so it ships a newer version of Cinnamon than Debian 13 does, and it adds a friendly installer, a driver manager, and multimedia codecs out of the box. Linux Mint is only available for x86_64, so on ARM hardware start with [Debian 13](#debian-13-live-cinnamon) or [Raspberry Pi OS](#raspberry-pi-os) instead.
 
@@ -21,6 +21,8 @@ bash install.sh
 ```
 
 Our installer will detect Mint and continue on with OhMyDebn installation. It will also disable a few Mint-specific autostart apps (Update Manager, System Reports, Welcome Screen, Warpinator, and Sticky Notes) that either duplicate something OhMyDebn already provides (Warpinator vs. our LocalSend integration) or just add unrequested noise on first login - you can always re-enable any of them from Cinnamon's Startup Applications settings.
+
+Linux Mint 22 and Linux Mint 27 are both supported. If you upgrade an OhMyDebn system from Mint 22 to Mint 27, run `ohmydebn-update` afterwards: Mint 27 ships a newer Alacritty, and the update converts your terminal settings to match it (keeping a copy of the old file next to it), so terminal windows don't warn about outdated settings.
 
 ## Installation Options
 

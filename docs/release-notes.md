@@ -2,6 +2,18 @@ This page lists what's new in each OhMyDebn release, newest first. To get the la
 
 Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks/ohmydebn/releases).
 
+## 4.18.0
+
+### Supported distros
+
+- Linux Mint 27. A Mint 22 system with OhMyDebn that you upgrade to Mint 27 keeps working too: see the [installation notes](installation.md#installation-with-linux-mint-cinnamon).
+
+### Fixes
+
+- After an upgrade that brings a newer Alacritty, such as Linux Mint 22 to Mint 27, terminal windows no longer warn that `import` and `shell` are deprecated: updating OhMyDebn converts your terminal settings, keeping a copy of the old ones. The doctor points out settings that still need converting.
+- In Cinnamon's Wayland session, the theme and background pickers (`Ctrl + Super + T` and `Ctrl + Super + B`) now open. Before, they never appeared, and each press left one more running in the background at full speed.
+- On newer systems such as Linux Mint 27, the theme intro, the update window and the speed tests no longer print a deprecation warning when they start.
+
 ## 4.17.0
 
 ### New
