@@ -13,6 +13,8 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 - After an upgrade that brings a newer Alacritty, such as Linux Mint 22 to Mint 27, terminal windows no longer warn that `import` and `shell` are deprecated: updating OhMyDebn converts your terminal settings, keeping a copy of the old ones. The doctor points out settings that still need converting.
 - In Cinnamon's Wayland session, terminal windows now have a title bar in your theme, like your other apps, including Alacritty opened from Cinnamon's own menu. Before, they had a plain grey one.
 - In Cinnamon's Wayland session, the theme and background pickers (`Ctrl + Super + T` and `Ctrl + Super + B`) now open. Before, they never appeared, and each press left one more running in the background at full speed.
+- In Cinnamon's Wayland session, the window switcher (`Ctrl + Alt + Tab`) now opens and lists all your windows. Before, it didn't open at all.
+- In Cinnamon's Wayland session, an update that brings a new version of gTile now reloads it in place. Changes that need Cinnamon itself restarted ask you to log out and back in instead, since Cinnamon can't restart there without ending your session.
 - On newer systems such as Linux Mint 27, the theme intro, the update window and the speed tests no longer print a deprecation warning when they start.
 
 ## 4.17.0
