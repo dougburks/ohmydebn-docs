@@ -11,9 +11,10 @@ The robot on the panel, right after the OhMyDebn menu's grinning face, opens a s
 - **Open** your default AI assistant (it names it, such as Open Claude Code), the same as Super + A.
 - **Make a theme**: your assistant asks what look or inspiration you have in mind, builds a new [desktop theme](desktop-themes.md) and switches to it.
 - **Make an app**: your assistant asks what the app should do, builds it, and adds it to the Cinnamon menu.
+- **Fix my desktop**: your assistant checks your installation with `ohmydebn-doctor`, explains anything it finds, asks what you're seeing, and fixes the problem, asking before it changes anything.
 - **Choose another assistant** opens Apps > AI, to open or install a different one.
 
-Make a theme and Make an app start your assistant with the request as its first message. OpenCode, Claude Code, Codex, Grok Build, Pi and Oh My Pi take it directly. The others (OpenCode Desktop, Claude Desktop, ChatGPT, Crush, T3 Code and VS Code) open as usual with the request on the clipboard: paste it as your first message (`Ctrl + Shift + V` in a terminal). Your assistant still asks before running commands or changing files, as it always does.
+Make a theme, Make an app and Fix my desktop start your assistant with the request as its first message. OpenCode, Claude Code, Codex, Grok Build, Pi and Oh My Pi take it directly. The others (OpenCode Desktop, Claude Desktop, ChatGPT, Crush, T3 Code and VS Code) open as usual with the request on the clipboard: paste it as your first message (`Ctrl + Shift + V` in a terminal). Your assistant still asks before running commands or changing files, as it always does.
 
 If you remove the button from the panel, updates won't put it back.
 
