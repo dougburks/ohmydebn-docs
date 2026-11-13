@@ -4,7 +4,7 @@ Several options are available to handle standard office documents and spreadshee
 
 ## Xournal++
 
-PDF files open by default in the [web browser](browser.md). If you need to annotate PDFs, then you can use the included [Xournal++](https://xournalpp.github.io/).
+PDF files open by default in the [web browser](browser.md). To sign a PDF or fill one in, use [Sign a PDF](#sign-a-pdf), below. To highlight a PDF, draw on it, or take handwritten notes, with a pen tablet for example, use [Xournal++](https://xournalpp.github.io/): open the OhMyDebn menu and choose Apps > Office > Xournal++. It installs the first time you choose it.
 
 ## Sign a PDF
 

@@ -25,6 +25,10 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 - The image viewer no longer warns that it can't make thumbnails each time it opens a picture.
 - On newer systems such as Linux Mint 27, the theme intro, the update window and the speed tests no longer print a deprecation warning when they start.
 
+### Removed
+
+- New installs no longer include Xournal++, since [Sign a PDF](documents.md#sign-a-pdf) now signs and fills in PDFs. If you have it, it stays installed. For highlighting, drawing on PDFs and handwritten notes, [Xournal++](documents.md#xournal) is now in the OhMyDebn menu under Apps > Office, and installs the first time you choose it.
+
 ## 4.17.0
 
 ### New
