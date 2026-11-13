@@ -6,7 +6,7 @@ The default OhMyDebn theme is based on a modified Catppuccin Mocha theme.
 
 ## Theme Carousel
 
-You can browse and change your theme by going to the OhMyDebn menu and selecting Appearance > Theme (or Appearance > Background), or via [hotkey](hotkeys.md) `Ctrl + Super + T` (or `Ctrl + Super + B`, which opens the same carousel). It opens as a panel in the middle of the screen, with your desktop and windows showing around it.
+You can browse and change your theme by going to the OhMyDebn menu and selecting Appearance > Theme (or Appearance > Background), or via [hotkey](hotkeys.md) `Ctrl + Super + T` (or `Ctrl + Super + B`, which opens the same carousel). Its previews float over your desktop, in the middle of the screen, with your windows still showing around them.
 
 ![OhMyDebn desktop themes](images/ohmydebn-theme-carousel.png)
 
