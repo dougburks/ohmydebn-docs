@@ -16,7 +16,7 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 - In Cinnamon's Wayland session, the window switcher (`Ctrl + Alt + Tab`) now opens and lists all your windows. Before, it didn't open at all.
 - In Cinnamon's Wayland session, an update that brings a new version of gTile now reloads it in place. Changes that need Cinnamon itself restarted ask you to log out and back in instead, since Cinnamon can't restart there without ending your session.
 - In Cinnamon's Wayland session, System > Relaunch in the OhMyDebn menu no longer tries to restart Cinnamon either. It asks you to log out and back in instead.
-- In Cinnamon's Wayland session, apps you open with a hotkey or from the OhMyDebn menu, such as the browser (`Super + B`), the file manager (`Super + F`) and web apps, now open tiled in their place. Before, they opened in the middle of the screen.
+- In Cinnamon's Wayland session, with rule-based [tiling](window-tiling.md) turned on, apps you open with a hotkey or from the OhMyDebn menu, such as the browser (`Super + B`), the file manager (`Super + F`) and web apps, now open tiled in their place. Before, they opened in the middle of the screen.
 - In Cinnamon's Wayland session, rule-based tiling now places apps such as Brave and gedit too.
 - In Cinnamon's Wayland session, the drop-down console (`Super` + the key left of `1`) now opens. Before, it didn't appear at all.
 - In Cinnamon's Wayland session, the OhMyDebn menu's Screenshot entries now take screenshots. Before, they did nothing. Window asks you to click the window you want.
