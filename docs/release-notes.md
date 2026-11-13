@@ -10,7 +10,11 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 
 ### New
 
-- An [AI button](ai.md#default-ai-assistant) on the panel, right after the OhMyDebn menu's: click the sparkle to open your default AI assistant, the same as `Super + A`. Existing installs get it too, unless you removed the OhMyDebn menu's button.
+- An [AI button](ai.md#default-ai-assistant) on the panel, right after the OhMyDebn menu's: click the robot to open your default AI assistant, the same as `Super + A`. Existing installs get it too, unless you removed the OhMyDebn menu's button.
+
+### Improvements
+
+- If you haven't picked an AI assistant and OpenCode isn't installed, `Super + A` and the new AI button now let you choose from every assistant OhMyDebn offers. Before, they went straight to installing OpenCode.
 
 ### Fixes
 
