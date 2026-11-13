@@ -20,6 +20,7 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 - In Cinnamon's Wayland session, rule-based tiling now places apps such as Brave and gedit too.
 - In Cinnamon's Wayland session, the drop-down console (`Super` + the key left of `1`) now opens. Before, it didn't appear at all.
 - In Cinnamon's Wayland session, the OhMyDebn menu's Screenshot entries now take screenshots. Before, they did nothing. Window asks you to click the window you want.
+- In Cinnamon's Wayland session, the OhMyDebn menu's Cinnamon Recorder Start/Stop (under Capture > Screenrecord) now starts and stops recording. Before, it did nothing.
 - In Cinnamon's Wayland session, `Ctrl + Shift + K` now brings KeePassXC to the front when it's already open. Before, it did nothing.
 - In Cinnamon's Wayland session, the [tiling check](updating.md#checking-your-installation) (`ohmydebn-doctor --exercise-tiling`) now checks your tiling. Before, it couldn't find its own test windows and reported every check as failed, even when tiling worked.
 - Applying a theme from Aether now updates window title bars right away, as picking a theme from the theme picker does. Before, Cinnamon restarted each time to apply them.
