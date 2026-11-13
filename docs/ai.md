@@ -4,7 +4,18 @@ OhMyDebn includes several different options for your AI needs: OpenCode, OpenCod
 
 Hotkey Super + A always launches your *default* AI assistant, so whichever one you use most is just a keypress away. If you haven't picked one yet and OpenCode isn't installed, it opens the OhMyDebn menu on Apps > AI instead, so you can choose any of them: picking one installs it and asks whether to make it your default. Until you pick one yourself, the default is OpenCode.
 
-The robot on the panel, right after the OhMyDebn menu's grinning face, does the same: click it to open your default AI assistant. If you remove that button from the panel, updates won't put it back.
+## The AI button
+
+The robot on the panel, right after the OhMyDebn menu's grinning face, opens a short list:
+
+- **Open** your default AI assistant (it names it, such as Open Claude Code), the same as Super + A.
+- **Make a theme**: your assistant asks what look or inspiration you have in mind, builds a new [desktop theme](desktop-themes.md) and switches to it.
+- **Make an app**: your assistant asks what the app should do, builds it, and adds it to the Cinnamon menu.
+- **Choose another assistant** opens Apps > AI, to open or install a different one.
+
+Make a theme and Make an app start your assistant with the request as its first message. OpenCode, Claude Code, Codex, Grok Build, Pi and Oh My Pi take it directly. The others (OpenCode Desktop, Claude Desktop, ChatGPT, Crush, T3 Code and VS Code) open as usual with the request on the clipboard: paste it as your first message (`Ctrl + Shift + V` in a terminal). Your assistant still asks before running commands or changing files, as it always does.
+
+If you remove the button from the panel, updates won't put it back.
 
 When you install one of these AI tools from the OhMyDebn menu, you'll be asked whether to make it your default. The default answer is no, so your current default stays unless you type `y`.
 

@@ -10,7 +10,7 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 
 ### New
 
-- An [AI button](ai.md#default-ai-assistant) on the panel, right after the OhMyDebn menu's: click the robot to open your default AI assistant, the same as `Super + A`. Existing installs get it too, unless you removed the OhMyDebn menu's button.
+- An [AI button](ai.md#the-ai-button) on the panel, right after the OhMyDebn menu's. Click the robot to open your default AI assistant, or to have it make you a new theme or a new app: it asks what you have in mind, then builds it. Existing installs get the button too, unless you removed the OhMyDebn menu's button.
 
 ### Improvements
 
