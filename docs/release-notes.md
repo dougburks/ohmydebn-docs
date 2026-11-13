@@ -8,6 +8,10 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 
 - Linux Mint 27. A Mint 22 system with OhMyDebn that you upgrade to Mint 27 keeps working too: see the [installation notes](installation.md#installation-with-linux-mint-cinnamon).
 
+### New
+
+- An [AI button](ai.md#default-ai-assistant) on the panel, right after the OhMyDebn menu's: click the sparkle to open your default AI assistant, the same as `Super + A`. Existing installs get it too, unless you removed the OhMyDebn menu's button.
+
 ### Fixes
 
 - After an upgrade that brings a newer Alacritty, such as Linux Mint 22 to Mint 27, terminal windows no longer warn that `import` and `shell` are deprecated: updating OhMyDebn converts your terminal settings, keeping a copy of the old ones. The doctor points out settings that still need converting.

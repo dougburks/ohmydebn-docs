@@ -4,6 +4,8 @@ OhMyDebn includes several different options for your AI needs: OpenCode, OpenCod
 
 Hotkey Super + A always launches your *default* AI assistant, so whichever one you use most is just a keypress away. Until you pick one yourself, the default is OpenCode.
 
+The sparkle on the panel, right after the OhMyDebn menu's grinning face, does the same: click it to open your default AI assistant. If you remove that button from the panel, updates won't put it back.
+
 When you install one of these AI tools from the OhMyDebn menu, you'll be asked whether to make it your default. The default answer is no, so your current default stays unless you type `y`.
 
 To change your default AI assistant at any time, go to OhMyDebn Menu > Setup > Defaults > Agent. It lists the AI tools you have installed, marks your current default, and makes whichever one you pick the new default.
