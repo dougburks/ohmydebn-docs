@@ -26,6 +26,6 @@ XScreenSaver doesn't have Cinnamon's lock screen extras: media controls, notific
 
 While XScreenSaver has your screen locked, the screen may stay on when Power Management would turn it off, and on battery it can dim and brighten again every couple of minutes. A conflict between XScreenSaver and Cinnamon's power management keeps telling Cinnamon you've come back. To save power while you're away, suspend instead (System > Suspend in the OhMyDebn menu), or close your laptop's lid.
 
-XScreenSaver only works when you log in to Cinnamon's usual X11 session, not a Wayland session, so OhMyDebn won't switch to it there.
+XScreenSaver only works when you log in to Cinnamon's usual X11 session, not a Wayland session, so OhMyDebn won't switch to it there. If you chose XScreenSaver and later log in to a Wayland session on Linux Mint 27, for example after upgrading from Mint 22, Cinnamon's own lock screen locks your screen there, and XScreenSaver goes on locking your X11 sessions. The doctor points this out; select Appearance > Lock Screen to switch to Cinnamon's for both.
 
 If something seems wrong with your lock screen, the [doctor](updating.md#checking-your-installation) checks that XScreenSaver is set up and running.
