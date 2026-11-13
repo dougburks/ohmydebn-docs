@@ -27,7 +27,7 @@ To add your own backgrounds to a theme, put the images in `~/.config/ohmydebn/ba
 
 ## Theme Intros
 
-When you switch themes, a short, silent intro plays full screen and then fades into the background you chose. It also plays when you log in. Click or press any key to skip it.
+When you switch themes, a short, silent intro plays on your desktop, behind your open windows, and then fades into the background you chose. It also plays when you log in. Click the desktop to skip it.
 
 Every background has an intro. Most show the background itself at twilight: the light arrives from the top of the picture down, like a sunrise, and then a band of light crosses the scene, the same shimmer that crosses the OhMyDebn grin. That works for any background, including ones you add yourself and themes you install.
 
