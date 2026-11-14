@@ -10,7 +10,7 @@ You can browse and change your theme by going to the OhMyDebn menu and selecting
 
 ![OhMyDebn desktop themes](images/ohmydebn-theme-carousel.png)
 
-This opens a full-screen theme and background browser on whichever monitor your mouse pointer is on:
+It opens on whichever monitor your mouse pointer is on. Use these keys:
 
 - `Left` / `Right` browse your installed themes.
 - `Up` / `Down` browse the backgrounds for the theme currently shown, including any you've added yourself, when it has more than one. Each theme starts on the background it had when you last used it.

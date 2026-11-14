@@ -80,7 +80,7 @@ Run it from the OhMyDebn menu (Update > Doctor), or from a terminal:
 ohmydebn-doctor
 ```
 
-The top of its report shows your user, desktop and display scale (such as 2 on a HiDPI screen at 200%). Anything marked `FAIL` is worth a look, and the summary at the end lists them. If something on your system seems off after an update, running the doctor and including its output when asking for help is the quickest way to get a useful answer.
+The top of its report shows your user, desktop, session type (X11 or Wayland) and display scale (such as 2 on a HiDPI screen at 200%). Anything marked `FAIL` is worth a look, and the summary at the end lists them. If something on your system seems off after an update, running the doctor and including its output when asking for help is the quickest way to get a useful answer.
 
 Run it from a terminal inside your Cinnamon session so it can check the desktop settings too. Over SSH it still runs, but the desktop-specific checks are marked as skipped rather than failed.
 

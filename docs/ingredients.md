@@ -34,6 +34,7 @@ Here are some additional components that you can optionally install:
 - Terminal music player: [cliamp](media.md#cliamp)
 - Terminal speed test with bufferbloat: [velo](utilities.md#velo)
 - Image editor: [GIMP](documents.md#gimp)
+- PDF annotation and handwritten notes: [Xournal++](documents.md#xournal)
 - Text editor: [Emacs](text-editor.md#emacs)
 - Remote access: [SSH server, Remote Desktop server and client](utilities.md#ssh-server)
 - anything from the massive [Debian repo](https://packages.debian.org/trixie/)!

@@ -8,7 +8,7 @@ The Cinnamon menu includes an entry to launch the OhMyDebn menu.
 
 ## OhMyDebn Menu
 
-The OhMyDebn menu allows you to launch apps, learn about OhMyDebn, and configure and control the system. You can activate this menu by clicking the grinning face on the panel, right next to the Cinnamon menu, by pressing `Super + Space`, or from the Cinnamon menu. If you remove that button from the panel, updates won't put it back.
+The OhMyDebn menu allows you to launch apps, learn about OhMyDebn, and configure and control the system. You can activate this menu by clicking the grinning face on the panel, right next to the Cinnamon menu, by pressing `Super + Space`, or from the Cinnamon menu. If you remove that button from the panel, updates won't put it back. The robot right after it is the [AI button](ai.md#the-ai-button).
 
 ![OhMyDebn Menu](images/ohmydebn-menu.png)
 
