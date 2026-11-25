@@ -43,6 +43,19 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 
 - New installs no longer include Xournal++, since [Sign a PDF](documents.md#sign-a-pdf) now signs and fills in PDFs. If you have it, it stays installed. For highlighting, drawing on PDFs and handwritten notes, [Xournal++](documents.md#xournal) is now in the OhMyDebn menu under Apps > Office, and installs the first time you choose it.
 
+### Updated components
+
+Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai.md) are updated if you've installed them.
+
+- [Aether](desktop-themes.md) updated to version 4.33.0
+- [cliamp](media.md#cliamp) updated to version 2.4.1
+- [Codex](ai.md#codex) updated to version 0.170.0
+- [Crush](ai.md#crush) updated to version 0.101.0
+- [Oh My Pi](ai.md#oh-my-pi) updated to version 18.22.2
+- [OpenCode](ai.md#opencode) updated to version 2.3.2
+- [Pi](ai.md#pi) updated to version 1.5.2
+- [T3 Code](ai.md#t3-code) updated to version 0.1.10
+
 ## 4.17.0
 
 ### New
