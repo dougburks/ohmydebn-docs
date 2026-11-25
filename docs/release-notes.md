@@ -15,6 +15,7 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 ### Improvements
 
 - If you haven't picked an AI assistant and OpenCode isn't installed, `Super + A` and the new AI button now let you choose from every assistant OhMyDebn offers. Before, they went straight to installing OpenCode.
+- The first AI assistant you install becomes your default, unless OpenCode is already installed. Before, you were asked whether to make it the default, even though you had no other.
 - Theme intros now play on your desktop, behind your open windows, as in Omarchy, instead of covering the whole screen. Your windows and the panel stay in front, and you can keep working while one plays. Click the desktop to skip it.
 - The theme carousel's previews now float over your desktop in the middle of the screen, with your windows still showing around them, instead of filling the screen with a preview of the background.
 

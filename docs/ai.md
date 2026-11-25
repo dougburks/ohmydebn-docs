@@ -2,7 +2,7 @@ OhMyDebn includes several different options for your AI needs: OpenCode, OpenCod
 
 ## Default AI Assistant
 
-Hotkey Super + A always launches your *default* AI assistant, so whichever one you use most is just a keypress away. If you haven't picked one yet and OpenCode isn't installed, it opens the OhMyDebn menu on Apps > AI instead, so you can choose any of them: picking one installs it and asks whether to make it your default. Until you pick one yourself, the default is OpenCode.
+Hotkey Super + A always launches your *default* AI assistant, so whichever one you use most is just a keypress away. If you haven't picked one yet and OpenCode isn't installed, it opens the OhMyDebn menu on Apps > AI instead, so you can choose any of them: the one you pick is installed and becomes your default. Until you pick one yourself, the default is OpenCode.
 
 ## The AI button
 
@@ -18,7 +18,7 @@ Make a theme, Make an app and Fix my desktop start your assistant with the reque
 
 If you remove the button from the panel, updates won't put it back.
 
-When you install one of these AI tools from the OhMyDebn menu, you'll be asked whether to make it your default. The default answer is no, so your current default stays unless you type `y`.
+When you install one of these AI tools from the OhMyDebn menu, you'll be asked whether to make it your default. The default answer is no, so your current default stays unless you type `y`. The first one you install, if OpenCode isn't installed, becomes your default without the question.
 
 To change your default AI assistant at any time, go to OhMyDebn Menu > Setup > Defaults > Agent. It lists the AI tools you have installed, marks your current default, and makes whichever one you pick the new default.
 
