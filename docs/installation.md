@@ -1,6 +1,6 @@
 ## Choosing a base distro
 
-OhMyDebn installs on top of an existing Debian-based distro: Debian 13, or a supported derivative like Linux Mint 22/27, Linux Mint Debian Edition (LMDE) 7, Kali Linux (Rolling), Parrot OS 7, Ubuntu 24.04/26.04, Pop!_OS 24.04, Zorin OS 18, Devuan 6 (Excalibur), LCOS, MX Linux 25, or Raspberry Pi OS. If you already have a favorite, start there - see the sections below for any distro-specific notes.
+OhMyDebn installs on top of an existing Debian-based distro: Debian 13, or a supported derivative like Linux Mint 22/27, Linux Mint Debian Edition (LMDE) 7, Kali Linux (Rolling), Parrot OS 7, Ubuntu 24.04/26.04, Pop!_OS 24.04/26.04, Zorin OS 18, Devuan 6 (Excalibur), LCOS, MX Linux 25, or Raspberry Pi OS. If you already have a favorite, start there - see the sections below for any distro-specific notes.
 
 If you don't have a favorite, we recommend [Linux Mint Cinnamon Edition](https://linuxmint.com/download.php) on x86_64 hardware. Mint develops the Cinnamon desktop, so it ships a newer version of Cinnamon than Debian 13 does, and it adds a friendly installer, a driver manager, and multimedia codecs out of the box. Linux Mint is only available for x86_64, so on ARM hardware start with [Debian 13](#debian-13-live-cinnamon) or [Raspberry Pi OS](#raspberry-pi-os) instead.
 
@@ -69,9 +69,9 @@ Kali Linux (Rolling) is also supported. Once you're connected to the Internet, r
 
 Ubuntu 24.04 LTS and 26.04 LTS (on x86_64 hardware) are also supported. Once you're connected to the Internet, run our installer as shown above and it will detect Ubuntu and continue on with OhMyDebn installation. The default browser, Brave Origin, installs from Brave's own repository there just as on Debian. If you install Chromium as an optional browser, note that it's only available as a snap on Ubuntu, so that's how OhMyDebn installs and configures it there - functionally equivalent, though its Appearance settings currently can't follow your OhMyDebn theme's dark/light mode automatically due to a snap packaging limitation.
 
-### Pop!_OS 24.04
+### Pop!_OS
 
-[Pop!_OS](https://system76.com/pop/) 24.04 is based on Ubuntu 24.04 and is also supported on x86_64 hardware. Once you're connected to the Internet, run our installer as shown above and it will detect Pop!_OS, install the Cinnamon desktop alongside Pop's own COSMIC desktop, and leave Pop's package sources exactly as they are.
+[Pop!_OS](https://system76.com/pop/) 24.04 and 26.04, based on Ubuntu 24.04 and 26.04, are also supported on x86_64 hardware. Once you're connected to the Internet, run our installer as shown above and it will detect Pop!_OS, install the Cinnamon desktop alongside Pop's own COSMIC desktop, and leave Pop's package sources exactly as they are.
 
 Pop!_OS uses COSMIC's own login screen, which starts COSMIC unless you choose otherwise. After the installer finishes, log out, choose Cinnamon from the session list on the login screen, and log in. The login screen remembers your choice from then on.
 

@@ -6,6 +6,7 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 
 ### Supported distros
 
+- [Pop!_OS 26.04](installation.md#pop_os). As on Pop!_OS 24.04, OhMyDebn installs Cinnamon alongside Pop's own COSMIC desktop.
 - Linux Mint 27. A Mint 22 system with OhMyDebn that you upgrade to Mint 27 keeps working too: see the [installation notes](installation.md#installation-with-linux-mint-cinnamon).
 
 ### New
@@ -375,7 +376,7 @@ Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai
 ### Supported distros
 
 - [MX Linux 25](installation.md#mx-linux-25) is now supported, with either systemd or sysvinit.
-- [Pop!_OS 24.04](installation.md#pop_os-2404) is now supported. OhMyDebn installs Cinnamon alongside Pop's own COSMIC desktop.
+- [Pop!_OS 24.04](installation.md#pop_os) is now supported. OhMyDebn installs Cinnamon alongside Pop's own COSMIC desktop.
 
 ### New
 
