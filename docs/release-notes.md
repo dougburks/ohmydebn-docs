@@ -55,7 +55,7 @@ Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai
 - [Crush](ai.md#crush) updated to version 0.102.0
 - [Grok Build](ai.md#grok-build) updated to version 1.0.92
 - [Oh My Pi](ai.md#oh-my-pi) updated to version 19.1.1
-- [OpenCode](ai.md#opencode) updated to version 2.4.0
+- [OpenCode](ai.md#opencode) updated to version 2.4.1
 - [Pi](ai.md#pi) updated to version 1.6.0
 - [SO-CRATES](cybersecurity.md) updated to version 5.4.0
 - [T3 Code](ai.md#t3-code) updated to version 0.1.10
