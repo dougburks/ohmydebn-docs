@@ -39,6 +39,7 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 - Applying a theme from Aether now updates window title bars right away, as picking a theme from the theme picker does. Before, Cinnamon restarted each time to apply them.
 - With the XScreenSaver lock screen, when the screen can't be locked because another app is holding the keyboard, such as a virtual machine window, a notification now says your screen wasn't locked. Before, it said Cinnamon's lock screen had locked it instead, when nothing had.
 - The image viewer no longer warns that it can't make thumbnails each time it opens a picture.
+- On Ubuntu 26.04, Linux Mint 27 and Pop!_OS 26.04, the [disk speed test](utilities.md#speed-test) now measures read speed. Before, it always showed 0 for reads.
 - On newer systems such as Linux Mint 27, the theme intro, the update window and the speed tests no longer print a deprecation warning when they start.
 
 ### Removed
