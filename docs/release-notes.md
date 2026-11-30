@@ -56,6 +56,7 @@ Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai
 - [Oh My Pi](ai.md#oh-my-pi) updated to version 18.22.2
 - [OpenCode](ai.md#opencode) updated to version 2.3.2
 - [Pi](ai.md#pi) updated to version 1.5.2
+- [SO-CRATES](cybersecurity.md) updated to version 5.4.0
 - [T3 Code](ai.md#t3-code) updated to version 0.1.10
 
 ## 4.17.0
