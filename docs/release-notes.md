@@ -51,11 +51,12 @@ Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai
 
 - [Aether](desktop-themes.md) updated to version 4.33.0
 - [cliamp](media.md#cliamp) updated to version 2.4.1
-- [Codex](ai.md#codex) updated to version 0.170.0
-- [Crush](ai.md#crush) updated to version 0.101.0
-- [Oh My Pi](ai.md#oh-my-pi) updated to version 18.22.2
-- [OpenCode](ai.md#opencode) updated to version 2.3.2
-- [Pi](ai.md#pi) updated to version 1.5.2
+- [Codex](ai.md#codex) updated to version 0.171.0
+- [Crush](ai.md#crush) updated to version 0.102.0
+- [Grok Build](ai.md#grok-build) updated to version 1.0.92
+- [Oh My Pi](ai.md#oh-my-pi) updated to version 19.1.1
+- [OpenCode](ai.md#opencode) updated to version 2.4.0
+- [Pi](ai.md#pi) updated to version 1.6.0
 - [SO-CRATES](cybersecurity.md) updated to version 5.4.0
 - [T3 Code](ai.md#t3-code) updated to version 0.1.10
 
