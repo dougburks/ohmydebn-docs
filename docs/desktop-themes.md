@@ -6,11 +6,11 @@ The default OhMyDebn theme is based on a modified Catppuccin Mocha theme.
 
 ## Theme Carousel
 
-You can browse and change your theme by going to the OhMyDebn menu and selecting Appearance > Theme (or Appearance > Background), or via [hotkey](hotkeys.md) `Ctrl + Super + T` (or `Ctrl + Super + B`, which opens the same carousel).
+You can browse and change your theme by going to the OhMyDebn menu and selecting Appearance > Theme (or Appearance > Background), or via [hotkey](hotkeys.md) `Ctrl + Super + T` (or `Ctrl + Super + B`, which opens the same carousel). Its previews float over your desktop, in the middle of the screen, with your windows still showing around them.
 
 ![OhMyDebn desktop themes](images/ohmydebn-theme-carousel.png)
 
-This opens a full-screen theme and background browser on whichever monitor your mouse pointer is on:
+It opens on whichever monitor your mouse pointer is on. Use these keys:
 
 - `Left` / `Right` browse your installed themes.
 - `Up` / `Down` browse the backgrounds for the theme currently shown, including any you've added yourself, when it has more than one. Each theme starts on the background it had when you last used it.
@@ -27,7 +27,7 @@ To add your own backgrounds to a theme, put the images in `~/.config/ohmydebn/ba
 
 ## Theme Intros
 
-When you switch themes, a short, silent intro plays full screen and then fades into the background you chose. It also plays when you log in. Click or press any key to skip it.
+When you switch themes, a short, silent intro plays on your desktop, behind your open windows, and then fades into the background you chose. It also plays when you log in. Click the desktop to skip it.
 
 Every background has an intro. Most show the background itself at twilight: the light arrives from the top of the picture down, like a sunrise, and then a band of light crosses the scene, the same shimmer that crosses the OhMyDebn grin. That works for any background, including ones you add yourself and themes you install.
 

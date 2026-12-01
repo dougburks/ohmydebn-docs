@@ -94,7 +94,7 @@ This page lists OhMyDebn's stock hotkeys.
 | `Ctrl + Alt + L` | Lock screen |
 | `Ctrl + Alt + Del` | Logout |
 | `Ctrl + Alt + End` | Shut down |
-| `Ctrl + Alt + Escape` | Restart Cinnamon desktop |
+| `Ctrl + Alt + Escape` | Restart Cinnamon desktop (in Cinnamon's Wayland session, log out and back in instead) |
 | `Super + Alt + L` | Looking Glass (Cinnamon debugging console) |
 
 ## Virtualization

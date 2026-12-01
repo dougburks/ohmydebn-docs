@@ -2,6 +2,65 @@ This page lists what's new in each OhMyDebn release, newest first. To get the la
 
 Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks/ohmydebn/releases).
 
+## 4.18.0
+
+### Supported distros
+
+- [Pop!_OS 26.04](installation.md#pop_os). As on Pop!_OS 24.04, OhMyDebn installs Cinnamon alongside Pop's own COSMIC desktop.
+- Linux Mint 27. A Mint 22 system with OhMyDebn that you upgrade to Mint 27 keeps working too: see the [installation notes](installation.md#installation-with-linux-mint-cinnamon).
+
+### New
+
+- An [AI button](ai.md#the-ai-button) on the panel, right after the OhMyDebn menu's. Click the robot to open your default AI assistant, to have it make you a new theme or a new app (it asks what you have in mind, then builds it), or to have it find and fix a problem with your desktop. Existing installs get the button too, unless you removed the OhMyDebn menu's button.
+
+### Improvements
+
+- If you haven't picked an AI assistant and OpenCode isn't installed, `Super + A` and the new AI button now let you choose from every assistant OhMyDebn offers. Before, they went straight to installing OpenCode.
+- The first AI assistant you install becomes your default, unless OpenCode is already installed. Before, you were asked whether to make it the default, even though you had no other.
+- Theme intros now play on your desktop, behind your open windows, as in Omarchy, instead of covering the whole screen. Your windows and the panel stay in front, and you can keep working while one plays. Click the desktop to skip it.
+- The theme carousel's previews now float over your desktop in the middle of the screen, with your windows still showing around them, instead of filling the screen with a preview of the background.
+
+### Fixes
+
+- After an upgrade that brings a newer Alacritty, such as Linux Mint 22 to Mint 27, terminal windows no longer warn that `import` and `shell` are deprecated: updating OhMyDebn converts your terminal settings, keeping a copy of the old ones. The doctor points out settings that still need converting.
+- In Cinnamon's Wayland session, terminal windows now have a title bar in your theme, like your other apps, including Alacritty opened from Cinnamon's own menu. Before, they had a plain grey one.
+- In Cinnamon's Wayland session, the theme and background pickers (`Ctrl + Super + T` and `Ctrl + Super + B`) now open. Before, they never appeared, and each press left one more running in the background at full speed.
+- In Cinnamon's Wayland session, the window switcher (`Ctrl + Alt + Tab`) now opens and lists all your windows. Before, it didn't open at all.
+- In Cinnamon's Wayland session, the OhMyDebn menu, the hotkey list (`Super + K`) and the window switcher now open in the same place as on X11, a little above the middle of the screen, and on the monitor your pointer is on.
+- In Cinnamon's Wayland session, an update that brings a new version of gTile now reloads it in place. Changes that need Cinnamon itself restarted ask you to log out and back in instead, since Cinnamon can't restart there without ending your session.
+- In Cinnamon's Wayland session, System > Relaunch in the OhMyDebn menu no longer tries to restart Cinnamon either. It asks you to log out and back in instead.
+- In Cinnamon's Wayland session, with rule-based [tiling](window-tiling.md) turned on, apps you open with a hotkey or from the OhMyDebn menu, such as the browser (`Super + B`), the file manager (`Super + F`) and web apps, now open tiled in their place. Before, they opened in the middle of the screen.
+- In Cinnamon's Wayland session, rule-based tiling now places apps such as Brave and gedit too.
+- In Cinnamon's Wayland session, the drop-down console (`Super` + the key left of `1`) now opens. Before, it didn't appear at all.
+- In Cinnamon's Wayland session, the OhMyDebn menu's Screenshot entries now take screenshots. Before, they did nothing. Window asks you to click the window you want.
+- In Cinnamon's Wayland session, the OhMyDebn menu's Cinnamon Recorder Start/Stop (under Capture > Screenrecord) now starts and stops recording. Before, it did nothing.
+- In Cinnamon's Wayland session, `Ctrl + Shift + K` now brings KeePassXC to the front when it's already open. Before, it did nothing.
+- In Cinnamon's Wayland session, the [tiling check](updating.md#checking-your-installation) (`ohmydebn-doctor --exercise-tiling`) now checks your tiling. Before, it couldn't find its own test windows and reported every check as failed, even when tiling worked.
+- Applying a theme from Aether now updates window title bars right away, as picking a theme from the theme picker does. Before, Cinnamon restarted each time to apply them.
+- With the XScreenSaver lock screen, when the screen can't be locked because another app is holding the keyboard, such as a virtual machine window, a notification now says your screen wasn't locked. Before, it said Cinnamon's lock screen had locked it instead, when nothing had.
+- The image viewer no longer warns that it can't make thumbnails each time it opens a picture.
+- On Ubuntu 26.04, Linux Mint 27 and Pop!_OS 26.04, the [disk speed test](utilities.md#speed-test) now measures read speed. Before, it always showed 0 for reads.
+- On newer systems such as Linux Mint 27, the theme intro, the update window and the speed tests no longer print a deprecation warning when they start.
+
+### Removed
+
+- New installs no longer include Xournal++, since [Sign a PDF](documents.md#sign-a-pdf) now signs and fills in PDFs. If you have it, it stays installed. For highlighting, drawing on PDFs and handwritten notes, [Xournal++](documents.md#xournal) is now in the OhMyDebn menu under Apps > Office, and installs the first time you choose it.
+
+### Updated components
+
+Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai.md) are updated if you've installed them.
+
+- [Aether](desktop-themes.md) updated to version 4.33.0
+- [cliamp](media.md#cliamp) updated to version 2.4.1
+- [Codex](ai.md#codex) updated to version 0.171.0
+- [Crush](ai.md#crush) updated to version 0.102.0
+- [Grok Build](ai.md#grok-build) updated to version 1.0.92
+- [Oh My Pi](ai.md#oh-my-pi) updated to version 19.1.1
+- [OpenCode](ai.md#opencode) updated to version 2.4.1
+- [Pi](ai.md#pi) updated to version 1.6.0
+- [SO-CRATES](cybersecurity.md) updated to version 5.4.0
+- [T3 Code](ai.md#t3-code) updated to version 0.1.10
+
 ## 4.17.0
 
 ### New
@@ -320,7 +379,7 @@ Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai
 ### Supported distros
 
 - [MX Linux 25](installation.md#mx-linux-25) is now supported, with either systemd or sysvinit.
-- [Pop!_OS 24.04](installation.md#pop_os-2404) is now supported. OhMyDebn installs Cinnamon alongside Pop's own COSMIC desktop.
+- [Pop!_OS 24.04](installation.md#pop_os) is now supported. OhMyDebn installs Cinnamon alongside Pop's own COSMIC desktop.
 
 ### New
 

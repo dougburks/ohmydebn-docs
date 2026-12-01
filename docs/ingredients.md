@@ -16,7 +16,6 @@ Here's what you get in OhMyDebn by default:
 - Web browser: [Brave Origin](browser.md) with its built-in Shields content blocker
 - Password management: [KeePassXC](https://keepassxc.org/)
 - Default image viewer: [Ristretto](documents.md#ristretto)
-- PDF editor: [Xournal++](documents.md#xournal)
 - PDF signer: [Sign a PDF](documents.md#sign-a-pdf)
 - System summary: [fastfetch](utilities.md#system-summary)
 - Window automation: [xdotool](https://github.com/jordansissel/xdotool)
@@ -35,6 +34,7 @@ Here are some additional components that you can optionally install:
 - Terminal music player: [cliamp](media.md#cliamp)
 - Terminal speed test with bufferbloat: [velo](utilities.md#velo)
 - Image editor: [GIMP](documents.md#gimp)
+- PDF annotation and handwritten notes: [Xournal++](documents.md#xournal)
 - Text editor: [Emacs](text-editor.md#emacs)
 - Remote access: [SSH server, Remote Desktop server and client](utilities.md#ssh-server)
 - anything from the massive [Debian repo](https://packages.debian.org/trixie/)!

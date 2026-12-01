@@ -23,6 +23,8 @@ What every release's posts have in common:
   - Mastodon: 500 characters on most servers (links count as 23), but
     each server sets its own; check the one you post from.
   - LinkedIn: 3,000 characters.
+  - The alt text: 1,500 characters, Mastodon's limit for a video's
+    description (Bluesky allows 2,000).
 - Mastodon ends with hashtags. LinkedIn is the longest: what OhMyDebn is,
   for readers who haven't heard of it, the release's items as a list, and
   how to get it.

@@ -8,7 +8,7 @@ The Cinnamon menu includes an entry to launch the OhMyDebn menu.
 
 ## OhMyDebn Menu
 
-The OhMyDebn menu allows you to launch apps, learn about OhMyDebn, and configure and control the system. You can activate this menu by clicking the grinning face on the panel, right next to the Cinnamon menu, by pressing `Super + Space`, or from the Cinnamon menu. If you remove that button from the panel, updates won't put it back.
+The OhMyDebn menu allows you to launch apps, learn about OhMyDebn, and configure and control the system. You can activate this menu by clicking the grinning face on the panel, right next to the Cinnamon menu, by pressing `Super + Space`, or from the Cinnamon menu. If you remove that button from the panel, updates won't put it back. The robot right after it is the [AI button](ai.md#the-ai-button).
 
 ![OhMyDebn Menu](images/ohmydebn-menu.png)
 
@@ -23,7 +23,7 @@ The first option, Apps, opens the apps menu (see below). The rest of the top lev
 - `Update` - [update OhMyDebn](updating.md), choose your update [channel](updating.md#channels), run the [doctor](updating.md#checking-your-installation), update your [firmware](updating.md#firmware), and change your password or timezone
 - `Setup` - Bluetooth, defaults (your default [AI assistant](ai.md#default-ai-assistant) and [browser](browser.md#changing-the-default-browser)), display, gestures, [keybindings](hotkeys.md#customizing-keybindings), keyboard, mouse, network, power, printers, and sound
 - `About` and `Demo` - the [system summary and animated logo](utilities.md)
-- `System` - lock, suspend, relaunch Cinnamon, restart, or shut down
+- `System` - lock, suspend, relaunch Cinnamon, restart, or shut down. In Cinnamon's Wayland session, Cinnamon can't be relaunched without ending your session, so Relaunch asks you to log out and back in instead.
 
 ## Installing and removing packages
 
