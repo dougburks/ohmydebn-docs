@@ -7,7 +7,7 @@ recordings and, in some releases, theme backgrounds) and piped to ffmpeg.
 Each release edits this for its own New and Improvements items: VERSION,
 the scenes between scene_new and scene_fixes, FIXES and UPDATED (empty
 when no component was updated), and the segment lists cut to its
-recordings. This is 4.17.0's, and git history
+recordings. This is 4.18.0's, and git history
 keeps each release's from then on.
 
 Usage: build.py <work dir> <output.mp4>
@@ -18,7 +18,7 @@ import subprocess
 import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-VERSION = "4.17"  # as the title cards show it
+VERSION = "4.18"  # as the title cards show it
 W, H, FPS = 1920, 1080, 30
 # This repo's own screenshots, for the opening pans.
 IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "images")
@@ -134,8 +134,9 @@ def draw_keycaps(d, x, y, keys, fnt, alpha):
     return cx - x
 
 
-def caption(img, t, dur, title, sub=None, keys=None, accent=CYAN):
-    """A lower-third card, sliding up as it fades in."""
+def caption(img, t, dur, title, sub=None, keys=None, accent=CYAN, top=False):
+    """A lower-third card, sliding up as it fades in. top puts it at the top
+    instead, for a shot whose own buttons are at the bottom."""
     a = fade(t, dur, 0.35, 0.3)
     if a <= 0:
         return
@@ -150,7 +151,7 @@ def caption(img, t, dur, title, sub=None, keys=None, accent=CYAN):
     bw = int(max(tw + kw, sw) + 96)
     bh = 150 if sub else 104
     x0 = (W - bw) // 2
-    y0 = H - bh - 70 + dy
+    y0 = (70 if top else H - bh - 70) + dy
     layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     d.rounded_rectangle([x0, y0, x0 + bw, y0 + bh], 26, fill=(24, 24, 37, int(222 * a)),
@@ -194,14 +195,17 @@ def kenburns(name, p, z0=1.0, z1=1.08, fx=0.5, fy=0.5):
 
 class Clip:
     """Frames of a recording, as segments of (start, end, speed) in source
-    seconds, scaled to fill 1920x1080 (cropping the sides), in order."""
+    seconds, scaled to fill 1920x1080 (cropping the sides), in order.
+    crop_x picks which part of the width stays: 0 keeps the left edge
+    (where the panel's buttons are), None the middle."""
 
-    def __init__(self, path, segments):
+    def __init__(self, path, segments, crop_x=None):
         parts, n = [], len(segments)
         for i, (a, b, sp) in enumerate(segments):
             parts.append(f"[0:v]trim={a}:{b},setpts=(PTS-STARTPTS)/{sp}[s{i}]")
         chain = ";".join(parts) + ";" + "".join(f"[s{i}]" for i in range(n)) + \
-            f"concat=n={n}:v=1:a=0,fps={FPS},scale=-2:{H}:flags=lanczos,crop={W}:{H}[out]"
+            f"concat=n={n}:v=1:a=0,fps={FPS},scale=-2:{H}:flags=lanczos,crop={W}:{H}" + \
+            ("[out]" if crop_x is None else f":{crop_x}:0[out]")
         self.proc = subprocess.Popen(
             ["ffmpeg", "-v", "error", "-i", path, "-filter_complex", chain, "-map", "[out]",
              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
@@ -258,12 +262,24 @@ def scene_new(t, dur):
     return img
 
 
-# Cut to record.sh's sleeps: the list opening, "screenshot" typed and
-# held, then "workspace". HOTKEY_CAPTION_AT is when, in the cut clip, the
-# second search starts and the caption changes with it.
-HOTKEY_SEGS = [(0.5, 12.6, 1.0)]
-HOTKEY_CAPTION_AT = 6.5
-MENU_SEGS = [(0.4, 6.6, 1.0)]
+# Cut to record.sh's sleeps. The ai clip: two seconds of the panel alone
+# (slowed, so the caption can be read while nothing moves), then the
+# picker from when its rows appear (it opens as an empty box for about
+# two seconds) through the list of every assistant. Cropped from the left,
+# where the panel's robot is.
+AI_SEGS = [(0.0, 2.0, 0.6), (4.5, 12.0, 1.0)]
+AI_PANEL_END = 2.0 / 0.6       # when the picker appears in the cut clip
+AI_LIST_AT = AI_PANEL_END + 3.0  # when Choose another assistant opens the list
+# The robot, in the cut clip's 1920x1080 frame (the panel's third button).
+ROBOT = (96, 17)
+# The picker and the list, closer, with the list's last row above the
+# caption.
+AI_PICKER_ZOOM = (1.5, 0.5, 0.435)
+# The carousel clip: the terminal, the carousel browsing three themes to
+# Matte Black, Enter, and its intro playing behind the terminal until it
+# settles on the still. CAROUSEL_INTRO_AT is when Enter applies it.
+CAROUSEL_SEGS = [(0.5, 20.5, 1.0)]
+CAROUSEL_INTRO_AT = 9.3
 
 
 def zoom(img, z, fx=0.5, fy=0.5):
@@ -276,49 +292,68 @@ def zoom(img, z, fx=0.5, fy=0.5):
     return img.resize((W, H), Image.BICUBIC, box=(x, y, x + cw, y + ch))
 
 
-# The whole list first, then closer to its top rows once a search has
-# cut it down (typing starts 2.4 s into the cut clip). Kept above the
-# caption: at 1.6 the filtered rows end well before it.
-HOTKEY_ZOOM_FROM = (1.15, 0.5, 0.5)  # zoom, focus x, focus y
-HOTKEY_ZOOM_TO = (1.6, 0.5, 0.28)
+def ring(img, x, y, r, alpha, color=CYAN):
+    """A highlight ring around a point, for pointing at a panel button."""
+    if alpha <= 0:
+        return
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    d.ellipse([x - r, y - r, x + r, y + r], outline=color + (int(255 * alpha),), width=8)
+    img.alpha_composite(layer)
 
 
-def scene_hotkeys(t, dur):
-    k = ease((t - 2.0) / 0.9)
-    z, fx, fy = (a + (b - a) * k for a, b in zip(HOTKEY_ZOOM_FROM, HOTKEY_ZOOM_TO))
-    img = zoom(HOTKEYS.at(t), z, fx, fy)
-    if t < HOTKEY_CAPTION_AT:
-        caption(img, t, HOTKEY_CAPTION_AT, "New:", "Every hotkey that works on your desktop, in one list",
-                keys=["Super", "K"], accent=CYAN)
+def scene_ai(t, dur):
+    frame = AI.at(t)
+    # Close in on the panel's top-left corner, then out to the picker as it
+    # opens. zoom() keeps the corner in view at any size.
+    z0 = 3.4
+    zf, fx, fy = AI_PICKER_ZOOM
+    k = ease((t - (AI_PANEL_END - 0.35)) / 0.9)
+    if k <= 0:
+        img = zoom(frame, z0, 0.0, 0.0)
+        pulse = 0.5 + 0.5 * math.sin(t * 4.2)
+        ring(img, ROBOT[0] * z0, ROBOT[1] * z0 + 4, 74 + 8 * pulse, fade(t, AI_PANEL_END, 0.5, 0.3))
     else:
-        caption(img, t - HOTKEY_CAPTION_AT, dur - HOTKEY_CAPTION_AT, "Type to find any hotkey",
-                "Yours included. Enter runs OhMyDebn's and your own.", accent=VIOLET)
+        # Both the zoom and its focus move, from the corner to the picker.
+        z = z0 + (zf - z0) * k
+        img = zoom(frame, z, fx * k, fy * k)
+    if t < AI_PANEL_END:
+        caption(img, t, AI_PANEL_END, "New: an AI button on the panel",
+                "The robot, right after the OhMyDebn menu's button", accent=CYAN)
+    elif t < AI_LIST_AT:
+        caption(img, t - AI_PANEL_END, AI_LIST_AT - AI_PANEL_END, "Open your AI assistant",
+                "Or have it make you a theme or an app, or fix your desktop", accent=VIOLET)
+    else:
+        caption(img, t - AI_LIST_AT, dur - AI_LIST_AT, "Or choose from every assistant",
+                "Not picked one yet? Super + A offers them all too", accent=CYAN)
     return img
 
 
-MENU_ZOOM = (1.6, 0.5, 0.27)
-
-
-def scene_menu(t, dur):
-    # The menu is small on a 2540-wide screen: closer, around it.
-    z, fx, fy = MENU_ZOOM
-    img = zoom(MENU.at(t), z + 0.4 * ease(t / 1.6), fx, fy)
-    caption(img, t, dur, "Also in the OhMyDebn menu", "Learn > Keybindings", accent=CYAN)
+def scene_carousel(t, dur):
+    img = CAROUSEL.at(t)
+    if t < CAROUSEL_INTRO_AT:
+        # At the top: the carousel's Cancel and Apply are at the bottom.
+        caption(img, t, CAROUSEL_INTRO_AT, "The theme carousel floats over your desktop",
+                keys=["Ctrl", "Super", "T"], accent=CYAN, top=True)
+    else:
+        caption(img, t - CAROUSEL_INTRO_AT, dur - CAROUSEL_INTRO_AT, "Theme intros now play behind your windows",
+                "Keep working while one plays, or click the desktop to skip it", accent=VIOLET)
     return img
 
 
 FIXES = [
-    ("Firewall examples now use your own network", CYAN),
-    ("Apps a distro can't run now say so, instead of failing", EMERALD),
-    ("Firefox installs on Linux Mint and Pop!_OS", EMERALD),
-    ("Chromium installs on desktops in other languages", EMERALD),
+    ("Now on Pop!_OS 26.04 and Linux Mint 27", CYAN),
+    ("Cinnamon's Wayland session: tiling, screenshots, the console", EMERALD),
+    ("Aether themes apply without restarting Cinnamon", EMERALD),
+    ("Terminal settings carried over to newer Alacritty", EMERALD),
 ]
-UPDATED = ""
+UPDATED = "OpenCode 2.4.1 \u00b7 Codex 0.171.0 \u00b7 Grok Build 1.0.92 \u00b7 SO-CRATES 5.4.0 and more"
+FIXES_TITLE = "Plus new distros, fixes and updates"
 
 
 def scene_fixes(t, dur):
     img = BACKDROP.copy().convert("RGBA")
-    text_center(img, 170, "Plus improvements and fixes" if not UPDATED else "Plus fixes and updates", font(BOLD, 96), TEXT, clamp(t / 0.4),
+    text_center(img, 170, FIXES_TITLE, font(BOLD, 96), TEXT, clamp(t / 0.4),
                 int((1 - ease_out(t / 0.5)) * 24))
     layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
@@ -371,15 +406,15 @@ if __name__ == "__main__":
 
     BACKDROP = backdrop()
     LOGO = logo(600)
-    HOTKEYS = Clip(os.path.join(RAW, "hotkeys.mp4"), HOTKEY_SEGS)
-    MENU = Clip(os.path.join(RAW, "menu.mp4"), MENU_SEGS)
+    AI = Clip(os.path.join(RAW, "ai.mp4"), AI_SEGS, crop_x=0)
+    CAROUSEL = Clip(os.path.join(RAW, "carousel.mp4"), CAROUSEL_SEGS)
 
     scenes = [
         (scene_intro, 3.6),
         (scene_what, 8.4),
         (scene_new, 2.2),
-        (scene_hotkeys, HOTKEYS.length),
-        (scene_menu, MENU.length),
+        (scene_ai, AI.length),
+        (scene_carousel, CAROUSEL.length),
         (scene_fixes, 6.0),
         (scene_outro, 4.6),
     ]
