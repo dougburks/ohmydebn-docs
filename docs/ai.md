@@ -2,13 +2,13 @@ OhMyDebn includes several different options for your AI needs: OpenCode, OpenCod
 
 ## Default AI Assistant
 
-Hotkey Super + A always launches your *default* AI assistant, so whichever one you use most is just a keypress away. If you haven't picked one yet and OpenCode isn't installed, it opens the OhMyDebn menu on Apps > AI instead, so you can choose any of them: the one you pick is installed and becomes your default. Until you pick one yourself, the default is OpenCode.
+Hotkey Super + A always launches your *default* AI assistant, so whichever one you use most is just a keypress away. If you haven't picked one yet and OpenCode isn't installed, it opens the OhMyDebn menu on Apps > AI instead, so you can choose any of them: the one you pick is installed and becomes your default. Until you pick one yourself, the default is OpenCode, if it's installed.
 
 ## The AI button
 
 The robot on the panel, right after the OhMyDebn menu's grinning face, opens a short list:
 
-- **Open** your default AI assistant (it names it, such as Open Claude Code), the same as Super + A.
+- **Open** your default AI assistant (it names it, such as Open Claude Code), the same as Super + A. If you haven't chosen one yet and OpenCode isn't installed, this item is **Choose an AI assistant** instead, which opens Apps > AI.
 - **Make a theme**: your assistant asks what look or inspiration you have in mind, builds a new [desktop theme](desktop-themes.md) and switches to it.
 - **Make an app**: your assistant asks what the app should do, builds it, and adds it to the Cinnamon menu.
 - **Fix my desktop**: your assistant checks your installation with `ohmydebn-doctor`, explains anything it finds, asks what you're seeing, and fixes the problem, asking before it changes anything.

@@ -15,6 +15,9 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 
 ### Fixes
 
+- In [Sign a PDF](documents.md#sign-a-pdf), deleting or replacing a saved signature no longer changes the copies you've already placed with it. Before, after deleting one, its copies disappeared and the signed PDF couldn't be saved until you found and removed them.
+- The [theme carousel](desktop-themes.md#theme-carousel) ignores keys and clicks while it's applying the theme you picked. Before, pressing an arrow then could show another theme's name, and pressing R twice could remove a theme of your own while it was being applied.
+- Installing or updating OhMyDebn no longer stops partway when it can't reach your session's background services, as when it's run from a terminal that isn't your desktop login, or when a link it made earlier leads nowhere.
 - [herdr](terminal.md#herdr) no longer says its config.toml is invalid and falls back to its defaults when it was installed from the OhMyDebn menu. Its own check for new versions, which OhMyDebn turns off because herdr is updated with OhMyDebn, is off again after you update.
 
 ### Updated components
