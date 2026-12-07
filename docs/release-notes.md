@@ -2,6 +2,23 @@ This page lists what's new in each OhMyDebn release, newest first. To get the la
 
 Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks/ohmydebn/releases).
 
+## 4.19.0
+
+### Updated components
+
+Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai.md) are updated if you've installed them.
+
+- [Codex](ai.md#codex) updated to version 0.172.0
+- [Crush](ai.md#crush) updated to version 0.104.0
+- fastfetch updated to version 2.72.0
+- [Grok Build](ai.md#grok-build) updated to version 1.0.94
+- [LocalSend](utilities.md#localsend) updated to version 1.19.0, which includes security fixes
+- [Oh My Pi](ai.md#oh-my-pi) updated to version 19.3.0
+- [OpenCode](ai.md#opencode) updated to version 2.4.3
+- [Pi](ai.md#pi) updated to version 1.7.0
+- [Starship](terminal.md), the shell prompt, updated to version 1.28.0, which includes security fixes
+- [T3 Code](ai.md#t3-code) updated to version 0.1.13
+
 ## 4.18.0
 
 ### Supported distros
