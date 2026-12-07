@@ -4,6 +4,10 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 
 ## 4.19.0
 
+### Improvements
+
+- The [themes included from Omarchy](desktop-themes.md#themes-included-from-omarchy) are updated to Omarchy 4.6's. Gruvbox, Jade Horse, Kanagawa, Lupine and Solitude now have animated [intros](desktop-themes.md#theme-intros) of their own, and so does each of Nord's first two backgrounds. City View is now Nord's first background; if you're using Black Moon, you keep it. In Neovim, the Catppuccin, Catppuccin Latte, Everforest and Rose Pine themes now let your terminal's background show through.
+
 ### Updated components
 
 Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai.md) are updated if you've installed them.
