@@ -1,4 +1,4 @@
-OhMyDebn includes several different options for your AI needs: OpenCode, OpenCode Desktop, Claude Code, Claude Desktop, ChatGPT, Codex, Grok Build, Crush, Pi, Oh My Pi, T3 Code, Herdr, and Visual Studio Code with GitHub Copilot AI.
+OhMyDebn includes several different options for your AI needs: OpenCode, OpenCode Desktop, Claude Code, Claude Desktop, ChatGPT, Codex, Grok Build, Crush, Pi, Oh My Pi, T3 Code, herdr and its desktop app Herdr, and Visual Studio Code with GitHub Copilot AI.
 
 ## Default AI Assistant
 
@@ -14,7 +14,7 @@ The robot on the panel, right after the OhMyDebn menu's grinning face, opens a s
 - **Fix my desktop**: your assistant checks your installation with `ohmydebn-doctor`, explains anything it finds, asks what you're seeing, and fixes the problem, asking before it changes anything.
 - **Choose another assistant** opens Apps > AI, to open or install a different one.
 
-Make a theme, Make an app and Fix my desktop start your assistant with the request as its first message. OpenCode, Claude Code, Codex, Grok Build, Pi and Oh My Pi take it directly. The others (OpenCode Desktop, Claude Desktop, ChatGPT, Crush, T3 Code, Herdr and VS Code) open as usual with the request on the clipboard: paste it as your first message (`Ctrl + Shift + V` in a terminal). Your assistant still asks before running commands or changing files, as it always does.
+Make a theme, Make an app and Fix my desktop start your assistant with the request as its first message. OpenCode, Claude Code, Codex, Grok Build, Pi and Oh My Pi take it directly. The others (OpenCode Desktop, Claude Desktop, ChatGPT, Crush, T3 Code, herdr, Herdr and VS Code) open as usual with the request on the clipboard: paste it as your first message (`Ctrl + Shift + V` in a terminal). Your assistant still asks before running commands or changing files, as it always does.
 
 If you remove the button from the panel, updates won't put it back.
 
@@ -109,11 +109,15 @@ T3 Code automatically adapts to our [desktop themes](desktop-themes.md). If you 
 
 If T3 Code shows one of your installed agents as turned off, turn it on in T3 Code's Settings > Providers.
 
+## herdr in a terminal
+
+[herdr](terminal.md#herdr) runs your AI coding agents' terminals in a background server, so they keep working when you close the terminal. It's in the OhMyDebn menu under Apps > AI, where it's listed as "herdr (agent TUI)", as well as under Apps > Terminals. From an existing terminal session, the `herdr` alias runs it directly, installing it first if it isn't there yet.
+
 ## Herdr
 
 [Herdr](https://github.com/herdrdev/herdr-app) is a desktop app for your terminals and AI coding agents. It keeps them in spaces and tabs, shows which agents are waiting for you, and runs any agent you have installed, such as OpenCode, Claude Code, Codex, Grok Build, and Pi. It's available as an optional installation. You can install it from the OhMyDebn menu (Apps > AI), where it's listed as "Herdr (agent GUI)". You can then run it from the menu.
 
-Your terminals keep running when you close Herdr's window, and after you log out, so you can come back to them; restarting your computer ends them. (On MX Linux started without systemd, they stop when you close the window.) It's a different app from the terminal [herdr](terminal.md#herdr), which you can install too.
+Your terminals keep running when you close Herdr's window, and after you log out, so you can come back to them; restarting your computer ends them. (On MX Linux started without systemd, they stop when you close the window.) It's a different app from the terminal [herdr](#herdr-in-a-terminal), which you can install too.
 
 Herdr updates come from the OhMyDebn repository whenever you update OhMyDebn. OhMyDebn builds it with its own update check and its usage reports turned off.
 

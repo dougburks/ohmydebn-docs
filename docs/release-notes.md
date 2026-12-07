@@ -7,6 +7,7 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 ### New
 
 - [Herdr](ai.md#herdr), a desktop app for your terminals and AI coding agents, is available from Apps > AI. Your terminals keep running when you close its window, and after you log out.
+- The terminal [herdr](terminal.md#herdr) is now in Apps > AI too, and it or Herdr can be your [default AI assistant](ai.md#default-ai-assistant). From a terminal, the `herdr` alias runs it, installing it first if it isn't there yet.
 
 ### Improvements
 
