@@ -933,6 +933,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#herdr-tui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Herdr TUI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#herdr-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Herdr App
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#visual-studio-code-with-github-copilot-ai" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1573,6 +1595,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#herdr-tui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Herdr TUI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#herdr-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Herdr App
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#visual-studio-code-with-github-copilot-ai" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1616,26 +1660,26 @@
 
   <h1>AI</h1>
 
-<p>OhMyDebn includes several different options for your AI needs: OpenCode, OpenCode Desktop, Claude Code, Claude Desktop, ChatGPT, Codex, Grok Build, Crush, Pi, Oh My Pi, T3 Code, and Visual Studio Code with GitHub Copilot AI.</p>
+<p>OhMyDebn includes several different options for your AI needs: OpenCode, OpenCode Desktop, Claude Code, Claude Desktop, ChatGPT, Codex, Grok Build, Crush, Pi, Oh My Pi, T3 Code, Herdr TUI and Herdr App, and Visual Studio Code with GitHub Copilot AI.</p>
 <h2 id="default-ai-assistant">Default AI Assistant</h2>
-<p>Hotkey Super + A always launches your <em>default</em> AI assistant, so whichever one you use most is just a keypress away. If you haven't picked one yet and OpenCode isn't installed, it opens the OhMyDebn menu on Apps &gt; AI instead, so you can choose any of them: the one you pick is installed and becomes your default. Until you pick one yourself, the default is OpenCode.</p>
+<p>Hotkey Super + A always launches your <em>default</em> AI assistant, so whichever one you use most is just a keypress away. If you haven't picked one yet and OpenCode isn't installed, it opens the OhMyDebn menu on Apps &gt; AI instead, so you can choose any of them: the one you pick is installed and becomes your default. Until you pick one yourself, the default is OpenCode, if it's installed.</p>
 <h2 id="the-ai-button">The AI button</h2>
 <p>The robot on the panel, right after the OhMyDebn menu's grinning face, opens a short list:</p>
 <ul>
-<li><strong>Open</strong> your default AI assistant (it names it, such as Open Claude Code), the same as Super + A.</li>
+<li><strong>Open</strong> your default AI assistant (it names it, such as Open Claude Code), the same as Super + A. If you haven't chosen one yet and OpenCode isn't installed, this item is <strong>Choose an AI assistant</strong> instead, which opens Apps &gt; AI.</li>
 <li><strong>Make a theme</strong>: your assistant asks what look or inspiration you have in mind, builds a new <a href="../desktop-themes/">desktop theme</a> and switches to it.</li>
 <li><strong>Make an app</strong>: your assistant asks what the app should do, builds it, and adds it to the Cinnamon menu.</li>
 <li><strong>Fix my desktop</strong>: your assistant checks your installation with <code>ohmydebn-doctor</code>, explains anything it finds, asks what you're seeing, and fixes the problem, asking before it changes anything.</li>
 <li><strong>Choose another assistant</strong> opens Apps &gt; AI, to open or install a different one.</li>
 </ul>
-<p>Make a theme, Make an app and Fix my desktop start your assistant with the request as its first message. OpenCode, Claude Code, Codex, Grok Build, Pi and Oh My Pi take it directly. The others (OpenCode Desktop, Claude Desktop, ChatGPT, Crush, T3 Code and VS Code) open as usual with the request on the clipboard: paste it as your first message (<code>Ctrl + Shift + V</code> in a terminal). Your assistant still asks before running commands or changing files, as it always does.</p>
+<p>Make a theme, Make an app and Fix my desktop start your assistant with the request as its first message. OpenCode, Claude Code, Codex, Grok Build, Pi and Oh My Pi take it directly. The others (OpenCode Desktop, Claude Desktop, ChatGPT, Crush, T3 Code, herdr, Herdr and VS Code) open as usual with the request on the clipboard: paste it as your first message (<code>Ctrl + Shift + V</code> in a terminal). Your assistant still asks before running commands or changing files, as it always does.</p>
 <p>If you remove the button from the panel, updates won't put it back.</p>
 <p>When you install one of these AI tools from the OhMyDebn menu, you'll be asked whether to make it your default. The default answer is no, so your current default stays unless you type <code>y</code>. The first one you install, if OpenCode isn't installed, becomes your default without the question.</p>
 <p>To change your default AI assistant at any time, go to OhMyDebn Menu &gt; Setup &gt; Defaults &gt; Agent. It lists the AI tools you have installed, marks your current default, and makes whichever one you pick the new default.</p>
-<p>If you're in a terminal, the <code>a</code> alias runs your default assistant directly in that terminal (or opens it on the current directory for GUI options like ChatGPT and VS Code; Claude Desktop, OpenCode Desktop and T3 Code just open).</p>
+<p>If you're in a terminal, the <code>a</code> alias runs your default assistant directly in that terminal (or opens it on the current directory for GUI options like ChatGPT and VS Code; Claude Desktop, OpenCode Desktop, T3 Code and Herdr App just open).</p>
 <h2 id="drop-down-console">Drop-down Console</h2>
 <p>Hotkey <code>Super</code> + the key left of <code>1</code> (<code>`</code> on a US keyboard) drops down a console: a terminal in the middle of your screen, above your other windows, running your <a href="#default-ai-assistant">default AI assistant</a>. Press the same keys again to hide it; if it's behind other windows or on another workspace, the press brings it back to you instead. Whatever runs in it keeps running while it's hidden, so you can ask your assistant something, hide the console, and come back to the same conversation from any workspace. It opens on the monitor your mouse is on, and stays floating even when <a href="../window-tiling/">window tiling</a> arranges your other windows.</p>
-<p>When your assistant exits, the console carries on as a shell. If your default assistant is a desktop app (Claude Desktop, ChatGPT, OpenCode Desktop, T3 Code or VS Code), or a terminal one you haven't installed yet, the console opens a shell and says so. Closing the console ends what was running in it; the next press starts a fresh one.</p>
+<p>When your assistant exits, the console carries on as a shell. If your default assistant is a desktop app (Claude Desktop, ChatGPT, OpenCode Desktop, T3 Code, Herdr App or VS Code), or a terminal one you haven't installed yet, the console opens a shell and says so. Closing the console ends what was running in it; the next press starts a fresh one.</p>
 <h2 id="opencode">OpenCode</h2>
 <p>OpenCode is available as an optional installation. You can install it from the OhMyDebn menu (Apps &gt; AI). <a href="https://opencode.ai/">OpenCode</a> runs in a terminal and automatically adapts to our <a href="../desktop-themes/">desktop themes</a>. If you pick a different theme in OpenCode, it keeps that choice instead. To follow your OhMyDebn theme again, pick the system theme there. From an existing terminal session, the <code>c</code> alias runs OpenCode directly.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/ohmydebn-opencode-cli.png" data-desc-position="bottom"><img alt="OhMyDebn opencode-cli" src="../images/ohmydebn-opencode-cli.png"></a></p>
@@ -1679,6 +1723,12 @@
 <p><a href="https://github.com/pingdotgg/t3code">T3 Code</a> is a desktop app that runs your AI coding agents side by side in one window. It isn't an AI assistant itself: it works with the agents you already have installed, such as OpenCode, Claude Code, Codex, Grok Build, and Pi, so install at least one of those first. T3 Code is available as an optional installation. You can install it from the OhMyDebn menu (Apps &gt; AI), where it's listed as "T3 Code (agent GUI)". You can then run it from the menu.</p>
 <p>T3 Code automatically adapts to our <a href="../desktop-themes/">desktop themes</a>. If you pick a different theme in T3 Code's own Settings &gt; Appearance, it keeps that choice instead. To follow your OhMyDebn theme again, select the OhMyDebn theme there.</p>
 <p>If T3 Code shows one of your installed agents as turned off, turn it on in T3 Code's Settings &gt; Providers.</p>
+<h2 id="herdr-tui">Herdr TUI</h2>
+<p><a href="../terminal/#herdr-tui">Herdr TUI</a> runs your AI coding agents' terminals in a background server, so they keep working when you close the terminal. It's in the OhMyDebn menu under Apps &gt; AI, where it's listed as "Herdr TUI (agent terminal)", as well as under Apps &gt; Terminals. From an existing terminal session, the <code>herdr</code> alias runs it directly, installing it first if it isn't there yet.</p>
+<h2 id="herdr-app">Herdr App</h2>
+<p><a href="https://github.com/herdrdev/herdr-app">Herdr App</a> is a desktop app for your terminals and AI coding agents. It keeps them in spaces and tabs, shows which agents are waiting for you, and runs any agent you have installed, such as OpenCode, Claude Code, Codex, Grok Build, and Pi. It's available as an optional installation. You can install it from the OhMyDebn menu (Apps &gt; AI), where it's listed as "Herdr App (agent GUI)". You can then run it from the menu.</p>
+<p>Your terminals keep running when you close Herdr App's window, and after you log out, so you can come back to them; restarting your computer ends them. (Without systemd, as on Devuan, LCOS or MX Linux started with sysvinit, they keep running when you close the window, but not after you log out.) It's a different app from <a href="#herdr-tui">Herdr TUI</a>, which runs in a terminal and which you can install too.</p>
+<p>Herdr App updates come from the OhMyDebn repository whenever you update OhMyDebn. OhMyDebn builds it with its own update check and its usage reports turned off.</p>
 <h2 id="visual-studio-code-with-github-copilot-ai">Visual Studio Code with GitHub Copilot AI</h2>
 <p><a href="https://code.visualstudio.com/">Visual Studio Code</a> with <a href="https://github.com/features/copilot">GitHub Copilot</a> is available as an optional installation. You can install it from the OhMyDebn menu (Apps &gt; AI or Apps &gt; Editors). You can run it from the menu or hotkey Ctrl + Super + S. That hotkey checks to see if it's installed first, so even on a new installation you can just press Ctrl + Super + S and it will install and then run.</p>
 <h2 id="ohmydebn-skill">OhMyDebn skill</h2>
