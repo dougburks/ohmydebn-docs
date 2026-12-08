@@ -31,7 +31,7 @@ When you switch themes, a short, silent intro plays on your desktop, behind your
 
 Every background has an intro. Most show the background itself at twilight: the light arrives from the top of the picture down, like a sunrise, and then a band of light crosses the scene, the same shimmer that crosses the OhMyDebn grin. That works for any background, including ones you add yourself and themes you install.
 
-Some of the themes included from Omarchy have their own animated intros, made by Omarchy for one of their backgrounds. With that background selected, its intro plays instead: Catppuccin (three of its backgrounds), Catppuccin Latte, Ethereal, Everforest, Flexoki Light, Hackerman, Last Horizon, Lumon, Matte Black, Miasma, Nord, Retro 82, Ristretto, Rose Pine, Vantablack and White.
+Some of the themes included from Omarchy have their own animated intros, made by Omarchy for one of their backgrounds. With that background selected, its intro plays instead: Catppuccin (three of its backgrounds), Catppuccin Latte, Ethereal, Everforest, Flexoki Light, Gruvbox, Hackerman, Jade Horse, Kanagawa, Last Horizon, Lumon, Lupine, Matte Black, Miasma, Nord (two of its backgrounds), Retro 82, Ristretto, Rose Pine, Solitude, Vantablack and White.
 
 To turn intros off, or back on, go to the OhMyDebn menu and select Appearance > Theme Intros.
 

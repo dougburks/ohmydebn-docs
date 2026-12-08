@@ -2,6 +2,39 @@ This page lists what's new in each OhMyDebn release, newest first. To get the la
 
 Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks/ohmydebn/releases).
 
+## 4.19.0
+
+### New
+
+- [Herdr App](ai.md#herdr-app), a desktop app for your terminals and AI coding agents, is available from Apps > AI. Your terminals keep running when you close its window, and after you log out.
+- [Herdr TUI](terminal.md#herdr-tui), the terminal version, is now in Apps > AI too, and it or Herdr App can be your [default AI assistant](ai.md#default-ai-assistant). From a terminal, the `herdr` alias runs it, installing it first if it isn't there yet.
+
+### Improvements
+
+- The [themes included from Omarchy](desktop-themes.md#themes-included-from-omarchy) are updated to Omarchy 4.6's. Gruvbox, Jade Horse, Kanagawa, Lupine and Solitude now have animated [intros](desktop-themes.md#theme-intros) of their own, and so does each of Nord's first two backgrounds. City View is now Nord's first background; if you're using Black Moon, you keep it. In Neovim, the Catppuccin, Catppuccin Latte, Everforest and Rose Pine themes now let your terminal's background show through.
+
+### Fixes
+
+- In [Sign a PDF](documents.md#sign-a-pdf), deleting or replacing a saved signature no longer changes the copies you've already placed with it. Before, after deleting one, its copies disappeared and the signed PDF couldn't be saved until you found and removed them.
+- The [theme carousel](desktop-themes.md#theme-carousel) ignores keys and clicks while it's applying the theme you picked. Before, pressing an arrow then could show another theme's name, and pressing R twice could remove a theme of your own while it was being applied.
+- Installing or updating OhMyDebn no longer stops partway when it can't reach your session's background services, as when it's run from a terminal that isn't your desktop login, or when a link it made earlier leads nowhere.
+- [Herdr TUI](terminal.md#herdr-tui) no longer says its config.toml is invalid and falls back to its defaults when it was installed from the OhMyDebn menu. Its own check for new versions, which OhMyDebn turns off because it's updated with OhMyDebn, is off again after you update.
+
+### Updated components
+
+Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai.md) are updated if you've installed them.
+
+- [Codex](ai.md#codex) updated to version 0.172.0
+- [Crush](ai.md#crush) updated to version 0.104.0
+- fastfetch updated to version 2.72.0
+- [Grok Build](ai.md#grok-build) updated to version 1.0.94
+- [LocalSend](utilities.md#localsend) updated to version 1.19.0, which includes security fixes
+- [Oh My Pi](ai.md#oh-my-pi) updated to version 19.3.0
+- [OpenCode](ai.md#opencode) updated to version 2.4.3
+- [Pi](ai.md#pi) updated to version 1.7.0
+- [Starship](terminal.md), the shell prompt, updated to version 1.28.0, which includes security fixes
+- [T3 Code](ai.md#t3-code) updated to version 0.1.13
+
 ## 4.18.0
 
 ### Supported distros
@@ -128,7 +161,7 @@ Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai
 ### Improvements
 
 - The [themes included from Omarchy](desktop-themes.md#themes-included-from-omarchy) are updated to Omarchy 4.5's, which adds a background to Ethereal. The first time you switch back to a theme after updating, it starts at its first background rather than the one you last had with it, unless that was one of your own.
-- [Codex](ai.md#codex) and [herdr](terminal.md#herdr) no longer check for new versions themselves, since they're updated with OhMyDebn. Before, they could offer to update themselves with their own installer, outside the package OhMyDebn installed.
+- [Codex](ai.md#codex) and [herdr](terminal.md#herdr-tui) no longer check for new versions themselves, since they're updated with OhMyDebn. Before, they could offer to update themselves with their own installer, outside the package OhMyDebn installed.
 
 ### Fixes
 
@@ -276,7 +309,7 @@ Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai
 - [T3 Code](ai.md#t3-code) updated to version 0.1.0. It now works with Pi too. The first time it starts, it copies your existing threads into its new format, so they carry over. You may need to sign in again to websites you opened inside T3 Code.
 - The terminal's Caskaydia Nerd Fonts updated to version 3.5.1
 - [Starship](terminal.md), the shell prompt, updated to version 1.27.0, which includes security fixes
-- [herdr](terminal.md#herdr) updated to version 0.9.5
+- [herdr](terminal.md#herdr-tui) updated to version 0.9.5
 - The tree-sitter tool that comes with [Neovim](text-editor.md#neovim) updated to version 0.27.1
 - fastfetch updated to version 2.70.0
 - lazygit updated to version 0.66.2
@@ -415,7 +448,7 @@ Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai
 - [cliamp](media.md) updated to version 2.3.0
 - fastfetch updated to version 2.69.0
 - gum updated to version 2.0.2
-- [herdr](terminal.md#herdr) updated to version 0.9.3
+- [herdr](terminal.md#herdr-tui) updated to version 0.9.3
 - ttfx updated to version 0.5.0
 
 ### Fixes

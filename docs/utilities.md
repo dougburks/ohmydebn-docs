@@ -34,7 +34,7 @@ To test your network or disk speed, open the OhMyDebn menu and choose Trigger > 
 
 ### velo
 
-For a closer look at your connection, choose Trigger > Speed Test > Speed and Bufferbloat (velo). [velo](https://github.com/bjarneo/velo) is a terminal speed test: it finds the nearest [speedtest.net](https://www.speedtest.net) server and measures latency and jitter, download and upload, and bufferbloat (how much your connection slows down while it's busy, which is what makes video calls and games lag during a big download), with a grade from A+ to D. It installs the first time you choose it. When you quit with `q`, the result of the last run stays on screen until you press Enter. You can also run `velo` in any terminal.
+For a closer look at your connection, choose Trigger > Speed Test > Speed and Bufferbloat (velo). [velo](https://github.com/bjarneo/velo) is a terminal speed test: it finds the nearest [speedtest.net](https://www.speedtest.net) server and measures latency and jitter, download and upload, and bufferbloat (how much your connection slows down while it's busy, which is what makes video calls and games lag during a big download), with a grade from A+ to D. It installs the first time you choose it. When you quit with `q`, the result of the last run stays on screen until you press Enter. Once it's installed, you can also run `velo` in any terminal.
 
 velo counts only its own test traffic, while the Network Speed Test above counts everything on your connection, so the two read differently if something else is downloading at the same time. They also test against different servers (speedtest.net and Netflix's fast.com).
 
@@ -53,6 +53,14 @@ Open the OhMyDebn menu and choose Trigger > Capture:
 ## LocalSend
 
 [LocalSend](https://github.com/localsend/localsend) is available as an optional installation. You can install it from the OhMyDebn menu (Apps > Utility). You can then run it from the menu and transfer files to other systems running LocalSend.
+
+The [firewall](firewall.md) blocks LocalSend's port, 53317, so other devices can't find this one or send files to it until you open it:
+
+```bash
+sudo ufw allow 53317
+```
+
+Without it, you can still send: if the other device doesn't show up in LocalSend's list, add it by its IP address.
 
 ## rclone
 
