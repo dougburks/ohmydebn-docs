@@ -94,6 +94,7 @@ A few things work differently without systemd:
 - Cinnamon becomes the default login session. Devuan's SLiM login manager has no session menu, so if you want a different desktop for a single login, press `F1` at the login screen.
 - There is no background timer to check for new OhMyDebn releases, so you won't get update notifications. Check for updates yourself from the OhMyDebn menu (Update > OhMyDebn) or with `Ctrl + Super + U`, as described in [Updating](updating.md).
 - Suspend, Restart, and Shutdown in the System menu, plus the SSH and Remote Desktop server status windows, use Devuan's own tools instead of systemd's.
+- In [Herdr App](ai.md#herdr-app), your terminals keep running when you close its window, but not after you log out.
 - The two [VPN](vpn.md) apps, Cloudflare WARP and Tailscale, aren't available. Each runs a background service that only systemd starts, so opening one from the OhMyDebn menu explains this instead of installing it.
 
 Everything else in OhMyDebn works the same.

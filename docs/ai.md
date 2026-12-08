@@ -117,7 +117,7 @@ If T3 Code shows one of your installed agents as turned off, turn it on in T3 Co
 
 [Herdr App](https://github.com/herdrdev/herdr-app) is a desktop app for your terminals and AI coding agents. It keeps them in spaces and tabs, shows which agents are waiting for you, and runs any agent you have installed, such as OpenCode, Claude Code, Codex, Grok Build, and Pi. It's available as an optional installation. You can install it from the OhMyDebn menu (Apps > AI), where it's listed as "Herdr App (agent GUI)". You can then run it from the menu.
 
-Your terminals keep running when you close Herdr App's window, and after you log out, so you can come back to them; restarting your computer ends them. (On MX Linux started without systemd, they stop when you close the window.) It's a different app from [Herdr TUI](#herdr-tui), which runs in a terminal and which you can install too.
+Your terminals keep running when you close Herdr App's window, and after you log out, so you can come back to them; restarting your computer ends them. (Without systemd, as on Devuan, LCOS or MX Linux started with sysvinit, they keep running when you close the window, but not after you log out.) It's a different app from [Herdr TUI](#herdr-tui), which runs in a terminal and which you can install too.
 
 Herdr App updates come from the OhMyDebn repository whenever you update OhMyDebn. OhMyDebn builds it with its own update check and its usage reports turned off.
 
