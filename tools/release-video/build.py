@@ -308,11 +308,11 @@ def scene_herdr(t, dur):
     fy = MENU_ZOOM[2] + (HERDR_ZOOM[2] - MENU_ZOOM[2]) * k
     img = zoom(frame, z, fx, fy)
     if t < HERDR_OPEN_AT:
-        caption(img, t, HERDR_OPEN_AT, "New: Herdr, in Apps > AI",
+        caption(img, t, HERDR_OPEN_AT, "New: Herdr App, in Apps > AI",
                 "A desktop app for your terminals and AI coding agents", accent=CYAN)
     elif t < HERDR_CLOSED_AT:
         caption(img, t - HERDR_OPEN_AT, HERDR_CLOSED_AT - HERDR_OPEN_AT, "Your terminals, in spaces and tabs",
-                "Herdr or the terminal herdr can be your default AI assistant", accent=VIOLET)
+                "It or Herdr TUI can be your default AI assistant", accent=VIOLET)
     else:
         caption(img, t - HERDR_CLOSED_AT, dur - HERDR_CLOSED_AT, "Close it, and they keep running",
                 "Open it again: everything is where you left it", accent=CYAN)
@@ -335,7 +335,7 @@ FIXES = [
     ("Sign a PDF keeps signatures you've placed", EMERALD),
     ("The theme carousel ignores keys while applying", EMERALD),
     ("Installs and updates no longer stop partway", EMERALD),
-    ("herdr's config.toml repaired", EMERALD),
+    ("Herdr TUI's config.toml repaired", EMERALD),
 ]
 UPDATED = "LocalSend 1.19.0 \u00b7 Starship 1.28.0 \u00b7 Codex 0.172.0 \u00b7 OpenCode 2.4.3 and more"
 FIXES_TITLE = "Plus fixes and updates"

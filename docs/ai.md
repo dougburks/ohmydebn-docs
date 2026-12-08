@@ -1,4 +1,4 @@
-OhMyDebn includes several different options for your AI needs: OpenCode, OpenCode Desktop, Claude Code, Claude Desktop, ChatGPT, Codex, Grok Build, Crush, Pi, Oh My Pi, T3 Code, herdr and its desktop app Herdr, and Visual Studio Code with GitHub Copilot AI.
+OhMyDebn includes several different options for your AI needs: OpenCode, OpenCode Desktop, Claude Code, Claude Desktop, ChatGPT, Codex, Grok Build, Crush, Pi, Oh My Pi, T3 Code, Herdr TUI and Herdr App, and Visual Studio Code with GitHub Copilot AI.
 
 ## Default AI Assistant
 
@@ -22,13 +22,13 @@ When you install one of these AI tools from the OhMyDebn menu, you'll be asked w
 
 To change your default AI assistant at any time, go to OhMyDebn Menu > Setup > Defaults > Agent. It lists the AI tools you have installed, marks your current default, and makes whichever one you pick the new default.
 
-If you're in a terminal, the `a` alias runs your default assistant directly in that terminal (or opens it on the current directory for GUI options like ChatGPT and VS Code; Claude Desktop, OpenCode Desktop, T3 Code and Herdr just open).
+If you're in a terminal, the `a` alias runs your default assistant directly in that terminal (or opens it on the current directory for GUI options like ChatGPT and VS Code; Claude Desktop, OpenCode Desktop, T3 Code and Herdr App just open).
 
 ## Drop-down Console
 
 Hotkey `Super` + the key left of `1` (`` ` `` on a US keyboard) drops down a console: a terminal in the middle of your screen, above your other windows, running your [default AI assistant](#default-ai-assistant). Press the same keys again to hide it; if it's behind other windows or on another workspace, the press brings it back to you instead. Whatever runs in it keeps running while it's hidden, so you can ask your assistant something, hide the console, and come back to the same conversation from any workspace. It opens on the monitor your mouse is on, and stays floating even when [window tiling](window-tiling.md) arranges your other windows.
 
-When your assistant exits, the console carries on as a shell. If your default assistant is a desktop app (Claude Desktop, ChatGPT, OpenCode Desktop, T3 Code, Herdr or VS Code), or a terminal one you haven't installed yet, the console opens a shell and says so. Closing the console ends what was running in it; the next press starts a fresh one.
+When your assistant exits, the console carries on as a shell. If your default assistant is a desktop app (Claude Desktop, ChatGPT, OpenCode Desktop, T3 Code, Herdr App or VS Code), or a terminal one you haven't installed yet, the console opens a shell and says so. Closing the console ends what was running in it; the next press starts a fresh one.
 
 ## OpenCode
 
@@ -109,17 +109,17 @@ T3 Code automatically adapts to our [desktop themes](desktop-themes.md). If you 
 
 If T3 Code shows one of your installed agents as turned off, turn it on in T3 Code's Settings > Providers.
 
-## herdr in a terminal
+## Herdr TUI
 
-[herdr](terminal.md#herdr) runs your AI coding agents' terminals in a background server, so they keep working when you close the terminal. It's in the OhMyDebn menu under Apps > AI, where it's listed as "herdr (agent TUI)", as well as under Apps > Terminals. From an existing terminal session, the `herdr` alias runs it directly, installing it first if it isn't there yet.
+[Herdr TUI](terminal.md#herdr-tui) runs your AI coding agents' terminals in a background server, so they keep working when you close the terminal. It's in the OhMyDebn menu under Apps > AI, where it's listed as "Herdr TUI (agent terminal)", as well as under Apps > Terminals. From an existing terminal session, the `herdr` alias runs it directly, installing it first if it isn't there yet.
 
-## Herdr
+## Herdr App
 
-[Herdr](https://github.com/herdrdev/herdr-app) is a desktop app for your terminals and AI coding agents. It keeps them in spaces and tabs, shows which agents are waiting for you, and runs any agent you have installed, such as OpenCode, Claude Code, Codex, Grok Build, and Pi. It's available as an optional installation. You can install it from the OhMyDebn menu (Apps > AI), where it's listed as "Herdr (agent GUI)". You can then run it from the menu.
+[Herdr App](https://github.com/herdrdev/herdr-app) is a desktop app for your terminals and AI coding agents. It keeps them in spaces and tabs, shows which agents are waiting for you, and runs any agent you have installed, such as OpenCode, Claude Code, Codex, Grok Build, and Pi. It's available as an optional installation. You can install it from the OhMyDebn menu (Apps > AI), where it's listed as "Herdr App (agent GUI)". You can then run it from the menu.
 
-Your terminals keep running when you close Herdr's window, and after you log out, so you can come back to them; restarting your computer ends them. (On MX Linux started without systemd, they stop when you close the window.) It's a different app from the terminal [herdr](#herdr-in-a-terminal), which you can install too.
+Your terminals keep running when you close Herdr App's window, and after you log out, so you can come back to them; restarting your computer ends them. (On MX Linux started without systemd, they stop when you close the window.) It's a different app from [Herdr TUI](#herdr-tui), which runs in a terminal and which you can install too.
 
-Herdr updates come from the OhMyDebn repository whenever you update OhMyDebn. OhMyDebn builds it with its own update check and its usage reports turned off.
+Herdr App updates come from the OhMyDebn repository whenever you update OhMyDebn. OhMyDebn builds it with its own update check and its usage reports turned off.
 
 ## Visual Studio Code with GitHub Copilot AI
 

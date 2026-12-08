@@ -137,7 +137,7 @@ This page lists OhMyDebn's stock hotkeys.
 | `Ctrl + Alt + D` | Animated OhMyDebn logo demo |
 | `Ctrl + Alt + W` | Cloudflare WARP |
 | `Ctrl + Alt + C` | Claude Code |
-| `Ctrl + Super + Return` | [herdr](terminal.md#herdr) |
+| `Ctrl + Super + Return` | [Herdr TUI](terminal.md#herdr-tui) |
 | `Super + Alt + Return` | [tmux](terminal.md#tmux) terminal |
 
 ## Browser (Brave Origin / Chromium)

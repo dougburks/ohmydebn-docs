@@ -9,7 +9,7 @@
 # and the real session is never locked.
 #
 # 4.19.0's clips, both on an empty workspace of this desktop:
-# - herdr: Apps > AI, down to Herdr (agent GUI), Enter: Herdr opens on
+# - herdr: Apps > AI, down to Herdr App (agent GUI), Enter: Herdr opens on
 #   the space it already has, fastfetch runs in its terminal, its window
 #   closes (Alt+F4) and Herdr opens again with fastfetch still there.
 #   Needs herdr-app installed and opened once beforehand, with its
@@ -75,7 +75,7 @@ xdotool mousemove $(( SW / 2 )) $(( SH * 9 / 10 ))
 sleep 1
 
 # Apps > AI, opened by the menu's own argument rather than through the
-# OhMyDebn menu. Herdr (agent GUI) is its thirteenth row; its search looks
+# OhMyDebn menu. Herdr App (agent GUI) is its thirteenth row; its search looks
 # through the whole menu, so the row is reached with Down.
 if [[ "$CLIPS" == *" herdr "* ]]; then
   rec herdr 22

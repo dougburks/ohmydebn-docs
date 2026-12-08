@@ -6,8 +6,8 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 
 ### New
 
-- [Herdr](ai.md#herdr), a desktop app for your terminals and AI coding agents, is available from Apps > AI. Your terminals keep running when you close its window, and after you log out.
-- The terminal [herdr](terminal.md#herdr) is now in Apps > AI too, and it or Herdr can be your [default AI assistant](ai.md#default-ai-assistant). From a terminal, the `herdr` alias runs it, installing it first if it isn't there yet.
+- [Herdr App](ai.md#herdr-app), a desktop app for your terminals and AI coding agents, is available from Apps > AI. Your terminals keep running when you close its window, and after you log out.
+- [Herdr TUI](terminal.md#herdr-tui), the terminal version, is now in Apps > AI too, and it or Herdr App can be your [default AI assistant](ai.md#default-ai-assistant). From a terminal, the `herdr` alias runs it, installing it first if it isn't there yet.
 
 ### Improvements
 
@@ -18,7 +18,7 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 - In [Sign a PDF](documents.md#sign-a-pdf), deleting or replacing a saved signature no longer changes the copies you've already placed with it. Before, after deleting one, its copies disappeared and the signed PDF couldn't be saved until you found and removed them.
 - The [theme carousel](desktop-themes.md#theme-carousel) ignores keys and clicks while it's applying the theme you picked. Before, pressing an arrow then could show another theme's name, and pressing R twice could remove a theme of your own while it was being applied.
 - Installing or updating OhMyDebn no longer stops partway when it can't reach your session's background services, as when it's run from a terminal that isn't your desktop login, or when a link it made earlier leads nowhere.
-- [herdr](terminal.md#herdr) no longer says its config.toml is invalid and falls back to its defaults when it was installed from the OhMyDebn menu. Its own check for new versions, which OhMyDebn turns off because herdr is updated with OhMyDebn, is off again after you update.
+- [Herdr TUI](terminal.md#herdr-tui) no longer says its config.toml is invalid and falls back to its defaults when it was installed from the OhMyDebn menu. Its own check for new versions, which OhMyDebn turns off because it's updated with OhMyDebn, is off again after you update.
 
 ### Updated components
 
@@ -161,7 +161,7 @@ Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai
 ### Improvements
 
 - The [themes included from Omarchy](desktop-themes.md#themes-included-from-omarchy) are updated to Omarchy 4.5's, which adds a background to Ethereal. The first time you switch back to a theme after updating, it starts at its first background rather than the one you last had with it, unless that was one of your own.
-- [Codex](ai.md#codex) and [herdr](terminal.md#herdr) no longer check for new versions themselves, since they're updated with OhMyDebn. Before, they could offer to update themselves with their own installer, outside the package OhMyDebn installed.
+- [Codex](ai.md#codex) and [herdr](terminal.md#herdr-tui) no longer check for new versions themselves, since they're updated with OhMyDebn. Before, they could offer to update themselves with their own installer, outside the package OhMyDebn installed.
 
 ### Fixes
 
@@ -309,7 +309,7 @@ Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai
 - [T3 Code](ai.md#t3-code) updated to version 0.1.0. It now works with Pi too. The first time it starts, it copies your existing threads into its new format, so they carry over. You may need to sign in again to websites you opened inside T3 Code.
 - The terminal's Caskaydia Nerd Fonts updated to version 3.5.1
 - [Starship](terminal.md), the shell prompt, updated to version 1.27.0, which includes security fixes
-- [herdr](terminal.md#herdr) updated to version 0.9.5
+- [herdr](terminal.md#herdr-tui) updated to version 0.9.5
 - The tree-sitter tool that comes with [Neovim](text-editor.md#neovim) updated to version 0.27.1
 - fastfetch updated to version 2.70.0
 - lazygit updated to version 0.66.2
@@ -448,7 +448,7 @@ Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai
 - [cliamp](media.md) updated to version 2.3.0
 - fastfetch updated to version 2.69.0
 - gum updated to version 2.0.2
-- [herdr](terminal.md#herdr) updated to version 0.9.3
+- [herdr](terminal.md#herdr-tui) updated to version 0.9.3
 - ttfx updated to version 0.5.0
 
 ### Fixes
