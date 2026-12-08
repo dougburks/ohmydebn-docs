@@ -7,7 +7,7 @@ recordings and, in some releases, theme backgrounds) and piped to ffmpeg.
 Each release edits this for its own New and Improvements items: VERSION,
 the scenes between scene_new and scene_fixes, FIXES and UPDATED (empty
 when no component was updated), and the segment lists cut to its
-recordings. This is 4.18.0's, and git history
+recordings. This is 4.19.0's, and git history
 keeps each release's from then on.
 
 Usage: build.py <work dir> <output.mp4>
@@ -18,7 +18,7 @@ import subprocess
 import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-VERSION = "4.18"  # as the title cards show it
+VERSION = "4.19"  # as the title cards show it
 W, H, FPS = 1920, 1080, 30
 # This repo's own screenshots, for the opening pans.
 IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "images")
@@ -262,24 +262,21 @@ def scene_new(t, dur):
     return img
 
 
-# Cut to record.sh's sleeps. The ai clip: two seconds of the panel alone
-# (slowed, so the caption can be read while nothing moves), then the
-# picker from when its rows appear (it opens as an empty box for about
-# two seconds) through the list of every assistant. Cropped from the left,
-# where the panel's robot is.
-AI_SEGS = [(0.0, 2.0, 0.6), (4.5, 12.0, 1.0)]
-AI_PANEL_END = 2.0 / 0.6       # when the picker appears in the cut clip
-AI_LIST_AT = AI_PANEL_END + 3.0  # when Choose another assistant opens the list
-# The robot, in the cut clip's 1920x1080 frame (the panel's third button).
-ROBOT = (96, 17)
-# The picker and the list, closer, with the list's last row above the
-# caption.
-AI_PICKER_ZOOM = (1.5, 0.5, 0.435)
-# The carousel clip: the terminal, the carousel browsing three themes to
-# Matte Black, Enter, and its intro playing behind the terminal until it
+# Cut to record.sh's sleeps. The herdr clip: Apps > AI opening and the
+# Down presses to Herdr, sped up; then Herdr opening, fastfetch, the window
+# closing (the desktop alone) and Herdr opening again with fastfetch still
+# there, at full speed.
+HERDR_SEGS = [(1.0, 7.6, 1.6), (7.6, 21.0, 1.0)]
+HERDR_OPEN_AT = (7.6 - 1.0) / 1.6        # when Herdr's window appears
+HERDR_CLOSED_AT = HERDR_OPEN_AT + 14.0 - 7.6  # when Alt+F4 closes it
+# Closer, on the menu (above the middle) and then on Herdr's window.
+MENU_ZOOM = (1.3, 0.5, 0.3)
+HERDR_ZOOM = (1.25, 0.5, 0.47)
+# The carousel clip: the terminal, the carousel browsing four themes to
+# Lupine, Enter, and its intro playing behind the terminal until it
 # settles on the still. CAROUSEL_INTRO_AT is when Enter applies it.
-CAROUSEL_SEGS = [(0.5, 20.5, 1.0)]
-CAROUSEL_INTRO_AT = 9.3
+CAROUSEL_SEGS = [(1.5, 18.5, 1.0)]
+CAROUSEL_INTRO_AT = 8.5
 
 
 def zoom(img, z, fx=0.5, fy=0.5):
@@ -302,30 +299,23 @@ def ring(img, x, y, r, alpha, color=CYAN):
     img.alpha_composite(layer)
 
 
-def scene_ai(t, dur):
-    frame = AI.at(t)
-    # Close in on the panel's top-left corner, then out to the picker as it
-    # opens. zoom() keeps the corner in view at any size.
-    z0 = 3.4
-    zf, fx, fy = AI_PICKER_ZOOM
-    k = ease((t - (AI_PANEL_END - 0.35)) / 0.9)
-    if k <= 0:
-        img = zoom(frame, z0, 0.0, 0.0)
-        pulse = 0.5 + 0.5 * math.sin(t * 4.2)
-        ring(img, ROBOT[0] * z0, ROBOT[1] * z0 + 4, 74 + 8 * pulse, fade(t, AI_PANEL_END, 0.5, 0.3))
+def scene_herdr(t, dur):
+    frame = HERDR.at(t)
+    # From the menu to Herdr's window: the zoom and its focus move together.
+    k = ease((t - (HERDR_OPEN_AT - 0.4)) / 0.8)
+    z = MENU_ZOOM[0] + (HERDR_ZOOM[0] - MENU_ZOOM[0]) * k
+    fx = MENU_ZOOM[1] + (HERDR_ZOOM[1] - MENU_ZOOM[1]) * k
+    fy = MENU_ZOOM[2] + (HERDR_ZOOM[2] - MENU_ZOOM[2]) * k
+    img = zoom(frame, z, fx, fy)
+    if t < HERDR_OPEN_AT:
+        caption(img, t, HERDR_OPEN_AT, "New: Herdr, in Apps > AI",
+                "A desktop app for your terminals and AI coding agents", accent=CYAN)
+    elif t < HERDR_CLOSED_AT:
+        caption(img, t - HERDR_OPEN_AT, HERDR_CLOSED_AT - HERDR_OPEN_AT, "Your terminals, in spaces and tabs",
+                "Herdr or the terminal herdr can be your default AI assistant", accent=VIOLET)
     else:
-        # Both the zoom and its focus move, from the corner to the picker.
-        z = z0 + (zf - z0) * k
-        img = zoom(frame, z, fx * k, fy * k)
-    if t < AI_PANEL_END:
-        caption(img, t, AI_PANEL_END, "New: an AI button on the panel",
-                "The robot, right after the OhMyDebn menu's button", accent=CYAN)
-    elif t < AI_LIST_AT:
-        caption(img, t - AI_PANEL_END, AI_LIST_AT - AI_PANEL_END, "Open your AI assistant",
-                "Or have it make you a theme or an app, or fix your desktop", accent=VIOLET)
-    else:
-        caption(img, t - AI_LIST_AT, dur - AI_LIST_AT, "Or choose from every assistant",
-                "Not picked one yet? Super + A offers them all too", accent=CYAN)
+        caption(img, t - HERDR_CLOSED_AT, dur - HERDR_CLOSED_AT, "Close it, and they keep running",
+                "Open it again: everything is where you left it", accent=CYAN)
     return img
 
 
@@ -333,22 +323,22 @@ def scene_carousel(t, dur):
     img = CAROUSEL.at(t)
     if t < CAROUSEL_INTRO_AT:
         # At the top: the carousel's Cancel and Apply are at the bottom.
-        caption(img, t, CAROUSEL_INTRO_AT, "The theme carousel floats over your desktop",
+        caption(img, t, CAROUSEL_INTRO_AT, "Themes updated to Omarchy 4.6's",
                 keys=["Ctrl", "Super", "T"], accent=CYAN, top=True)
     else:
-        caption(img, t - CAROUSEL_INTRO_AT, dur - CAROUSEL_INTRO_AT, "Theme intros now play behind your windows",
-                "Keep working while one plays, or click the desktop to skip it", accent=VIOLET)
+        caption(img, t - CAROUSEL_INTRO_AT, dur - CAROUSEL_INTRO_AT, "Five more themes have intros",
+                "Gruvbox, Jade Horse, Kanagawa, Lupine and Solitude", accent=VIOLET)
     return img
 
 
 FIXES = [
-    ("Now on Pop!_OS 26.04 and Linux Mint 27", CYAN),
-    ("Cinnamon's Wayland session: tiling, screenshots, the console", EMERALD),
-    ("Aether themes apply without restarting Cinnamon", EMERALD),
-    ("Terminal settings carried over to newer Alacritty", EMERALD),
+    ("Sign a PDF keeps signatures you've placed", EMERALD),
+    ("The theme carousel ignores keys while applying", EMERALD),
+    ("Installs and updates no longer stop partway", EMERALD),
+    ("herdr's config.toml repaired", EMERALD),
 ]
-UPDATED = "OpenCode 2.4.1 \u00b7 Codex 0.171.0 \u00b7 Grok Build 1.0.92 \u00b7 SO-CRATES 5.4.0 and more"
-FIXES_TITLE = "Plus new distros, fixes and updates"
+UPDATED = "LocalSend 1.19.0 \u00b7 Starship 1.28.0 \u00b7 Codex 0.172.0 \u00b7 OpenCode 2.4.3 and more"
+FIXES_TITLE = "Plus fixes and updates"
 
 
 def scene_fixes(t, dur):
@@ -406,14 +396,14 @@ if __name__ == "__main__":
 
     BACKDROP = backdrop()
     LOGO = logo(600)
-    AI = Clip(os.path.join(RAW, "ai.mp4"), AI_SEGS, crop_x=0)
+    HERDR = Clip(os.path.join(RAW, "herdr.mp4"), HERDR_SEGS)
     CAROUSEL = Clip(os.path.join(RAW, "carousel.mp4"), CAROUSEL_SEGS)
 
     scenes = [
         (scene_intro, 3.6),
         (scene_what, 8.4),
         (scene_new, 2.2),
-        (scene_ai, AI.length),
+        (scene_herdr, HERDR.length),
         (scene_carousel, CAROUSEL.length),
         (scene_fixes, 6.0),
         (scene_outro, 4.6),

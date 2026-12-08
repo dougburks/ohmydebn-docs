@@ -1,32 +1,35 @@
 #!/bin/bash
 # Records the raw clips for a release's social media video; build.py turns
 # them into the video. Each release rewrites the clips for its own New and
-# Improvements items; this is 4.18.0's, and git history keeps each
+# Improvements items; this is 4.19.0's, and git history keeps each
 # release's from then on. Run it on an OhMyDebn desktop running the new
 # release, with a work directory outside the repositories. Whatever the
 # clips are, a recording leaves the desktop as it found it: a clip that
 # changes a setting puts it back, clips play out on an empty workspace,
 # and the real session is never locked.
 #
-# 4.18.0's clips, both on an empty workspace of this desktop:
-# - ai: the panel's AI button picker (what clicking the robot opens), then
-#   its "Choose another assistant" item, which lists every assistant.
-#   Closed without starting anything; the default assistant is untouched.
+# 4.19.0's clips, both on an empty workspace of this desktop:
+# - herdr: Apps > AI, down to Herdr (agent GUI), Enter: Herdr opens on
+#   the space it already has, fastfetch runs in its terminal, its window
+#   closes (Alt+F4) and Herdr opens again with fastfetch still there.
+#   Needs herdr-app installed and opened once beforehand, with its
+#   welcome closed, one space made, and its terminal cleared. The terminal
+#   keeps running in herdr-core, and the clip leaves it cleared again.
 # - carousel: a terminal showing the release notes, the theme carousel
-#   floating over it, three themes to the left to Matte Black, and Enter:
-#   its ship-at-sea intro plays on the desktop behind the terminal. This
+#   floating over it, four themes to the left to Lupine, and Enter: its
+#   cherry-blossom intro plays on the desktop behind the terminal. This
 #   one changes the theme, so the script puts back the theme and the
 #   background it found afterwards (and says so if it couldn't).
-# build.py's AI_SEGS, CAROUSEL_SEGS and the caption times are cut to the
-# sleeps below; change them together.
+# build.py's HERDR_SEGS, CAROUSEL_SEGS and the caption times are cut to
+# the sleeps below; change them together.
 # Usage: record.sh <work dir> [clip...]   (clips go to <work dir>/raw;
 #        all of them unless some are named, to redo just those)
-# OHMYDEBN_MENU runs another ohmydebn-menu for the ai clip, such as a
+# OHMYDEBN_MENU runs another ohmydebn-menu for the herdr clip, such as a
 # checkout's with a fix the installed package doesn't have yet.
 set -uo pipefail
 WORK="$1"
 shift
-CLIPS=" ${*:-ai carousel} "
+CLIPS=" ${*:-herdr carousel} "
 OUT="$WORK/raw"
 mkdir -p "$OUT"
 BIN=/usr/share/ohmydebn/bin
@@ -60,34 +63,53 @@ ORIG_BG_INDEX=$(find -L ~/.config/ohmydebn/backgrounds/"$ORIG_THEME"/ ~/.config/
   grep -nxF "$ORIG_BG" | cut -d: -f1)
 echo "theme $ORIG_THEME, background ${ORIG_BG##*/} (#${ORIG_BG_INDEX:-?})"
 
+if [[ "$CLIPS" == *" herdr "* ]] && pgrep -x herdr-app >/dev/null; then
+  echo "close Herdr's window first" >&2
+  exit 1
+fi
+
 ORIG_DESKTOP=$(xdotool get_desktop)
 xdotool set_desktop 1
 # Out of the way, so the pointer highlights no row of a list.
 xdotool mousemove $(( SW / 2 )) $(( SH * 9 / 10 ))
 sleep 1
 
-# The robot's picker, opened by its command rather than by clicking the
-# panel, which runs the same. The first two seconds show the panel alone,
-# for build.py to zoom in on the robot.
-# Its search looks through the whole menu rather than these rows, so the
-# last row, Choose another assistant, is reached with Down.
-if [[ "$CLIPS" == *" ai "* ]]; then
-  rec ai 15
+# Apps > AI, opened by the menu's own argument rather than through the
+# OhMyDebn menu. Herdr (agent GUI) is its thirteenth row; its search looks
+# through the whole menu, so the row is reached with Down.
+if [[ "$CLIPS" == *" herdr "* ]]; then
+  rec herdr 22
+  sleep 1
+  setsid bash "$MENU" ai </dev/null >/dev/null 2>&1 &
   sleep 2
-  setsid bash "$MENU" ai-button </dev/null >/dev/null 2>&1 &
-  sleep 3
-  for _ in 1 2 3 4; do xdotool key Down; sleep 0.45; done
+  for _ in $(seq 12); do xdotool key Down; sleep 0.3; done
   sleep 0.8
-  xdotool key Return; sleep 5
-  close_menus
-  done_rec ai
+  xdotool key Return
+  HERDR_WIN=$(xdotool search --sync --class herdr-app | head -1)
+  sleep 2.5
+  xdotool windowactivate --sync "$HERDR_WIN"
+  xdotool type --delay 70 fastfetch; xdotool key Return
+  sleep 3
+  # Closed, then the desktop alone for a moment: the terminal goes on in
+  # herdr-core.
+  xdotool key alt+F4
+  sleep 2
+  setsid /usr/share/ohmydebn/bin/ohmydebn-herdr-app </dev/null >/dev/null 2>&1 &
+  HERDR_WIN=$(xdotool search --sync --class herdr-app | head -1)
+  done_rec herdr
+  # Leave it as it was: the terminal cleared, the window closed.
+  xdotool windowactivate --sync "$HERDR_WIN"
+  xdotool type clear; xdotool key Return
+  sleep 0.5
+  xdotool key alt+F4
+  sleep 1
 fi
 
 if [[ "$CLIPS" == *" carousel "* ]]; then
 
   # A terminal to show the carousel and the intro in front of: the release
   # notes, read-only, in Neovim, left of center so the desktop shows around it.
-  setsid alacritty --title "OhMyDebn release notes" -e nvim -R "+/^## 4.18.0" "+normal zt" \
+  setsid alacritty --title "OhMyDebn release notes" -e nvim -R "+/^## 4.19.0" "+normal zt" \
     "$DOCS/docs/release-notes.md" </dev/null >/dev/null 2>&1 &
   TERM_PID=$!
   sleep 2.5
@@ -101,10 +123,10 @@ if [[ "$CLIPS" == *" carousel "* ]]; then
   sleep 1
   setsid "$BIN/ohmydebn-theme-carousel" </dev/null >/dev/null 2>&1 &
   sleep 3
-  for _ in 1 2 3; do xdotool key Left; sleep 1.4; done
+  for _ in 1 2 3 4; do xdotool key Left; sleep 1.2; done
   sleep 1.3
   xdotool key Return
-  # The intro: about seven and a half seconds, then the still.
+  # Lupine's intro: seven and a half seconds, then the still.
   done_rec carousel
 
   sleep 2
