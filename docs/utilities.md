@@ -54,6 +54,14 @@ Open the OhMyDebn menu and choose Trigger > Capture:
 
 [LocalSend](https://github.com/localsend/localsend) is available as an optional installation. You can install it from the OhMyDebn menu (Apps > Utility). You can then run it from the menu and transfer files to other systems running LocalSend.
 
+The [firewall](firewall.md) blocks LocalSend's port, 53317, so other devices can't find this one or send files to it until you open it:
+
+```bash
+sudo ufw allow 53317
+```
+
+Without it, you can still send: if the other device doesn't show up in LocalSend's list, add it by its IP address.
+
 ## rclone
 
 [rclone](https://rclone.org/) syncs files to and from cloud storage from the command line. It is available as an optional installation from the OhMyDebn menu (Apps > Utility). Picking it installs rclone if needed and then opens a [terminal](terminal.md) showing its help, ready for whatever remote you want to configure. It isn't available on Kali, whose repositories don't have it.
