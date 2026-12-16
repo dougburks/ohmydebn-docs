@@ -149,6 +149,8 @@ Herdr App updates come from the OhMyDebn repository whenever you update OhMyDebn
 
 [Visual Studio Code](https://code.visualstudio.com/) with [GitHub Copilot](https://github.com/features/copilot) is available as an optional installation. You can install it from the OhMyDebn menu (Apps > AI or Apps > Editors). You can run it from the menu or hotkey Ctrl + Super + S. That hotkey checks to see if it's installed first, so even on a new installation you can just press Ctrl + Super + S and it will install and then run.
 
+OhMyDebn turns off VS Code's telemetry, which it would otherwise send to Microsoft, by setting `"telemetry.telemetryLevel": "off"` in its settings. To send it, change Telemetry Level in VS Code's Settings. OhMyDebn does this only once, so your choice stays. GitHub Copilot's own data collection follows your GitHub account's settings.
+
 ## OhMyDebn skill
 
 OhMyDebn includes an OhMyDebn skill that most of these AI tools, including Claude Code, OpenCode, OpenCode Desktop, Codex, Crush and Pi, can use to understand more about the underlying platform:
