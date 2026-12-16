@@ -7,7 +7,7 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 ### Improvements
 
 - [Codex](ai.md#codex), [Grok Build](ai.md#grok-build), [Crush](ai.md#crush), [T3 Code](ai.md#t3-code) and [Visual Studio Code](ai.md#visual-studio-code-with-github-copilot-ai) no longer send usage data to the companies that make them. Each one's section says how to turn it back on if you'd like to.
-- [Brave Origin](browser.md) no longer sends Brave its product analytics or daily usage ping. If you already use it, this happens the first time you update while Brave is closed. You can turn either back on in Brave's privacy settings.
+- [Brave Origin](browser.md) and [Brave Browser](browser.md#installing-other-browsers) no longer send Brave their product analytics or daily usage ping. If you already use one, this happens the next time you open it from the OhMyDebn menu or hotkey, or update OhMyDebn while it's closed. You can turn either back on in Brave's privacy settings.
 
 ### Fixes
 
