@@ -4,6 +4,10 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 
 ## 4.20.0
 
+### Improvements
+
+- [Codex](ai.md#codex), [Grok Build](ai.md#grok-build), [Crush](ai.md#crush) and [T3 Code](ai.md#t3-code) no longer send usage data to the companies that make them. Each one's section says how to turn it back on if you'd like to.
+
 ### Fixes
 
 - [Pi](ai.md#pi) and [Oh My Pi](ai.md#oh-my-pi) no longer check for new versions themselves, since they're updated with OhMyDebn. Before, they told you to run their own update command, which failed, or for Oh My Pi could install a second copy of it outside the package OhMyDebn installed.

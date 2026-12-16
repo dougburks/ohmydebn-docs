@@ -77,11 +77,20 @@ Claude Desktop updates come from Anthropic's own repository whenever you update 
 
 Codex updates come from the OhMyDebn repository whenever you update OhMyDebn, so Codex doesn't check for new versions itself. To have it check anyway, set `check_for_update_on_startup = true` in `~/.codex/config.toml`.
 
+OhMyDebn also turns off Codex's usage analytics, which it would otherwise send to OpenAI. To send them, add these lines to `~/.codex/config.toml`:
+
+```toml
+[analytics]
+enabled = true
+```
+
 ## Grok Build
 
 [Grok Build](https://x.ai/cli) is xAI's terminal-based coding agent and is available as an optional installation. You can install it from the OhMyDebn menu (Apps > AI), where it's listed as "Grok Build (xAI CLI)". From an existing terminal session, the `grok` alias runs it directly. Grok Build automatically adapts to our [desktop themes](desktop-themes.md).
 
 Grok Build needs either a SuperGrok or X Premium+ subscription, which you sign in with by running `grok login`, or an xAI API key from [console.x.ai](https://console.x.ai), which you set as the `XAI_API_KEY` environment variable.
+
+OhMyDebn starts Grok Build, from the menu, the `grok` alias or T3 Code, with its product analytics, usage metrics and crash reports turned off. To send them, add `export GROK_TELEMETRY_ENABLED=true` to `~/.xsessionrc`, then log out and back in.
 
 ## Crush
 
@@ -93,13 +102,19 @@ Crush adapts to our [desktop themes](desktop-themes.md): a new theme shows the n
 
 Crush updates come from the OhMyDebn repository whenever you update OhMyDebn.
 
+OhMyDebn turns off Crush's usage metrics, which it would otherwise send to Charm: it sets `"disable_metrics": true` under `"options"` in `~/.config/crush/crush.json`. To send them, change that to `false`. OhMyDebn does this only once, so your choice stays.
+
 ## Pi
 
 [Pi](https://github.com/earendil-works/pi) is a terminal-based coding agent from earendil-works and is available as an optional installation. You can install it from the OhMyDebn menu (Apps > AI). From an existing terminal session, the `pi` alias runs it directly.
 
+Pi updates come from the OhMyDebn repository whenever you update OhMyDebn, so Pi doesn't check for new versions itself.
+
 ## Oh My Pi
 
 [Oh My Pi](https://github.com/can1357/oh-my-pi) is Stencil Labs' extended version of [Pi](#pi): a terminal-based coding agent with built-in code navigation and debugging, and support for many AI providers, including signing in with a subscription you already have. It's available as an optional installation. You can install it from the OhMyDebn menu (Apps > AI), where it's listed as "Oh My Pi (Stencil Labs)". From an existing terminal session, the `omp` alias runs it directly. Oh My Pi automatically adapts to our [desktop themes](desktop-themes.md).
+
+Oh My Pi updates come from the OhMyDebn repository whenever you update OhMyDebn, so OhMyDebn turns off its own update check and auto-update when it installs Oh My Pi. Its update command can't update OhMyDebn's copy, so leave these off.
 
 ## T3 Code
 
@@ -108,6 +123,8 @@ Crush updates come from the OhMyDebn repository whenever you update OhMyDebn.
 T3 Code automatically adapts to our [desktop themes](desktop-themes.md). If you pick a different theme in T3 Code's own Settings > Appearance, it keeps that choice instead. To follow your OhMyDebn theme again, select the OhMyDebn theme there.
 
 If T3 Code shows one of your installed agents as turned off, turn it on in T3 Code's Settings > Providers.
+
+OhMyDebn starts T3 Code with its product usage data and diagnostic traces turned off. To send them, add `export T3CODE_TELEMETRY_ENABLED=true` to `~/.xsessionrc`, then log out and back in.
 
 ## Herdr TUI
 
