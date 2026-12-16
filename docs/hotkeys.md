@@ -230,7 +230,7 @@ For the full list of all Neovim hotkeys configured by LazyVim, please see <https
 
 ## Customizing keybindings
 
-Your own keybindings live in `~/.config/ohmydebn/keybindings.txt`. OhMyDebn applies that file on top of the stock keybindings every time `ohmydebn-update` runs, when you close the editor opened by `ohmydebn-keybindings-edit`, and whenever you run `ohmydebn-keybindings-apply`. Copy the file to another OhMyDebn machine and run `ohmydebn-keybindings-apply` there to get the same keybindings.
+Your own keybindings live in `~/.config/ohmydebn/keybindings.txt`. OhMyDebn applies that file on top of the stock keybindings every time `ohmydebn-update` runs, when you close the editor opened by `ohmydebn-keybindings-edit`, and whenever you run `ohmydebn-keybindings-apply`. Copy the file to another OhMyDebn machine and run `ohmydebn-keybindings-apply` there to get the same keybindings. The file is run as a script, so any command in it runs too, at the next update: only use a keybindings file you wrote yourself or have read through.
 
 To get started, run `ohmydebn-keybindings-edit` or choose OhMyDebn Menu > Setup > Keybindings. That creates the file from a commented template, opens it in the editor, and applies it when you close the editor.
 

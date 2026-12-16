@@ -12,6 +12,15 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 ### Fixes
 
 - [Pi](ai.md#pi) and [Oh My Pi](ai.md#oh-my-pi) no longer check for new versions themselves, since they're updated with OhMyDebn. Before, they told you to run their own update command, which failed, or for Oh My Pi could install a second copy of it outside the package OhMyDebn installed.
+- Searching from a list such as Setup > Defaults > Agent or the AI button's menu and picking something from elsewhere in the OhMyDebn menu now opens it. Before, it could do something else instead, such as change your default browser.
+- Creating a [web app or TUI app](menus.md#ohmydebn-menu) with the same name as an existing app's launcher no longer replaces that launcher. You're asked to choose another name.
+- The `a` alias no longer starts installing OpenCode when you haven't chosen an AI assistant. It says how to choose one, as `Super + A` offers you the list.
+- A background of your own named with a space, `#` or `%` now shows on the desktop.
+- Switching themes no longer fails if you deleted your themes folder (`~/.config/ohmydebn/themes`).
+- Turning on the [screen magnifier](screen-magnifier.md) now says so when it couldn't be turned on, instead of reporting it on.
+- A Crush settings file linked from a dotfiles folder stays a link when OhMyDebn changes a setting in it.
+- A new install no longer deletes anything you keep in `~/.local/share/omarchy`.
+- The AI button's **Open another assistant** (before, "Choose another assistant") is named for what it does: it opens Apps > AI.
 
 ### Updated components
 
