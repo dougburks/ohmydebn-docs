@@ -2,6 +2,29 @@ This page lists what's new in each OhMyDebn release, newest first. To get the la
 
 Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks/ohmydebn/releases).
 
+## 4.20.0
+
+### Fixes
+
+- [Pi](ai.md#pi) and [Oh My Pi](ai.md#oh-my-pi) no longer check for new versions themselves, since they're updated with OhMyDebn. Before, they told you to run their own update command, which failed, or for Oh My Pi could install a second copy of it outside the package OhMyDebn installed.
+
+### Updated components
+
+Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai.md) are updated if you've installed them.
+
+- [cliamp](media.md#cliamp) updated to version 2.5.0
+- [Codex](ai.md#codex) updated to version 0.175.0
+- [Crush](ai.md#crush) updated to version 0.105.0
+- [Grok Build](ai.md#grok-build) updated to version 1.0.109
+- [Herdr App](ai.md#herdr-app) updated to version 0.1.21, and its terminal server to version 0.1.23
+- lazygit updated to version 0.67.0
+- [Neovim](text-editor.md#neovim) updated to version 0.12.7
+- [Oh My Pi](ai.md#oh-my-pi) updated to version 19.4.10
+- [OpenCode](ai.md#opencode) updated to version 2.5.1
+- [Pi](ai.md#pi) updated to version 1.9.0
+- [SO-CRATES](cybersecurity.md) updated to version 5.5.0
+- [T3 Code](ai.md#t3-code) updated to version 0.1.15
+
 ## 4.19.0
 
 ### New
