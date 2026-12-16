@@ -32,7 +32,7 @@ This page lists OhMyDebn's stock hotkeys.
 | `Super + Right` | Push window right |
 | `Super + Up` | Push window up |
 | `Super + Down` | Push window down |
-| `Super + PageUp` | Maximize window |
+| `Super + PageUp` | Maximize or restore window |
 | `Super + PageDown` | Minimize window |
 | `Ctrl + Alt + Down` | Window selection |
 | `Ctrl + Shift + G` | gTile window tiling |

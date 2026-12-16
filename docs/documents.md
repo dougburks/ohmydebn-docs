@@ -18,7 +18,7 @@ Move the pointer to where something should go and press a key:
 | `T` | A text box, ready to type in. `Shift + Enter` starts a new line; `Enter` or `Esc` finishes |
 | `D` | Today's date, written the way your language and region write it |
 
-Drag anything you've placed to move it, and drag one of its corners to make it bigger or smaller. Double-click text to change it. `Delete` removes what you've selected, the arrow keys nudge it, and `Ctrl + Z` and `Ctrl + Shift + Z` undo and redo. Press `?` in the app for all of its hotkeys.
+Drag anything you've placed to move it, and drag one of its corners to make it bigger or smaller. Double-click text to change it. `Delete` removes what you've selected, the arrow keys nudge it, and `Ctrl + Z` and `Ctrl + Shift + Z` undo and redo. `Shift + S` opens the signature menu, to pick another saved signature. Press `?` in the app for all of its hotkeys.
 
 ### Adding your signature
 

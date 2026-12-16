@@ -15,7 +15,7 @@ ohmydebn-update
 
 This will update the base OS packages, our OhMyDebn packages, and any config files if necessary.
 
-Before it starts, the update window shows your current OhMyDebn version and whether a newer release is available, so you know in advance whether the run will bring a new OhMyDebn or just OS package updates. The update runs either way.
+Before it starts, the update window shows your current OhMyDebn version and whether a newer release is available, so you know in advance whether the run will bring a new OhMyDebn or just OS package updates. Click Update Now to start it; it runs either way.
 
 !!! note
     On [Devuan, LCOS](installation.md#devuan-6-excalibur), and [MX Linux with sysvinit](installation.md#mx-linux-25) there is no systemd, so the automatic update check and its notification are not installed. Start updates yourself using any of the methods above.
