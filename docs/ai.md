@@ -90,7 +90,14 @@ enabled = true
 
 Grok Build needs either a SuperGrok or X Premium+ subscription, which you sign in with by running `grok login`, or an xAI API key from [console.x.ai](https://console.x.ai), which you set as the `XAI_API_KEY` environment variable.
 
-OhMyDebn starts Grok Build, from the menu, the `grok` alias or T3 Code, with its product analytics, usage metrics and crash reports turned off. To send them, add `export GROK_TELEMETRY_ENABLED=true` to `~/.xsessionrc`, then log out and back in.
+OhMyDebn starts Grok Build, from the menu, the `grok` alias or T3 Code, with its product analytics, usage metrics and crash reports turned off. To send them, add these lines to `~/.grok/config.toml` (if it already has a `[features]` section, add the `telemetry` line there):
+
+```toml
+[features]
+telemetry = true
+```
+
+Any `telemetry` setting there is yours: OhMyDebn leaves it to Grok Build.
 
 ## Crush
 
@@ -124,7 +131,7 @@ T3 Code automatically adapts to our [desktop themes](desktop-themes.md). If you 
 
 If T3 Code shows one of your installed agents as turned off, turn it on in T3 Code's Settings > Providers.
 
-OhMyDebn starts T3 Code with its product usage data and diagnostic traces turned off. To send them, add `export T3CODE_TELEMETRY_ENABLED=true` to `~/.xsessionrc`, then log out and back in.
+OhMyDebn starts T3 Code with its product usage data and diagnostic traces turned off. To send them, add `export T3CODE_TELEMETRY_ENABLED=true` to `~/.zshrc` (or your own shell's startup file, if you've changed shells), then restart T3 Code.
 
 ## Herdr TUI
 
