@@ -7,7 +7,7 @@ recordings and, in some releases, theme backgrounds) and piped to ffmpeg.
 Each release edits this for its own New and Improvements items: VERSION,
 the scenes between scene_new and scene_fixes, FIXES and UPDATED (empty
 when no component was updated), and the segment lists cut to its
-recordings. This is 4.19.0's, and git history
+recordings. This is 4.20.0's, and git history
 keeps each release's from then on.
 
 Usage: build.py <work dir> <output.mp4>
@@ -18,7 +18,7 @@ import subprocess
 import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-VERSION = "4.19"  # as the title cards show it
+VERSION = "4.20"  # as the title cards show it
 W, H, FPS = 1920, 1080, 30
 # This repo's own screenshots, for the opening pans.
 IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "images")
@@ -262,21 +262,17 @@ def scene_new(t, dur):
     return img
 
 
-# Cut to record.sh's sleeps. The herdr clip: Apps > AI opening and the
-# Down presses to Herdr, sped up; then Herdr opening, fastfetch, the window
-# closing (the desktop alone) and Herdr opening again with fastfetch still
-# there, at full speed.
-HERDR_SEGS = [(1.0, 7.6, 1.6), (7.6, 21.0, 1.0)]
-HERDR_OPEN_AT = (7.6 - 1.0) / 1.6        # when Herdr's window appears
-HERDR_CLOSED_AT = HERDR_OPEN_AT + 14.0 - 7.6  # when Alt+F4 closes it
-# Closer, on the menu (above the middle) and then on Herdr's window.
-MENU_ZOOM = (1.3, 0.5, 0.3)
-HERDR_ZOOM = (1.25, 0.5, 0.47)
-# The carousel clip: the terminal, the carousel browsing four themes to
-# Lupine, Enter, and its intro playing behind the terminal until it
-# settles on the still. CAROUSEL_INTRO_AT is when Enter applies it.
-CAROUSEL_SEGS = [(1.5, 18.5, 1.0)]
-CAROUSEL_INTRO_AT = 8.5
+# Cut to record.sh's sleeps. The search clip: the OhMyDebn menu opening,
+# "agent" typed and Setup > Defaults > Agent picked (its list opens at
+# SEARCH_LIST_AT), "keybindings" typed into that list, and Learn >
+# Keybindings opening the hotkey list (SEARCH_OPEN_AT), all at full speed.
+SEARCH_SEGS = [(1.2, 18.5, 1.0)]
+SEARCH_LIST_AT = 7.0 - 1.2
+SEARCH_OPEN_AT = 12.0 - 1.2
+# Closer, on the menu and its list (above the middle), then on the hotkey
+# list, which is taller.
+MENU_ZOOM = (1.6, 0.5, 0.34)
+HOTKEYS_ZOOM = (1.12, 0.5, 0.5)
 
 
 def zoom(img, z, fx=0.5, fy=0.5):
@@ -299,45 +295,67 @@ def ring(img, x, y, r, alpha, color=CYAN):
     img.alpha_composite(layer)
 
 
-def scene_herdr(t, dur):
-    frame = HERDR.at(t)
-    # From the menu to Herdr's window: the zoom and its focus move together.
-    k = ease((t - (HERDR_OPEN_AT - 0.4)) / 0.8)
-    z = MENU_ZOOM[0] + (HERDR_ZOOM[0] - MENU_ZOOM[0]) * k
-    fx = MENU_ZOOM[1] + (HERDR_ZOOM[1] - MENU_ZOOM[1]) * k
-    fy = MENU_ZOOM[2] + (HERDR_ZOOM[2] - MENU_ZOOM[2]) * k
+def scene_search(t, dur):
+    frame = SEARCH.at(t)
+    # From the menu to the hotkey list: the zoom and its focus move together.
+    k = ease((t - (SEARCH_OPEN_AT - 0.3)) / 0.8)
+    z = MENU_ZOOM[0] + (HOTKEYS_ZOOM[0] - MENU_ZOOM[0]) * k
+    fx = MENU_ZOOM[1] + (HOTKEYS_ZOOM[1] - MENU_ZOOM[1]) * k
+    fy = MENU_ZOOM[2] + (HOTKEYS_ZOOM[2] - MENU_ZOOM[2]) * k
     img = zoom(frame, z, fx, fy)
-    if t < HERDR_OPEN_AT:
-        caption(img, t, HERDR_OPEN_AT, "New: Herdr App, in Apps > AI",
-                "A desktop app for your terminals and AI coding agents", accent=CYAN)
-    elif t < HERDR_CLOSED_AT:
-        caption(img, t - HERDR_OPEN_AT, HERDR_CLOSED_AT - HERDR_OPEN_AT, "Your terminals, in spaces and tabs",
-                "It or Herdr TUI can be your default AI assistant", accent=VIOLET)
+    if t < SEARCH_LIST_AT:
+        caption(img, t, SEARCH_LIST_AT, "Search the OhMyDebn menu", keys=["Super", "Space"], accent=CYAN)
+    elif t < SEARCH_OPEN_AT:
+        caption(img, t - SEARCH_LIST_AT, SEARCH_OPEN_AT - SEARCH_LIST_AT, "Search again from any list in it",
+                "Here, Setup > Defaults > Agent", accent=VIOLET)
     else:
-        caption(img, t - HERDR_CLOSED_AT, dur - HERDR_CLOSED_AT, "Close it, and they keep running",
-                "Open it again: everything is where you left it", accent=CYAN)
+        caption(img, t - SEARCH_OPEN_AT, dur - SEARCH_OPEN_AT, "Pick anything, and it opens",
+                "Fixed: it could change a default instead", accent=EMERALD)
     return img
 
 
-def scene_carousel(t, dur):
-    img = CAROUSEL.at(t)
-    if t < CAROUSEL_INTRO_AT:
-        # At the top: the carousel's Cancel and Apply are at the bottom.
-        caption(img, t, CAROUSEL_INTRO_AT, "Themes updated to Omarchy 4.6's",
-                keys=["Ctrl", "Super", "T"], accent=CYAN, top=True)
-    else:
-        caption(img, t - CAROUSEL_INTRO_AT, dur - CAROUSEL_INTRO_AT, "Five more themes have intros",
-                "Gruvbox, Jade Horse, Kanagawa, Lupine and Solitude", accent=VIOLET)
+# The Improvements: settings, with nothing on screen to film.
+USAGE = [
+    ("Codex, Grok Build, Crush and T3 Code", CYAN),
+    ("Visual Studio Code", VIOLET),
+    ("Brave Origin and Brave Browser", EMERALD),
+]
+USAGE_TITLE = "Usage data, now off"
+USAGE_SUB = "No longer sent to the companies that make these apps"
+USAGE_FOOT = "Each app's page in the docs says how to turn it back on"
+
+
+def scene_usage(t, dur):
+    img = BACKDROP.copy().convert("RGBA")
+    text_center(img, 170, USAGE_TITLE, font(BOLD, 96), TEXT, clamp(t / 0.4),
+                int((1 - ease_out(t / 0.5)) * 24))
+    text_center(img, 310, USAGE_SUB, font(REG, 40), CYAN, clamp((t - 0.3) / 0.4))
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    f = font(REG, 50)
+    rows = [d.textlength(line, font=f) for line, _ in USAGE]
+    x0 = (W - max(rows) - 48) / 2
+    y = 460
+    for i, (line, accent) in enumerate(USAGE):
+        p = ease_out((t - 0.7 - 0.3 * i) / 0.4)
+        if p > 0:
+            a = int(255 * p)
+            yy = y + int((1 - p) * 16)
+            d.rounded_rectangle([x0, yy + 14, x0 + 12, yy + 58], 6, fill=accent + (a,))
+            d.text((x0 + 48, yy), line, font=f, fill=TEXT + (a,))
+        y += 100
+    img.alpha_composite(layer)
+    text_center(img, 860, USAGE_FOOT, font(REG, 36), DIM, clamp((t - 1.9) / 0.5))
     return img
 
 
 FIXES = [
-    ("Sign a PDF keeps signatures you've placed", EMERALD),
-    ("The theme carousel ignores keys while applying", EMERALD),
-    ("Installs and updates no longer stop partway", EMERALD),
-    ("Herdr TUI's config.toml repaired", EMERALD),
+    ("Pi and Oh My Pi leave updates to OhMyDebn", EMERALD),
+    ("Web and TUI apps can't replace other launchers", EMERALD),
+    ("Backgrounds named with a space, # or % show", EMERALD),
+    ("The a alias no longer installs OpenCode unasked", EMERALD),
 ]
-UPDATED = "LocalSend 1.19.0 \u00b7 Starship 1.28.0 \u00b7 Codex 0.172.0 \u00b7 OpenCode 2.4.3 and more"
+UPDATED = "Codex 0.175.0 \u00b7 Neovim 0.12.7 \u00b7 OpenCode 2.5.1 \u00b7 SO-CRATES 5.5.0 and more"
 FIXES_TITLE = "Plus fixes and updates"
 
 
@@ -396,15 +414,14 @@ if __name__ == "__main__":
 
     BACKDROP = backdrop()
     LOGO = logo(600)
-    HERDR = Clip(os.path.join(RAW, "herdr.mp4"), HERDR_SEGS)
-    CAROUSEL = Clip(os.path.join(RAW, "carousel.mp4"), CAROUSEL_SEGS)
+    SEARCH = Clip(os.path.join(RAW, "search.mp4"), SEARCH_SEGS)
 
     scenes = [
         (scene_intro, 3.6),
         (scene_what, 8.4),
         (scene_new, 2.2),
-        (scene_herdr, HERDR.length),
-        (scene_carousel, CAROUSEL.length),
+        (scene_usage, 6.4),
+        (scene_search, SEARCH.length),
         (scene_fixes, 6.0),
         (scene_outro, 4.6),
     ]

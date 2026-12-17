@@ -4,7 +4,13 @@ The default browser is [Brave Origin](https://brave.com/), the minimal edition o
 
 Brave Origin is the default for new OhMyDebn installs. If you installed OhMyDebn before this change, you keep [Chromium](https://www.chromium.org/Home/) (with the uBlock Origin Lite content blocker) as your default browser - OhMyDebn never changes the default browser of an existing install, unless that browser has been uninstalled (see below). Brave Origin is one selection away in the Browsers menu if you'd like to try it. If your distribution already ships Brave Origin (LCOS does), OhMyDebn uses that copy and adds nothing. If it already has Brave's package repository set up (Zorin OS does), OhMyDebn installs Brave Origin from it and adds no repository of its own.
 
-Brave Origin is free on Linux, with an optional purchase to support Brave. OhMyDebn pre-accepts the free tier for you, so the first launch opens straight to the browser instead of Brave's buy-or-proceed dialog. You can still buy it later from Brave's settings. The first launch also skips Brave's welcome tour, since OhMyDebn has already made Brave Origin your default browser, leaves its theme following your system light/dark setting, and leaves diagnostic (crash) reports off. Brave's own privacy-preserving analytics stay at Brave's default; both can be changed under Settings > Privacy and security.
+Brave Origin is free on Linux, with an optional purchase to support Brave. OhMyDebn pre-accepts the free tier for you, so the first launch opens straight to the browser instead of Brave's buy-or-proceed dialog. You can still buy it later from Brave's settings. The first launch also skips Brave's welcome tour, since OhMyDebn has already made Brave Origin your default browser, leaves its theme following your system light/dark setting, and leaves diagnostic (crash) reports off. OhMyDebn also turns off Brave's privacy-preserving product analytics and its daily usage ping, which Brave turns on by default. If you used Brave Origin before OhMyDebn 4.20.0, that happens once, the next time you open Brave from the OhMyDebn menu or hotkey, or update OhMyDebn while Brave is closed. You can turn diagnostic reports back on under Settings > Privacy and security, and your choice stays.
+
+Brave Origin's settings have no switch for product analytics or the daily usage ping. To turn them back on, close Brave Origin, then run this in a [terminal](terminal.md):
+```
+f=~/.config/BraveSoftware/Brave-Origin/"Local State"; jq '.brave.p3a.enabled = true | .brave.stats.reporting_enabled = true' "$f" > "$f.new" && chmod --reference="$f" "$f.new" && mv "$f.new" "$f"
+```
+OhMyDebn doesn't turn them off again.
 
 To launch the browser, you can open it from the Cinnamon menu, from the OhMyDebn menu (Apps > Browsers), or via [hotkey](hotkeys.md) `Super + B`.
 
@@ -12,7 +18,7 @@ To launch the browser, you can open it from the Cinnamon menu, from the OhMyDebn
 
 If you prefer other browsers you can install them by going to OhMyDebn Menu > Apps > Browsers:
 
-- [Brave](https://brave.com/) Browser (extras)
+- [Brave](https://brave.com/) Browser (extras). As with Brave Origin, OhMyDebn turns off Brave's product analytics and daily usage ping. Unlike Brave Origin, Brave Browser has switches for both, so you can turn them back on under Settings > Privacy and security.
 - [Chromium](https://www.chromium.org/Home/) with the uBlock Origin Lite content blocker
 - [Firefox](https://www.mozilla.org/firefox/): Debian's Firefox ESR, or otherwise your distro's own Firefox package (as on Linux Mint and Pop!_OS). Ubuntu ships Firefox as a snap: the menu opens it if you have it, and otherwise points you to Install > Package and the `firefox` package.
 - [Google Chrome](https://www.google.com/chrome/)

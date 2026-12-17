@@ -2,6 +2,43 @@ This page lists what's new in each OhMyDebn release, newest first. To get the la
 
 Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks/ohmydebn/releases).
 
+## 4.20.0
+
+### Improvements
+
+- [Codex](ai.md#codex), [Grok Build](ai.md#grok-build), [Crush](ai.md#crush), [T3 Code](ai.md#t3-code) and [Visual Studio Code](ai.md#visual-studio-code-with-github-copilot-ai) no longer send usage data to the companies that make them. Each one's section says how to turn it back on if you'd like to.
+- [Brave Origin](browser.md) and [Brave Browser](browser.md#installing-other-browsers) no longer send Brave their product analytics or daily usage ping. If you already use one, this happens the next time you open it from the OhMyDebn menu or hotkey, or update OhMyDebn while it's closed. You can turn either back on: Brave Browser has switches for them in its privacy settings, and [Brave Origin's page](browser.md#default-browser) says how for it.
+
+### Fixes
+
+- [Pi](ai.md#pi) and [Oh My Pi](ai.md#oh-my-pi) no longer check for new versions themselves, since they're updated with OhMyDebn. Before, they told you to run their own update command, which failed, or for Oh My Pi could install a second copy of it outside the package OhMyDebn installed.
+- Searching from a list such as Setup > Defaults > Agent or the AI button's menu and picking something from elsewhere in the OhMyDebn menu now opens it. Before, it could do something else instead, such as change your default browser.
+- Creating a [web app or TUI app](menus.md#ohmydebn-menu) with the same name as an existing app's launcher no longer replaces that launcher. You're asked to choose another name.
+- The `a` alias no longer starts installing OpenCode when you haven't chosen an AI assistant. It says how to choose one, as `Super + A` offers you the list.
+- A background of your own named with a space, `#` or `%` now shows on the desktop.
+- Switching themes no longer fails if you deleted your themes folder (`~/.config/ohmydebn/themes`).
+- Turning on the [screen magnifier](screen-magnifier.md) now says so when it couldn't be turned on, instead of reporting it on.
+- A Crush settings file linked from a dotfiles folder stays a link when OhMyDebn changes a setting in it.
+- A new install no longer deletes anything you keep in `~/.local/share/omarchy`.
+- The AI button's **Open another assistant** (before, "Choose another assistant") is named for what it does: it opens Apps > AI.
+
+### Updated components
+
+Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai.md) are updated if you've installed them.
+
+- [cliamp](media.md#cliamp) updated to version 2.5.0
+- [Codex](ai.md#codex) updated to version 0.175.0
+- [Crush](ai.md#crush) updated to version 0.105.0
+- [Grok Build](ai.md#grok-build) updated to version 1.0.109
+- [Herdr App](ai.md#herdr-app) updated to version 0.1.21, and its terminal server to version 0.1.23
+- lazygit updated to version 0.67.0
+- [Neovim](text-editor.md#neovim) updated to version 0.12.7
+- [Oh My Pi](ai.md#oh-my-pi) updated to version 19.4.10
+- [OpenCode](ai.md#opencode) updated to version 2.5.1
+- [Pi](ai.md#pi) updated to version 1.9.0
+- [SO-CRATES](cybersecurity.md) updated to version 5.5.0
+- [T3 Code](ai.md#t3-code) updated to version 0.1.15
+
 ## 4.19.0
 
 ### New

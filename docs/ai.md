@@ -12,9 +12,9 @@ The robot on the panel, right after the OhMyDebn menu's grinning face, opens a s
 - **Make a theme**: your assistant asks what look or inspiration you have in mind, builds a new [desktop theme](desktop-themes.md) and switches to it.
 - **Make an app**: your assistant asks what the app should do, builds it, and adds it to the Cinnamon menu.
 - **Fix my desktop**: your assistant checks your installation with `ohmydebn-doctor`, explains anything it finds, asks what you're seeing, and fixes the problem, asking before it changes anything.
-- **Choose another assistant** opens Apps > AI, to open or install a different one.
+- **Open another assistant** opens Apps > AI, to open or install a different one. To change which one the AI button and `Super + A` open, use Setup > Defaults > Agent.
 
-Make a theme, Make an app and Fix my desktop start your assistant with the request as its first message. OpenCode, Claude Code, Codex, Grok Build, Pi and Oh My Pi take it directly. The others (OpenCode Desktop, Claude Desktop, ChatGPT, Crush, T3 Code, herdr, Herdr and VS Code) open as usual with the request on the clipboard: paste it as your first message (`Ctrl + Shift + V` in a terminal). Your assistant still asks before running commands or changing files, as it always does.
+Make a theme, Make an app and Fix my desktop start your assistant with the request as its first message. OpenCode, Claude Code, Codex, Grok Build, Pi and Oh My Pi take it directly. The others (OpenCode Desktop, Claude Desktop, ChatGPT, Crush, T3 Code, Herdr TUI, Herdr App and VS Code) open as usual with the request on the clipboard: paste it as your first message (`Ctrl + Shift + V` in a terminal). Your assistant still asks before running commands or changing files, as it always does.
 
 If you remove the button from the panel, updates won't put it back.
 
@@ -75,13 +75,29 @@ Claude Desktop updates come from Anthropic's own repository whenever you update 
 
 [Codex](https://github.com/openai/codex) is OpenAI's terminal-based coding agent and is available as an optional installation. You can install it from the OhMyDebn menu (Apps > AI), where it's listed as "Codex (OpenAI CLI)". From an existing terminal session, the `codex` alias runs it directly.
 
-Codex updates come from the OhMyDebn repository whenever you update OhMyDebn, so Codex doesn't check for new versions itself. To have it check anyway, set `check_for_update_on_startup = true` in `~/.codex/config.toml`.
+Codex updates come from the OhMyDebn repository whenever you update OhMyDebn, so Codex doesn't check for new versions itself. Leave that off: Codex's own updater can't update OhMyDebn's copy, and would install a second one outside it.
+
+OhMyDebn also turns off Codex's usage analytics, which it would otherwise send to OpenAI. To send them, add these lines to `~/.codex/config.toml`:
+
+```toml
+[analytics]
+enabled = true
+```
 
 ## Grok Build
 
 [Grok Build](https://x.ai/cli) is xAI's terminal-based coding agent and is available as an optional installation. You can install it from the OhMyDebn menu (Apps > AI), where it's listed as "Grok Build (xAI CLI)". From an existing terminal session, the `grok` alias runs it directly. Grok Build automatically adapts to our [desktop themes](desktop-themes.md).
 
 Grok Build needs either a SuperGrok or X Premium+ subscription, which you sign in with by running `grok login`, or an xAI API key from [console.x.ai](https://console.x.ai), which you set as the `XAI_API_KEY` environment variable.
+
+OhMyDebn starts Grok Build, from the menu, the `grok` alias or T3 Code, with its product analytics, usage metrics and crash reports turned off. To send them, add these lines to `~/.grok/config.toml` (if it already has a `[features]` section, add the `telemetry` line there):
+
+```toml
+[features]
+telemetry = true
+```
+
+Any `telemetry` setting there is yours: OhMyDebn leaves it to Grok Build.
 
 ## Crush
 
@@ -93,13 +109,19 @@ Crush adapts to our [desktop themes](desktop-themes.md): a new theme shows the n
 
 Crush updates come from the OhMyDebn repository whenever you update OhMyDebn.
 
+OhMyDebn turns off Crush's usage metrics, which it would otherwise send to Charm: it sets `"disable_metrics": true` under `"options"` in `~/.config/crush/crush.json`. To send them, change that to `false`. OhMyDebn does this only once, so your choice stays.
+
 ## Pi
 
 [Pi](https://github.com/earendil-works/pi) is a terminal-based coding agent from earendil-works and is available as an optional installation. You can install it from the OhMyDebn menu (Apps > AI). From an existing terminal session, the `pi` alias runs it directly.
 
+Pi updates come from the OhMyDebn repository whenever you update OhMyDebn, so Pi doesn't check for new versions itself.
+
 ## Oh My Pi
 
 [Oh My Pi](https://github.com/can1357/oh-my-pi) is Stencil Labs' extended version of [Pi](#pi): a terminal-based coding agent with built-in code navigation and debugging, and support for many AI providers, including signing in with a subscription you already have. It's available as an optional installation. You can install it from the OhMyDebn menu (Apps > AI), where it's listed as "Oh My Pi (Stencil Labs)". From an existing terminal session, the `omp` alias runs it directly. Oh My Pi automatically adapts to our [desktop themes](desktop-themes.md).
+
+Oh My Pi updates come from the OhMyDebn repository whenever you update OhMyDebn, so OhMyDebn turns off its own update check and auto-update when it installs Oh My Pi. Its update command can't update OhMyDebn's copy, so leave these off.
 
 ## T3 Code
 
@@ -108,6 +130,8 @@ Crush updates come from the OhMyDebn repository whenever you update OhMyDebn.
 T3 Code automatically adapts to our [desktop themes](desktop-themes.md). If you pick a different theme in T3 Code's own Settings > Appearance, it keeps that choice instead. To follow your OhMyDebn theme again, select the OhMyDebn theme there.
 
 If T3 Code shows one of your installed agents as turned off, turn it on in T3 Code's Settings > Providers.
+
+OhMyDebn starts T3 Code with its product usage data and diagnostic traces turned off. To send them, add `export T3CODE_TELEMETRY_ENABLED=true` to `~/.profile` (or to `~/.zshrc` if you've made zsh your login shell with `chsh`), then restart T3 Code. T3 Code reads it from your login shell, which is bash unless you've changed it, even though OhMyDebn's terminals run zsh.
 
 ## Herdr TUI
 
@@ -125,10 +149,12 @@ Herdr App updates come from the OhMyDebn repository whenever you update OhMyDebn
 
 [Visual Studio Code](https://code.visualstudio.com/) with [GitHub Copilot](https://github.com/features/copilot) is available as an optional installation. You can install it from the OhMyDebn menu (Apps > AI or Apps > Editors). You can run it from the menu or hotkey Ctrl + Super + S. That hotkey checks to see if it's installed first, so even on a new installation you can just press Ctrl + Super + S and it will install and then run.
 
+OhMyDebn turns off VS Code's telemetry, which it would otherwise send to Microsoft, by setting `"telemetry.telemetryLevel": "off"` in its settings. To send it, change Telemetry Level in VS Code's Settings. OhMyDebn does this only once, so your choice stays. GitHub Copilot's own data collection follows your GitHub account's settings.
+
 ## OhMyDebn skill
 
 OhMyDebn includes an OhMyDebn skill that most of these AI tools, including Claude Code, OpenCode, OpenCode Desktop, Codex, Crush and Pi, can use to understand more about the underlying platform:
 
 <video src="../images/ohmydebn-opencode-skill.mp4" controls></video>
 
-OhMyDebn also links the skill where Google Antigravity looks, so it works there too if you install Antigravity yourself.
+If you install Google Antigravity yourself, the next OhMyDebn update after you first run it links the skill where Antigravity looks, so it works there too.
