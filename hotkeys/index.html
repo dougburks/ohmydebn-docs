@@ -1780,7 +1780,7 @@
 </tr>
 <tr>
 <td><code>Super + PageUp</code></td>
-<td>Maximize window</td>
+<td>Maximize or restore window</td>
 </tr>
 <tr>
 <td><code>Super + PageDown</code></td>
@@ -2421,7 +2421,7 @@
 </table>
 <p>For the full list of all Neovim hotkeys configured by LazyVim, please see <a href="https://www.lazyvim.org/keymaps">https://www.lazyvim.org/keymaps</a>.</p>
 <h2 id="customizing-keybindings">Customizing keybindings</h2>
-<p>Your own keybindings live in <code>~/.config/ohmydebn/keybindings.txt</code>. OhMyDebn applies that file on top of the stock keybindings every time <code>ohmydebn-update</code> runs, when you close the editor opened by <code>ohmydebn-keybindings-edit</code>, and whenever you run <code>ohmydebn-keybindings-apply</code>. Copy the file to another OhMyDebn machine and run <code>ohmydebn-keybindings-apply</code> there to get the same keybindings.</p>
+<p>Your own keybindings live in <code>~/.config/ohmydebn/keybindings.txt</code>. OhMyDebn applies that file on top of the stock keybindings every time <code>ohmydebn-update</code> runs, when you close the editor opened by <code>ohmydebn-keybindings-edit</code>, and whenever you run <code>ohmydebn-keybindings-apply</code>. Copy the file to another OhMyDebn machine and run <code>ohmydebn-keybindings-apply</code> there to get the same keybindings. The file is run as a script, so any command in it runs too, at the next update: only use a keybindings file you wrote yourself or have read through.</p>
 <p>To get started, run <code>ohmydebn-keybindings-edit</code> or choose OhMyDebn Menu &gt; Setup &gt; Keybindings. That creates the file from a commented template, opens it in the editor, and applies it when you close the editor.</p>
 <p>Stock keybindings are addressed by name. Names are the first quoted field in <code>/usr/share/ohmydebn/install/keybinding/keybinding-custom.txt</code>, for example <code>"Browser"</code>, <code>"Neovim"</code> or <code>"X"</code>. The file understands three verbs:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Add a keybinding, or change the stock keybinding of that name (command and/or key).</span>

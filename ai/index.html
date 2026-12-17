@@ -1670,9 +1670,9 @@
 <li><strong>Make a theme</strong>: your assistant asks what look or inspiration you have in mind, builds a new <a href="../desktop-themes/">desktop theme</a> and switches to it.</li>
 <li><strong>Make an app</strong>: your assistant asks what the app should do, builds it, and adds it to the Cinnamon menu.</li>
 <li><strong>Fix my desktop</strong>: your assistant checks your installation with <code>ohmydebn-doctor</code>, explains anything it finds, asks what you're seeing, and fixes the problem, asking before it changes anything.</li>
-<li><strong>Choose another assistant</strong> opens Apps &gt; AI, to open or install a different one.</li>
+<li><strong>Open another assistant</strong> opens Apps &gt; AI, to open or install a different one. To change which one the AI button and <code>Super + A</code> open, use Setup &gt; Defaults &gt; Agent.</li>
 </ul>
-<p>Make a theme, Make an app and Fix my desktop start your assistant with the request as its first message. OpenCode, Claude Code, Codex, Grok Build, Pi and Oh My Pi take it directly. The others (OpenCode Desktop, Claude Desktop, ChatGPT, Crush, T3 Code, herdr, Herdr and VS Code) open as usual with the request on the clipboard: paste it as your first message (<code>Ctrl + Shift + V</code> in a terminal). Your assistant still asks before running commands or changing files, as it always does.</p>
+<p>Make a theme, Make an app and Fix my desktop start your assistant with the request as its first message. OpenCode, Claude Code, Codex, Grok Build, Pi and Oh My Pi take it directly. The others (OpenCode Desktop, Claude Desktop, ChatGPT, Crush, T3 Code, Herdr TUI, Herdr App and VS Code) open as usual with the request on the clipboard: paste it as your first message (<code>Ctrl + Shift + V</code> in a terminal). Your assistant still asks before running commands or changing files, as it always does.</p>
 <p>If you remove the button from the panel, updates won't put it back.</p>
 <p>When you install one of these AI tools from the OhMyDebn menu, you'll be asked whether to make it your default. The default answer is no, so your current default stays unless you type <code>y</code>. The first one you install, if OpenCode isn't installed, becomes your default without the question.</p>
 <p>To change your default AI assistant at any time, go to OhMyDebn Menu &gt; Setup &gt; Defaults &gt; Agent. It lists the AI tools you have installed, marks your current default, and makes whichever one you pick the new default.</p>
@@ -1706,23 +1706,36 @@
 <p><a href="https://chatgpt.com/">ChatGPT</a> is OpenAI's desktop app and is available as an optional installation. You can install it from the OhMyDebn menu (Apps &gt; AI), where it's listed as "ChatGPT (OpenAI GUI)" to distinguish it from Codex below. You can then run it from the menu.</p>
 <h2 id="codex">Codex</h2>
 <p><a href="https://github.com/openai/codex">Codex</a> is OpenAI's terminal-based coding agent and is available as an optional installation. You can install it from the OhMyDebn menu (Apps &gt; AI), where it's listed as "Codex (OpenAI CLI)". From an existing terminal session, the <code>codex</code> alias runs it directly.</p>
-<p>Codex updates come from the OhMyDebn repository whenever you update OhMyDebn, so Codex doesn't check for new versions itself. To have it check anyway, set <code>check_for_update_on_startup = true</code> in <code>~/.codex/config.toml</code>.</p>
+<p>Codex updates come from the OhMyDebn repository whenever you update OhMyDebn, so Codex doesn't check for new versions itself. Leave that off: Codex's own updater can't update OhMyDebn's copy, and would install a second one outside it.</p>
+<p>OhMyDebn also turns off Codex's usage analytics, which it would otherwise send to OpenAI. To send them, add these lines to <code>~/.codex/config.toml</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[analytics]</span>
+<span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+</code></pre></div>
 <h2 id="grok-build">Grok Build</h2>
 <p><a href="https://x.ai/cli">Grok Build</a> is xAI's terminal-based coding agent and is available as an optional installation. You can install it from the OhMyDebn menu (Apps &gt; AI), where it's listed as "Grok Build (xAI CLI)". From an existing terminal session, the <code>grok</code> alias runs it directly. Grok Build automatically adapts to our <a href="../desktop-themes/">desktop themes</a>.</p>
 <p>Grok Build needs either a SuperGrok or X Premium+ subscription, which you sign in with by running <code>grok login</code>, or an xAI API key from <a href="https://console.x.ai">console.x.ai</a>, which you set as the <code>XAI_API_KEY</code> environment variable.</p>
+<p>OhMyDebn starts Grok Build, from the menu, the <code>grok</code> alias or T3 Code, with its product analytics, usage metrics and crash reports turned off. To send them, add these lines to <code>~/.grok/config.toml</code> (if it already has a <code>[features]</code> section, add the <code>telemetry</code> line there):</p>
+<div class="highlight"><pre><span></span><code><span class="k">[features]</span>
+<span class="n">telemetry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+</code></pre></div>
+<p>Any <code>telemetry</code> setting there is yours: OhMyDebn leaves it to Grok Build.</p>
 <h2 id="crush">Crush</h2>
 <p><a href="https://github.com/charmbracelet/crush">Crush</a> is Charm's terminal-based coding agent and is available as an optional installation. Like OpenCode, it isn't tied to one AI company: it works with models from Anthropic, OpenAI, Google, OpenRouter and many other providers, including models you run yourself, and you can switch models in the middle of a session. You can install it from the OhMyDebn menu (Apps &gt; AI), where it's listed as "Crush (Charm, any model)". From an existing terminal session, the <code>crush</code> alias runs it directly.</p>
 <p>To choose a model, press <code>Ctrl + L</code> in Crush, pick a provider, and paste your API key for it. Charm also offers its own subscription, Hyper, which you can choose there and sign in to.</p>
 <p>Crush adapts to our <a href="../desktop-themes/">desktop themes</a>: a new theme shows the next time Crush starts. If you pick a different theme in Crush itself, it keeps that choice instead. To follow your OhMyDebn theme again, pick the ohmydebn theme there.</p>
 <p>Crush updates come from the OhMyDebn repository whenever you update OhMyDebn.</p>
+<p>OhMyDebn turns off Crush's usage metrics, which it would otherwise send to Charm: it sets <code>"disable_metrics": true</code> under <code>"options"</code> in <code>~/.config/crush/crush.json</code>. To send them, change that to <code>false</code>. OhMyDebn does this only once, so your choice stays.</p>
 <h2 id="pi">Pi</h2>
 <p><a href="https://github.com/earendil-works/pi">Pi</a> is a terminal-based coding agent from earendil-works and is available as an optional installation. You can install it from the OhMyDebn menu (Apps &gt; AI). From an existing terminal session, the <code>pi</code> alias runs it directly.</p>
+<p>Pi updates come from the OhMyDebn repository whenever you update OhMyDebn, so Pi doesn't check for new versions itself.</p>
 <h2 id="oh-my-pi">Oh My Pi</h2>
 <p><a href="https://github.com/can1357/oh-my-pi">Oh My Pi</a> is Stencil Labs' extended version of <a href="#pi">Pi</a>: a terminal-based coding agent with built-in code navigation and debugging, and support for many AI providers, including signing in with a subscription you already have. It's available as an optional installation. You can install it from the OhMyDebn menu (Apps &gt; AI), where it's listed as "Oh My Pi (Stencil Labs)". From an existing terminal session, the <code>omp</code> alias runs it directly. Oh My Pi automatically adapts to our <a href="../desktop-themes/">desktop themes</a>.</p>
+<p>Oh My Pi updates come from the OhMyDebn repository whenever you update OhMyDebn, so OhMyDebn turns off its own update check and auto-update when it installs Oh My Pi. Its update command can't update OhMyDebn's copy, so leave these off.</p>
 <h2 id="t3-code">T3 Code</h2>
 <p><a href="https://github.com/pingdotgg/t3code">T3 Code</a> is a desktop app that runs your AI coding agents side by side in one window. It isn't an AI assistant itself: it works with the agents you already have installed, such as OpenCode, Claude Code, Codex, Grok Build, and Pi, so install at least one of those first. T3 Code is available as an optional installation. You can install it from the OhMyDebn menu (Apps &gt; AI), where it's listed as "T3 Code (agent GUI)". You can then run it from the menu.</p>
 <p>T3 Code automatically adapts to our <a href="../desktop-themes/">desktop themes</a>. If you pick a different theme in T3 Code's own Settings &gt; Appearance, it keeps that choice instead. To follow your OhMyDebn theme again, select the OhMyDebn theme there.</p>
 <p>If T3 Code shows one of your installed agents as turned off, turn it on in T3 Code's Settings &gt; Providers.</p>
+<p>OhMyDebn starts T3 Code with its product usage data and diagnostic traces turned off. To send them, add <code>export T3CODE_TELEMETRY_ENABLED=true</code> to <code>~/.profile</code> (or to <code>~/.zshrc</code> if you've made zsh your login shell with <code>chsh</code>), then restart T3 Code. T3 Code reads it from your login shell, which is bash unless you've changed it, even though OhMyDebn's terminals run zsh.</p>
 <h2 id="herdr-tui">Herdr TUI</h2>
 <p><a href="../terminal/#herdr-tui">Herdr TUI</a> runs your AI coding agents' terminals in a background server, so they keep working when you close the terminal. It's in the OhMyDebn menu under Apps &gt; AI, where it's listed as "Herdr TUI (agent terminal)", as well as under Apps &gt; Terminals. From an existing terminal session, the <code>herdr</code> alias runs it directly, installing it first if it isn't there yet.</p>
 <h2 id="herdr-app">Herdr App</h2>
@@ -1731,11 +1744,12 @@
 <p>Herdr App updates come from the OhMyDebn repository whenever you update OhMyDebn. OhMyDebn builds it with its own update check and its usage reports turned off.</p>
 <h2 id="visual-studio-code-with-github-copilot-ai">Visual Studio Code with GitHub Copilot AI</h2>
 <p><a href="https://code.visualstudio.com/">Visual Studio Code</a> with <a href="https://github.com/features/copilot">GitHub Copilot</a> is available as an optional installation. You can install it from the OhMyDebn menu (Apps &gt; AI or Apps &gt; Editors). You can run it from the menu or hotkey Ctrl + Super + S. That hotkey checks to see if it's installed first, so even on a new installation you can just press Ctrl + Super + S and it will install and then run.</p>
+<p>OhMyDebn turns off VS Code's telemetry, which it would otherwise send to Microsoft, by setting <code>"telemetry.telemetryLevel": "off"</code> in its settings. To send it, change Telemetry Level in VS Code's Settings. OhMyDebn does this only once, so your choice stays. GitHub Copilot's own data collection follows your GitHub account's settings.</p>
 <h2 id="ohmydebn-skill">OhMyDebn skill</h2>
 <p>OhMyDebn includes an OhMyDebn skill that most of these AI tools, including Claude Code, OpenCode, OpenCode Desktop, Codex, Crush and Pi, can use to understand more about the underlying platform:</p>
 <video src="../images/ohmydebn-opencode-skill.mp4" controls=""></video>
 
-<p>OhMyDebn also links the skill where Google Antigravity looks, so it works there too if you install Antigravity yourself.</p>
+<p>If you install Google Antigravity yourself, the next OhMyDebn update after you first run it links the skill where Antigravity looks, so it works there too.</p>
 
 
 
