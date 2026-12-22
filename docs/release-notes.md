@@ -21,6 +21,7 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 - A Crush settings file linked from a dotfiles folder stays a link when OhMyDebn changes a setting in it.
 - A new install no longer deletes anything you keep in `~/.local/share/omarchy`.
 - The AI button's **Open another assistant** (before, "Choose another assistant") is named for what it does: it opens Apps > AI.
+- If the installer can't download OhMyDebn's signing key, it no longer leaves behind an OhMyDebn package source without its key, which made every later `sudo apt update` report an error.
 - On [Ubuntu](installation.md#ubuntu), you now log into Cinnamon after installing OhMyDebn. Before, the login screen kept starting Ubuntu's own desktop. If you've already picked a desktop from the login screen's gear menu, OhMyDebn leaves your choice alone.
 
 ### Updated components
