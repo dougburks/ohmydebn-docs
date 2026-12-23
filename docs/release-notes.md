@@ -22,7 +22,7 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 - A new install no longer deletes anything you keep in `~/.local/share/omarchy`.
 - The AI button's **Open another assistant** (before, "Choose another assistant") is named for what it does: it opens Apps > AI.
 - If the installer can't download OhMyDebn's signing key, it no longer leaves behind an OhMyDebn package source without its key, which made every later `sudo apt update` report an error.
-- On [Ubuntu](installation.md#ubuntu), you now log into Cinnamon after installing OhMyDebn. Before, the login screen kept starting Ubuntu's own desktop. If you've already picked a desktop from the login screen's gear menu, OhMyDebn leaves your choice alone.
+- On [Ubuntu](installation.md#ubuntu) and [Zorin OS](installation.md#zorin-os-18), you now log into Cinnamon after installing OhMyDebn. Before, the login screen kept starting Ubuntu's or Zorin's own desktop. If you've already picked a desktop from the login screen's gear menu, OhMyDebn leaves your choice alone.
 - On [LMDE 7](installation.md#linux-mint-debian-edition-7), updating OhMyDebn no longer stops partway to ask for your keyboard layout or which disk to install GRUB to. LMDE's installer sets both up without recording them for later updates, so OhMyDebn now records the ones you already use. In the update window, the question was hidden, so the update just looked stuck.
 
 ### Updated components
