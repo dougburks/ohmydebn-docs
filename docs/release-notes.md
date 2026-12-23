@@ -2,6 +2,15 @@ This page lists what's new in each OhMyDebn release, newest first. To get the la
 
 Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks/ohmydebn/releases).
 
+## 4.21.0
+
+### Fixes
+
+- If the installer can't download OhMyDebn's signing key, it no longer leaves behind an OhMyDebn package source without its key, which made every later `sudo apt update` report an error.
+- On [Ubuntu](installation.md#ubuntu) and [Zorin OS](installation.md#zorin-os-18), you now log into Cinnamon after installing OhMyDebn. Before, the login screen kept starting Ubuntu's or Zorin's own desktop. If you've already picked a desktop from the login screen's gear menu, OhMyDebn leaves your choice alone.
+- On [LMDE 7](installation.md#linux-mint-debian-edition-7), updating OhMyDebn no longer stops partway to ask for your keyboard layout or which disk to install GRUB to. LMDE's installer sets both up without recording them for later updates, so OhMyDebn now records the ones you already use. In the update window, the question was hidden, so the update just looked stuck.
+- If your computer logs you in automatically into another desktop, such as Plasma on [Parrot OS](installation.md#parrot-os-7)'s virtual machine image, it now logs you into Cinnamon after installing OhMyDebn. Before, it kept starting the other desktop at every boot. OhMyDebn changes this once, so if you later set automatic login to another desktop, it stays.
+
 ## 4.20.0
 
 ### Improvements
@@ -21,10 +30,6 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 - A Crush settings file linked from a dotfiles folder stays a link when OhMyDebn changes a setting in it.
 - A new install no longer deletes anything you keep in `~/.local/share/omarchy`.
 - The AI button's **Open another assistant** (before, "Choose another assistant") is named for what it does: it opens Apps > AI.
-- If the installer can't download OhMyDebn's signing key, it no longer leaves behind an OhMyDebn package source without its key, which made every later `sudo apt update` report an error.
-- On [Ubuntu](installation.md#ubuntu) and [Zorin OS](installation.md#zorin-os-18), you now log into Cinnamon after installing OhMyDebn. Before, the login screen kept starting Ubuntu's or Zorin's own desktop. If you've already picked a desktop from the login screen's gear menu, OhMyDebn leaves your choice alone.
-- On [LMDE 7](installation.md#linux-mint-debian-edition-7), updating OhMyDebn no longer stops partway to ask for your keyboard layout or which disk to install GRUB to. LMDE's installer sets both up without recording them for later updates, so OhMyDebn now records the ones you already use. In the update window, the question was hidden, so the update just looked stuck.
-- If your computer logs you in automatically into another desktop, such as Plasma on [Parrot OS](installation.md#parrot-os-7)'s virtual machine image, it now logs you into Cinnamon after installing OhMyDebn. Before, it kept starting the other desktop at every boot. OhMyDebn changes this once, so if you later set automatic login to another desktop, it stays.
 
 ### Updated components
 
