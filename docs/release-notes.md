@@ -9,9 +9,34 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 - If the installer can't download OhMyDebn's signing key, it no longer leaves behind an OhMyDebn package source without its key, which made every later `sudo apt update` report an error.
 - On [Ubuntu](installation.md#ubuntu) and [Zorin OS](installation.md#zorin-os-18), you now log into Cinnamon after installing OhMyDebn. Before, the login screen kept starting Ubuntu's or Zorin's own desktop. If you've already picked a desktop from the login screen's gear menu, OhMyDebn leaves your choice alone.
 - On [LMDE 7](installation.md#linux-mint-debian-edition-7), updating OhMyDebn no longer stops partway to ask for your keyboard layout or which disk to install GRUB to. LMDE's installer sets both up without recording them for later updates, so OhMyDebn now records the ones you already use. In the update window, the question was hidden, so the update just looked stuck.
-- If your computer logs you in automatically into another desktop, such as Plasma on [Parrot OS](installation.md#parrot-os-7)'s virtual machine image, it now logs you into Cinnamon after installing OhMyDebn. Before, it kept starting the other desktop at every boot. OhMyDebn changes this once, so if you later set automatic login to another desktop, it stays.
+- If your computer uses the LightDM login screen and logs you in automatically to another desktop, such as Plasma on [Parrot OS](installation.md#parrot-os-7)'s virtual machine image, it now logs you into Cinnamon after installing OhMyDebn. Before, it kept starting the other desktop at every boot. OhMyDebn changes this once, so if you later set automatic login to another desktop, it stays.
 - Removing the [theme](desktop-themes.md) you're using now switches you to OhMyDebn's default theme, or to the included theme of the same name if you removed your own version of one. Before, the desktop kept the look of a theme that was no longer there.
 - On [Linux Mint 27](installation.md#installation-with-linux-mint-cinnamon), an update that renames one of a theme's backgrounds no longer risks deleting the one a monitor is showing.
+- In the [theme picker](desktop-themes.md), typing a theme's name and pressing `Enter` straight away now applies that theme. Before, it could apply the one selected before you started typing.
+- If removing [Brave](browser.md), Tailscale, PowerShell or another app from its maker's package source fails partway, the app now keeps getting updates and you can remove it again. Before, its package source was already gone, and Brave could no longer be removed from the menu.
+- If the package lists can't be refreshed while installing Tailscale or PowerShell, its package source is taken out again. Before, it stayed behind and could make every later update fail.
+- When you remove all optional apps, one that can't be removed no longer keeps the rest from being removed.
+- In [Sign a PDF](documents.md#sign-a-pdf), the single-letter hotkeys now work with Caps Lock on, and saving a signature right after moving the paper threshold slider uses the slider's new position.
+- An Aether theme link can no longer use a specially made theme name to disguise where the theme comes from in the confirmation window.
+- Installing OhMyDebn no longer replaces git aliases you already have named `co`, `br`, `ci` or `st`.
+- Updates no longer switch LightDM's default session back to X11 if you set it to Cinnamon on Wayland, and no longer set aside a Neovim `core.lua` you made yourself because it chooses the Catppuccin theme.
+- If you've turned off OhMyDebn's block on the kernel modules that [IPsec VPNs](vpn.md#ipsec-vpns) need, `ohmydebn-doctor` no longer reports a problem when they're in use. The VPN page now explains how to turn it off.
+
+### Updated components
+
+Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai.md) are updated if you've installed them.
+
+- [cliamp](media.md#cliamp) updated to version 3.0.2. Some music services, such as YouTube Music, SoundCloud, Bandcamp, Qobuz and Tidal, are now plugins: if you've set one up, [add its plugin](media.md#cliamp) and set it up again. cliamp plugins written in Lua no longer work.
+- [Codex](ai.md#codex) updated to version 0.179.0
+- [Crush](ai.md#crush) updated to version 1.1.0
+- fastfetch updated to version 2.73.1
+- [Grok Build](ai.md#grok-build) updated to version 1.0.116
+- lazygit updated to version 0.68.0
+- [LocalSend](utilities.md#localsend) updated to version 1.19.1, which includes security fixes
+- [Oh My Pi](ai.md#oh-my-pi) updated to version 19.8.2
+- [Pi](ai.md#pi) updated to version 1.10.0
+- [Starship](terminal.md), the shell prompt, updated to version 1.28.1, which includes a security fix
+- [T3 Code](ai.md#t3-code) updated to version 0.1.17
 
 ## 4.20.0
 

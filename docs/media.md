@@ -18,6 +18,18 @@ To visualize your system audio, run `cava` in a terminal or use [hotkey](hotkeys
 
 [cliamp](https://github.com/bjarneo/cliamp) is a terminal music player. Hotkey `Ctrl + Alt + M` will check to see if it's installed and install if necessary. Alternatively, you can install it from the OhMyDebn menu (Apps > Media).
 
+It plays your own music files, radio, podcasts, Spotify, and links to YouTube and SoundCloud tracks. To browse or sign in to some other services, such as YouTube Music, SoundCloud, Bandcamp, Qobuz and Tidal, add the service's plugin, which takes two commands. For example, for SoundCloud:
+
+```bash
+cliamp plugins install cliamp/provider-soundcloud
+```
+
+```bash
+cliamp setup soundcloud
+```
+
+If you set up any of these services in cliamp 2, add its plugin and set it up again. cliamp's [upgrade guide](https://github.com/bjarneo/cliamp/blob/v3.0.2/docs/upgrading-to-v3.md) lists everything that changed.
+
 ![OhMyDebn cliamp](images/ohmydebn-cliamp.png)
 
 ## AirPlay
