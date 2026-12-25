@@ -10,6 +10,7 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 - On [Ubuntu](installation.md#ubuntu) and [Zorin OS](installation.md#zorin-os-18), you now log into Cinnamon after installing OhMyDebn. Before, the login screen kept starting Ubuntu's or Zorin's own desktop. If you've already picked a desktop from the login screen's gear menu, OhMyDebn leaves your choice alone.
 - On [LMDE 7](installation.md#linux-mint-debian-edition-7), updating OhMyDebn no longer stops partway to ask for your keyboard layout or which disk to install GRUB to. LMDE's installer sets both up without recording them for later updates, so OhMyDebn now records the ones you already use. In the update window, the question was hidden, so the update just looked stuck.
 - If your computer logs you in automatically into another desktop, such as Plasma on [Parrot OS](installation.md#parrot-os-7)'s virtual machine image, it now logs you into Cinnamon after installing OhMyDebn. Before, it kept starting the other desktop at every boot. OhMyDebn changes this once, so if you later set automatic login to another desktop, it stays.
+- Removing the [theme](desktop-themes.md) you're using now switches you to OhMyDebn's default theme, or to the included theme of the same name if you removed your own version of one. Before, the desktop kept the look of a theme that was no longer there.
 
 ## 4.20.0
 
