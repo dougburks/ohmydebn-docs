@@ -7,7 +7,7 @@ recordings and, in some releases, theme backgrounds) and piped to ffmpeg.
 Each release edits this for its own New and Improvements items: VERSION,
 the scenes between scene_new and scene_fixes, FIXES and UPDATED (empty
 when no component was updated), and the segment lists cut to its
-recordings. This is 4.20.0's, and git history
+recordings. This is 4.21.0's, and git history
 keeps each release's from then on.
 
 Usage: build.py <work dir> <output.mp4>
@@ -18,7 +18,7 @@ import subprocess
 import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-VERSION = "4.20"  # as the title cards show it
+VERSION = "4.21"  # as the title cards show it
 W, H, FPS = 1920, 1080, 30
 # This repo's own screenshots, for the opening pans.
 IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "images")
@@ -262,17 +262,24 @@ def scene_new(t, dur):
     return img
 
 
-# Cut to record.sh's sleeps. The search clip: the OhMyDebn menu opening,
-# "agent" typed and Setup > Defaults > Agent picked (its list opens at
-# SEARCH_LIST_AT), "keybindings" typed into that list, and Learn >
-# Keybindings opening the hotkey list (SEARCH_OPEN_AT), all at full speed.
-SEARCH_SEGS = [(1.2, 18.5, 1.0)]
-SEARCH_LIST_AT = 7.0 - 1.2
-SEARCH_OPEN_AT = 12.0 - 1.2
-# Closer, on the menu and its list (above the middle), then on the hotkey
-# list, which is taller.
-MENU_ZOOM = (1.6, 0.5, 0.34)
-HOTKEYS_ZOOM = (1.12, 0.5, 0.5)
+# Cut to record.sh's sleeps, in source seconds. The picker clip: the theme
+# picker opening, "everforest" typed into its search, and Everforest applied
+# (from PICKER_APPLY_AT) with its intro.
+PICKER_SEGS = [(0.9, 11.0, 1.0)]
+PICKER_SEARCH_AT = 3.4 - 0.9
+PICKER_APPLY_AT = 5.1 - 0.9
+# The remove clip: the picker on a theme of the user's own, R pressed twice
+# (the second at REMOVE_GONE_AT), and the default theme coming back.
+REMOVE_SEGS = [(1.0, 11.9, 1.0)]
+REMOVE_ZOOM_AT = 2.6 - 1.0
+REMOVE_GONE_AT = 5.9 - 1.0
+# The cliamp clip, without the waits for its playlists and for the stream.
+CLIAMP_SEGS = [(1.1, 3.6, 1.0), (4.7, 6.0, 1.0), (8.6, 15.6, 1.0)]
+# Closer, on what each clip is about: the search box, the picker's buttons,
+# and cliamp's window.
+SEARCH_ZOOM = (1.55, 0.5, 0.2)
+BUTTONS_ZOOM = (1.6, 0.5, 0.75)
+CLIAMP_ZOOM = (1.7, 0.29, 0.45)
 
 
 def zoom(img, z, fx=0.5, fy=0.5):
@@ -295,68 +302,50 @@ def ring(img, x, y, r, alpha, color=CYAN):
     img.alpha_composite(layer)
 
 
-def scene_search(t, dur):
-    frame = SEARCH.at(t)
-    # From the menu to the hotkey list: the zoom and its focus move together.
-    k = ease((t - (SEARCH_OPEN_AT - 0.3)) / 0.8)
-    z = MENU_ZOOM[0] + (HOTKEYS_ZOOM[0] - MENU_ZOOM[0]) * k
-    fx = MENU_ZOOM[1] + (HOTKEYS_ZOOM[1] - MENU_ZOOM[1]) * k
-    fy = MENU_ZOOM[2] + (HOTKEYS_ZOOM[2] - MENU_ZOOM[2]) * k
-    img = zoom(frame, z, fx, fy)
-    if t < SEARCH_LIST_AT:
-        caption(img, t, SEARCH_LIST_AT, "Search the OhMyDebn menu", keys=["Super", "Space"], accent=CYAN)
-    elif t < SEARCH_OPEN_AT:
-        caption(img, t - SEARCH_LIST_AT, SEARCH_OPEN_AT - SEARCH_LIST_AT, "Search again from any list in it",
-                "Here, Setup > Defaults > Agent", accent=VIOLET)
+def zoom_between(frame, target, k):
+    """The whole frame at k 0, target's (zoom, x, y) at k 1."""
+    z, fx, fy = target
+    return zoom(frame, 1 + (z - 1) * k, 0.5 + (fx - 0.5) * k, 0.5 + (fy - 0.5) * k)
+
+
+def scene_picker(t, dur):
+    k = ease((t - (PICKER_SEARCH_AT - 0.6)) / 0.7) * (1 - ease((t - PICKER_APPLY_AT) / 0.5))
+    img = zoom_between(PICKER.at(t), SEARCH_ZOOM, k)
+    if t < PICKER_APPLY_AT:
+        caption(img, t, PICKER_APPLY_AT, "Find a theme by name", keys=["Ctrl", "Super", "T"], accent=CYAN)
     else:
-        caption(img, t - SEARCH_OPEN_AT, dur - SEARCH_OPEN_AT, "Pick anything, and it opens",
-                "Fixed: it could change a default instead", accent=EMERALD)
+        caption(img, t - PICKER_APPLY_AT, dur - PICKER_APPLY_AT, "Press Enter, and it's applied",
+                "Fixed: it could apply the theme selected before you typed", accent=EMERALD)
     return img
 
 
-# The Improvements: settings, with nothing on screen to film.
-USAGE = [
-    ("Codex, Grok Build, Crush and T3 Code", CYAN),
-    ("Visual Studio Code", VIOLET),
-    ("Brave Origin and Brave Browser", EMERALD),
-]
-USAGE_TITLE = "Usage data, now off"
-USAGE_SUB = "No longer sent to the companies that make these apps"
-USAGE_FOOT = "Each app's page in the docs says how to turn it back on"
+def scene_remove(t, dur):
+    k = ease((t - REMOVE_ZOOM_AT) / 0.8) * (1 - ease((t - REMOVE_GONE_AT) / 0.6))
+    img = zoom_between(REMOVE.at(t), BUTTONS_ZOOM, k)
+    # At the top: the picker's buttons are at the bottom.
+    if t < REMOVE_GONE_AT:
+        caption(img, t, REMOVE_GONE_AT, "Remove the theme you're using", keys=["R"], accent=VIOLET, top=True)
+    else:
+        caption(img, t - REMOVE_GONE_AT, dur - REMOVE_GONE_AT, "Back to OhMyDebn's default theme",
+                "Fixed: the desktop kept the removed theme's look", accent=EMERALD, top=True)
+    return img
 
 
-def scene_usage(t, dur):
-    img = BACKDROP.copy().convert("RGBA")
-    text_center(img, 170, USAGE_TITLE, font(BOLD, 96), TEXT, clamp(t / 0.4),
-                int((1 - ease_out(t / 0.5)) * 24))
-    text_center(img, 310, USAGE_SUB, font(REG, 40), CYAN, clamp((t - 0.3) / 0.4))
-    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    f = font(REG, 50)
-    rows = [d.textlength(line, font=f) for line, _ in USAGE]
-    x0 = (W - max(rows) - 48) / 2
-    y = 460
-    for i, (line, accent) in enumerate(USAGE):
-        p = ease_out((t - 0.7 - 0.3 * i) / 0.4)
-        if p > 0:
-            a = int(255 * p)
-            yy = y + int((1 - p) * 16)
-            d.rounded_rectangle([x0, yy + 14, x0 + 12, yy + 58], 6, fill=accent + (a,))
-            d.text((x0 + 48, yy), line, font=f, fill=TEXT + (a,))
-        y += 100
-    img.alpha_composite(layer)
-    text_center(img, 860, USAGE_FOOT, font(REG, 36), DIM, clamp((t - 1.9) / 0.5))
+def scene_cliamp(t, dur):
+    img = zoom_between(CLIAMP.at(t), CLIAMP_ZOOM, ease((t - 0.8) / 0.9))
+    caption(img, t, dur, "Updated: cliamp 3, a music player", "Some music services are now plugins",
+            keys=["Ctrl", "Alt", "M"], accent=CYAN)
     return img
 
 
 FIXES = [
-    ("Pi and Oh My Pi leave updates to OhMyDebn", EMERALD),
-    ("Web and TUI apps can't replace other launchers", EMERALD),
-    ("Backgrounds named with a space, # or % show", EMERALD),
-    ("The a alias no longer installs OpenCode unasked", EMERALD),
+    ("Ubuntu and Zorin OS log into Cinnamon after installing", EMERALD),
+    ("Updates no longer look stuck on LMDE 7", EMERALD),
+    ("An app that can't be removed keeps getting updates", EMERALD),
+    ("Sign a PDF's hotkeys work with Caps Lock on", EMERALD),
 ]
-UPDATED = "Codex 0.175.0 \u00b7 Neovim 0.12.7 \u00b7 OpenCode 2.5.1 \u00b7 SO-CRATES 5.5.0 and more"
-FIXES_TITLE = "Plus fixes and updates"
+UPDATED = "Codex 0.179.0 \u00b7 Crush 1.1.0 \u00b7 LocalSend 1.19.1 \u00b7 Starship 1.28.1 and more"
+FIXES_TITLE = "More fixes and updates"
 
 
 def scene_fixes(t, dur):
@@ -414,14 +403,17 @@ if __name__ == "__main__":
 
     BACKDROP = backdrop()
     LOGO = logo(600)
-    SEARCH = Clip(os.path.join(RAW, "search.mp4"), SEARCH_SEGS)
+    PICKER = Clip(os.path.join(RAW, "picker.mp4"), PICKER_SEGS)
+    REMOVE = Clip(os.path.join(RAW, "remove.mp4"), REMOVE_SEGS)
+    CLIAMP = Clip(os.path.join(RAW, "cliamp.mp4"), CLIAMP_SEGS)
 
     scenes = [
         (scene_intro, 3.6),
         (scene_what, 8.4),
         (scene_new, 2.2),
-        (scene_usage, 6.4),
-        (scene_search, SEARCH.length),
+        (scene_picker, PICKER.length),
+        (scene_remove, REMOVE.length),
+        (scene_cliamp, CLIAMP.length),
         (scene_fixes, 6.0),
         (scene_outro, 4.6),
     ]
