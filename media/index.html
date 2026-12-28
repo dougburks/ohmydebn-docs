@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -48,7 +48,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1362,6 +1362,12 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/ohmydebn-cava-audio.png" data-desc-position="bottom"><img alt="OhMyDebn Cava audio visualizer" src="../images/ohmydebn-cava-audio.png"></a></p>
 <h2 id="cliamp">cliamp</h2>
 <p><a href="https://github.com/bjarneo/cliamp">cliamp</a> is a terminal music player. Hotkey <code>Ctrl + Alt + M</code> will check to see if it's installed and install if necessary. Alternatively, you can install it from the OhMyDebn menu (Apps &gt; Media).</p>
+<p>It plays your own music files, radio, podcasts, Spotify, and links to YouTube and SoundCloud tracks. To browse or sign in to some other services, such as YouTube Music, SoundCloud, Bandcamp, Qobuz and Tidal, add the service's plugin, which takes two commands. For example, for SoundCloud:</p>
+<div class="highlight"><pre><span></span><code>cliamp<span class="w"> </span>plugins<span class="w"> </span>install<span class="w"> </span>cliamp/provider-soundcloud
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>cliamp<span class="w"> </span>setup<span class="w"> </span>soundcloud
+</code></pre></div>
+<p>If you set up any of these services in cliamp 2, add its plugin and set it up again. cliamp's <a href="https://github.com/bjarneo/cliamp/blob/v3.0.2/docs/upgrading-to-v3.md">upgrade guide</a> lists everything that changed.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/ohmydebn-cliamp.png" data-desc-position="bottom"><img alt="OhMyDebn cliamp" src="../images/ohmydebn-cliamp.png"></a></p>
 <h2 id="airplay">AirPlay</h2>
 <p>The OhMyDebn menu (Apps &gt; Media) includes <a href="https://github.com/FDH2/UxPlay">UxPlay</a>, an AirPlay receiver. Choosing it installs UxPlay if needed, then starts it listening on ports 6000 to 6002. To start it yourself in a terminal, use the same ports:</p>

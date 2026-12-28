@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -48,7 +48,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -989,6 +989,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#ipsec-vpns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPsec VPNs
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1286,6 +1297,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#ipsec-vpns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPsec VPNs
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1314,6 +1336,15 @@
 <p><a href="https://one.one.one.one/">Cloudflare WARP</a> is available as an optional installation. You can install it from the OhMyDebn menu (Apps &gt; VPN). You can run it from the menu or <a href="../hotkeys/">hotkey</a> <code>Ctrl + Alt + W</code>. That hotkey checks to see if it's installed first, so even on a new installation you can just press <code>Ctrl + Alt + W</code> and it will install and then run.</p>
 <h2 id="tailscale">Tailscale</h2>
 <p><a href="https://tailscale.com/">Tailscale</a> is available as an optional installation. You can install it from the OhMyDebn menu (Apps &gt; VPN). You can then run it from the menu.</p>
+<h2 id="ipsec-vpns">IPsec VPNs</h2>
+<p>For security, OhMyDebn stops the Linux kernel from loading a few rarely used modules that have had serious vulnerabilities. IPsec VPNs, such as those set up with strongSwan or Libreswan, need two of them (<code>esp4</code> and <code>esp6</code>), and so does the AFS network file system (<code>rxrpc</code>). WARP, Tailscale, WireGuard and OpenVPN don't use any of them.</p>
+<p>If you need one of these, turn the block off by emptying its file:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>truncate<span class="w"> </span>-s<span class="w"> </span><span class="m">0</span><span class="w"> </span>/etc/modprobe.d/disable-esp4-esp6-rxrpc.conf
+</code></pre></div>
+<p>Then apply the change to the files your system starts from:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>update-initramfs<span class="w"> </span>-u
+</code></pre></div>
+<p>Empty the file rather than deleting it, since the next OhMyDebn update puts a missing one back. To turn the block on again, delete the file and <a href="../updating/">update OhMyDebn</a>.</p>
 
 
 

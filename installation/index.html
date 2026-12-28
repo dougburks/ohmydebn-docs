@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -48,7 +48,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1676,15 +1676,20 @@ On an already-installed system, it removes only the optional apps your distro ca
 <p>Kali Linux (Rolling) is also supported. Once you're connected to the Internet, run our installer as shown above and it will detect Kali and continue on with OhMyDebn installation.</p>
 <h3 id="parrot-os-7">Parrot OS 7</h3>
 <p><a href="https://parrotsec.org/download/">Parrot OS</a> 7 "Echo" is based on Debian 13 and is also supported, in both its Security and Home editions. Once you're connected to the Internet, run our installer as shown above and it will detect Parrot, leave Parrot's package sources exactly as they are, and continue on with OhMyDebn installation.</p>
+<p>Once it finishes, reboot. If Parrot logs you in automatically, as its virtual machine image does, you'll start in Cinnamon from then on. Otherwise, choose Cinnamon from the session menu on the login screen once. The login screen remembers your choice from then on.</p>
 <h3 id="ubuntu">Ubuntu</h3>
-<p>Ubuntu 24.04 LTS and 26.04 LTS (on x86_64 hardware) are also supported. Once you're connected to the Internet, run our installer as shown above and it will detect Ubuntu and continue on with OhMyDebn installation. The default browser, Brave Origin, installs from Brave's own repository there just as on Debian. If you install Chromium as an optional browser, note that it's only available as a snap on Ubuntu, so that's how OhMyDebn installs and configures it there - functionally equivalent, though its Appearance settings currently can't follow your OhMyDebn theme's dark/light mode automatically due to a snap packaging limitation.</p>
+<p>Ubuntu 24.04 LTS and 26.04 LTS (on x86_64 hardware) are also supported. Ubuntu doesn't include <code>curl</code>, so once you're connected to the Internet, install it first:</p>
+<div class="highlight"><pre><span></span><code>sudo apt install curl
+</code></pre></div>
+<p>Then run our installer as shown above and it will detect Ubuntu and continue on with OhMyDebn installation. The default browser, Brave Origin, installs from Brave's own repository there just as on Debian. If you install Chromium as an optional browser, note that it's only available as a snap on Ubuntu, so that's how OhMyDebn installs and configures it there - functionally equivalent, though its Appearance settings currently can't follow your OhMyDebn theme's dark/light mode automatically due to a snap packaging limitation.</p>
+<p>The installer also makes Cinnamon your login session: once it finishes, log out (or reboot) and you'll log into Cinnamon. If you've already picked a desktop from the login screen's session menu (the gear button in the lower right corner, after you click your name), OhMyDebn leaves your choice alone, so choose Cinnamon there once. The login screen remembers your choice from then on.</p>
 <h3 id="pop_os">Pop!_OS</h3>
 <p><a href="https://system76.com/pop/">Pop!_OS</a> 24.04 and 26.04, based on Ubuntu 24.04 and 26.04, are also supported on x86_64 hardware. Once you're connected to the Internet, run our installer as shown above and it will detect Pop!_OS, install the Cinnamon desktop alongside Pop's own COSMIC desktop, and leave Pop's package sources exactly as they are.</p>
 <p>Pop!_OS uses COSMIC's own login screen, which starts COSMIC unless you choose otherwise. After the installer finishes, log out, choose Cinnamon from the session list on the login screen, and log in. The login screen remembers your choice from then on.</p>
 <p>As on <a href="#ubuntu">Ubuntu</a>, the optional Chromium browser is only available as a snap. Pop!_OS doesn't include snap support, so installing Chromium adds it.</p>
 <h3 id="zorin-os-18">Zorin OS 18</h3>
 <p><a href="https://zorin.com/os/">Zorin OS</a> 18 is based on Ubuntu 24.04 and is also supported on x86_64 hardware. Once you're connected to the Internet, run our installer as shown above and it will detect Zorin OS, install the Cinnamon desktop alongside Zorin's own desktop, and leave Zorin's package sources exactly as they are. Zorin OS already sets up Brave's package repository, so the default browser, Brave Origin, installs from that and OhMyDebn adds no repository of its own for it.</p>
-<p>Zorin OS's login screen starts Zorin's own desktop unless you choose otherwise. After the installer finishes, log out, choose Cinnamon from the session menu on the login screen (the gear button in the lower right corner, after you click your name), and log in. The login screen remembers your choice from then on.</p>
+<p>Zorin OS uses GDM, the same login screen as Ubuntu, and the installer makes Cinnamon your login session there: once it finishes, log out (or reboot) and you'll log into Cinnamon. If you've already picked a desktop from the login screen's session menu (the gear button in the lower right corner, after you click your name), OhMyDebn leaves your choice alone, so choose Cinnamon there once. The login screen remembers your choice from then on.</p>
 <p>As on <a href="#ubuntu">Ubuntu</a>, the optional Chromium browser is only available as a snap.</p>
 <h3 id="devuan-6-excalibur">Devuan 6 Excalibur</h3>
 <p><a href="https://www.devuan.org/">Devuan</a> is Debian without systemd, and Devuan 6 (Excalibur) is based on Debian 13. Download it from <a href="https://www.devuan.org/get-devuan">https://www.devuan.org/get-devuan</a>, install it with whichever desktop the Devuan installer offers, and run our installer as shown above. It will detect Devuan, install the Cinnamon desktop alongside whatever the ISO shipped (XFCE by default), and leave your Devuan package sources exactly as they are, since replacing them with Debian's would pull systemd back in.</p>
