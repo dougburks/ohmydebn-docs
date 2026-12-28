@@ -6,6 +6,8 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 
 ### Fixes
 
+- [Aether](desktop-themes.md), the theme builder, no longer offers to upgrade itself. Clicking the arrow in its toolbar installed Aether 5, which only runs on Omarchy, so Aether no longer opened. If that happened to you, this update brings it back.
+- Aether now also opens on computers with older processors, such as Intel ones from before 2013.
 - lazygit no longer says "Update available" or asks you to update it, since OhMyDebn updates it for you. If you've chosen your own update settings in lazygit, they stay as they are.
 - An app you removed with `apt remove` or a software manager can be installed from the menu again. Before, OhMyDebn could still take it for installed, so its menu entry and its installer did nothing.
 - [T3 Code](ai.md#t3-code)'s usage data and diagnostic traces are now also off when you use its `t3` command or open it from a link. Before, only starting it from the menu turned them off. If you turned them on yourself, they stay on.
