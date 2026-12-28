@@ -65,9 +65,19 @@ Kali Linux (Rolling) is also supported. Once you're connected to the Internet, r
 
 [Parrot OS](https://parrotsec.org/download/) 7 "Echo" is based on Debian 13 and is also supported, in both its Security and Home editions. Once you're connected to the Internet, run our installer as shown above and it will detect Parrot, leave Parrot's package sources exactly as they are, and continue on with OhMyDebn installation.
 
+Once it finishes, reboot. If Parrot logs you in automatically, as its virtual machine image does, you'll start in Cinnamon from then on. Otherwise, choose Cinnamon from the session menu on the login screen once. The login screen remembers your choice from then on.
+
 ### Ubuntu
 
-Ubuntu 24.04 LTS and 26.04 LTS (on x86_64 hardware) are also supported. Once you're connected to the Internet, run our installer as shown above and it will detect Ubuntu and continue on with OhMyDebn installation. The default browser, Brave Origin, installs from Brave's own repository there just as on Debian. If you install Chromium as an optional browser, note that it's only available as a snap on Ubuntu, so that's how OhMyDebn installs and configures it there - functionally equivalent, though its Appearance settings currently can't follow your OhMyDebn theme's dark/light mode automatically due to a snap packaging limitation.
+Ubuntu 24.04 LTS and 26.04 LTS (on x86_64 hardware) are also supported. Ubuntu doesn't include `curl`, so once you're connected to the Internet, install it first:
+
+```
+sudo apt install curl
+```
+
+Then run our installer as shown above and it will detect Ubuntu and continue on with OhMyDebn installation. The default browser, Brave Origin, installs from Brave's own repository there just as on Debian. If you install Chromium as an optional browser, note that it's only available as a snap on Ubuntu, so that's how OhMyDebn installs and configures it there - functionally equivalent, though its Appearance settings currently can't follow your OhMyDebn theme's dark/light mode automatically due to a snap packaging limitation.
+
+The installer also makes Cinnamon your login session: once it finishes, log out (or reboot) and you'll log into Cinnamon. If you've already picked a desktop from the login screen's session menu (the gear button in the lower right corner, after you click your name), OhMyDebn leaves your choice alone, so choose Cinnamon there once. The login screen remembers your choice from then on.
 
 ### Pop!_OS
 
@@ -81,7 +91,7 @@ As on [Ubuntu](#ubuntu), the optional Chromium browser is only available as a sn
 
 [Zorin OS](https://zorin.com/os/) 18 is based on Ubuntu 24.04 and is also supported on x86_64 hardware. Once you're connected to the Internet, run our installer as shown above and it will detect Zorin OS, install the Cinnamon desktop alongside Zorin's own desktop, and leave Zorin's package sources exactly as they are. Zorin OS already sets up Brave's package repository, so the default browser, Brave Origin, installs from that and OhMyDebn adds no repository of its own for it.
 
-Zorin OS's login screen starts Zorin's own desktop unless you choose otherwise. After the installer finishes, log out, choose Cinnamon from the session menu on the login screen (the gear button in the lower right corner, after you click your name), and log in. The login screen remembers your choice from then on.
+Zorin OS uses GDM, the same login screen as Ubuntu, and the installer makes Cinnamon your login session there: once it finishes, log out (or reboot) and you'll log into Cinnamon. If you've already picked a desktop from the login screen's session menu (the gear button in the lower right corner, after you click your name), OhMyDebn leaves your choice alone, so choose Cinnamon there once. The login screen remembers your choice from then on.
 
 As on [Ubuntu](#ubuntu), the optional Chromium browser is only available as a snap.
 
