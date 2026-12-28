@@ -6,6 +6,7 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 
 ### Fixes
 
+- lazygit no longer says "Update available" or asks you to update it, since OhMyDebn updates it for you. If you've chosen your own update settings in lazygit, they stay as they are.
 - An app you removed with `apt remove` or a software manager can be installed from the menu again. Before, OhMyDebn could still take it for installed, so its menu entry and its installer did nothing.
 - [T3 Code](ai.md#t3-code)'s usage data and diagnostic traces are now also off when you use its `t3` command or open it from a link. Before, only starting it from the menu turned them off. If you turned them on yourself, they stay on.
 - Removing T3 Code now also removes its `t3` command and its handler for T3 Code links, which no longer worked without it.
