@@ -6,6 +6,8 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 
 ### Fixes
 
+- [T3 Code](ai.md#t3-code)'s usage data and diagnostic traces are now also off when you use its `t3` command or open it from a link. Before, only starting it from the menu turned them off. If you turned them on yourself, they stay on.
+- Removing T3 Code now also removes its `t3` command and its handler for T3 Code links, which no longer worked without it.
 - Updates no longer stop and wait on Debian with Docker installed. Docker brings in a tool that asks which services to restart, or tells you about a new kernel, and with the update window's details hidden the update looked stuck.
 - In [Neovim](text-editor.md#neovim), searching in the file explorer (`Space`, then `e`) and opening the project list now work. Both need a tool, `fd`, that OhMyDebn didn't install.
 - Neovim's `:checkhealth` no longer tells you to update Neovim yourself. OhMyDebn updates it for you.
