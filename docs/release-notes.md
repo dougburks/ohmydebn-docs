@@ -14,6 +14,7 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 - Removing T3 Code now also removes its `t3` command and its handler for T3 Code links, which no longer worked without it.
 - Updates no longer stop and wait on Debian with Docker installed. Docker brings in a tool that asks which services to restart, or tells you about a new kernel, and with the update window's details hidden the update looked stuck. The update to 4.22.0 itself can still ask once, so if it looks stuck, show the details and answer the question.
 - In [Neovim](text-editor.md#neovim), the project list (`Space`, then `f`, then `p`) now works. It needs a tool, `fd`, that OhMyDebn didn't install.
+- In OhMyDebn's default theme, selected text in Neovim, and the selected line in its lists, is now easy to read. It was black on dark gray.
 - Neovim's `:checkhealth` no longer tells you to update Neovim yourself. OhMyDebn updates it for you.
 - Installing [Visual Studio Code](text-editor.md#visual-studio-code) no longer asks whether to add Microsoft's package repository. If you answered No, VS Code never got any updates. If yours doesn't, `ohmydebn-doctor` now says so and how to fix it.
 - When you [apply the power-user profile](installation.md#installation-options) to an installed system, the list of what it removes is now complete. It uses the apps' names, says that packages only they needed go too, and names any other packages your system no longer needs, which were removed without a word before. If none of the apps are installed, nothing is removed.
