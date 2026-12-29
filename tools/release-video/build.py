@@ -7,7 +7,7 @@ recordings and, in some releases, theme backgrounds) and piped to ffmpeg.
 Each release edits this for its own New and Improvements items: VERSION,
 the scenes between scene_new and scene_fixes, FIXES and UPDATED (empty
 when no component was updated), and the segment lists cut to its
-recordings. This is 4.21.0's, and git history
+recordings. This is 4.22.0's, and git history
 keeps each release's from then on.
 
 Usage: build.py <work dir> <output.mp4>
@@ -18,7 +18,7 @@ import subprocess
 import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-VERSION = "4.21"  # as the title cards show it
+VERSION = "4.22"  # as the title cards show it
 W, H, FPS = 1920, 1080, 30
 # This repo's own screenshots, for the opening pans.
 IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "images")
@@ -117,8 +117,9 @@ def keycap_width(d, label, fnt):
     return d.textlength(label, font=fnt) + 44
 
 
-def draw_keycaps(d, x, y, keys, fnt, alpha):
-    """Keys like ["Super", "`"] drawn as caps joined by '+'. Returns width."""
+def draw_keycaps(d, x, y, keys, fnt, alpha, in_turn=False):
+    """Keys like ["Super", "`"] drawn as caps joined by '+', or side by side
+    when they're pressed in turn. Returns width."""
     a = int(255 * alpha)
     cx = x
     plus = font(BOLD, 34)
@@ -129,14 +130,16 @@ def draw_keycaps(d, x, y, keys, fnt, alpha):
         d.text((cx + 22, y + 6), k, font=fnt, fill=TEXT + (a,))
         cx += kw
         if i < len(keys) - 1:
-            d.text((cx + 14, y + 6), "+", font=plus, fill=DIM + (a,))
-            cx += 50
+            if not in_turn:
+                d.text((cx + 14, y + 6), "+", font=plus, fill=DIM + (a,))
+            cx += 16 if in_turn else 50
     return cx - x
 
 
-def caption(img, t, dur, title, sub=None, keys=None, accent=CYAN, top=False):
+def caption(img, t, dur, title, sub=None, keys=None, accent=CYAN, top=False, in_turn=False):
     """A lower-third card, sliding up as it fades in. top puts it at the top
-    instead, for a shot whose own buttons are at the bottom."""
+    instead, for a shot whose own buttons are at the bottom. in_turn is for
+    keys pressed one after another rather than together."""
     a = fade(t, dur, 0.35, 0.3)
     if a <= 0:
         return
@@ -146,7 +149,7 @@ def caption(img, t, dur, title, sub=None, keys=None, accent=CYAN, top=False):
     tw = probe.textlength(title, font=tf)
     kw = 0
     if keys:
-        kw = sum(keycap_width(probe, k, kf) for k in keys) + 50 * (len(keys) - 1) + 30
+        kw = sum(keycap_width(probe, k, kf) for k in keys) + (16 if in_turn else 50) * (len(keys) - 1) + 30
     sw = probe.textlength(sub, font=sf) if sub else 0
     bw = int(max(tw + kw, sw) + 96)
     bh = 150 if sub else 104
@@ -160,7 +163,7 @@ def caption(img, t, dur, title, sub=None, keys=None, accent=CYAN, top=False):
     tx = x0 + 48
     d.text((tx, y0 + 18), title, font=tf, fill=TEXT + (int(255 * a),))
     if keys:
-        draw_keycaps(d, tx + tw + 30, y0 + 22, keys, kf, a)
+        draw_keycaps(d, tx + tw + 30, y0 + 22, keys, kf, a, in_turn)
     if sub:
         d.text((tx, y0 + 90), sub, font=sf, fill=(186, 194, 222, int(255 * a)))
     img.alpha_composite(layer)
@@ -262,24 +265,25 @@ def scene_new(t, dur):
     return img
 
 
-# Cut to record.sh's sleeps, in source seconds. The picker clip: the theme
-# picker opening, "everforest" typed into its search, and Everforest applied
-# (from PICKER_APPLY_AT) with its intro.
-PICKER_SEGS = [(0.9, 11.0, 1.0)]
-PICKER_SEARCH_AT = 3.4 - 0.9
-PICKER_APPLY_AT = 5.1 - 0.9
-# The remove clip: the picker on a theme of the user's own, R pressed twice
-# (the second at REMOVE_GONE_AT), and the default theme coming back.
-REMOVE_SEGS = [(1.0, 11.9, 1.0)]
-REMOVE_ZOOM_AT = 2.6 - 1.0
-REMOVE_GONE_AT = 5.9 - 1.0
-# The cliamp clip, without the waits for its playlists and for the stream.
-CLIAMP_SEGS = [(1.1, 3.6, 1.0), (4.7, 6.0, 1.0), (8.6, 15.6, 1.0)]
-# Closer, on what each clip is about: the search box, the picker's buttons,
-# and cliamp's window.
-SEARCH_ZOOM = (1.55, 0.5, 0.2)
-BUTTONS_ZOOM = (1.6, 0.5, 0.75)
-CLIAMP_ZOOM = (1.7, 0.29, 0.45)
+# Cut to the times record.sh prints, in source seconds. The cursors clip:
+# five lines selected, Shift + Q, and typing on all of them (from
+# CURSORS_TYPE_AT).
+CURSORS_SEGS = [(0.6, 10.2, 1.0)]
+CURSORS_TYPE_AT = 3.5 - 0.6
+# The projects clip, without part of the wait on the list: "weather" typed
+# into it, that project's files (from PROJECTS_FILES_AT) and one opened.
+PROJECTS_SEGS = [(0.6, 3.0, 1.0), (3.5, 9.2, 1.0)]
+PROJECTS_FILES_AT = 2.4 + (5.2 - 3.5)
+# The aether clip, without the waits between clicks: Aether opening, a
+# wallpaper picked (from AETHER_PICK_AT), its colors extracted, and the
+# theme named and applied (AETHER_APPLY_AT).
+AETHER_SEGS = [(0.7, 2.4, 1.0), (4.4, 6.1, 1.0), (7.1, 8.7, 1.0), (9.7, 11.4, 1.0), (12.3, 20.8, 1.0)]
+AETHER_PICK_AT = 1.7 + (5.0 - 4.4)
+AETHER_APPLY_AT = 6.7 + (15.5 - 12.3)
+# Closer, on each clip's window.
+CURSORS_ZOOM = (2.2, 0.25, 0.29)
+PROJECTS_ZOOM = (1.7, 0.29, 0.44)
+AETHER_ZOOM = (1.38, 0.0, 0.0)
 
 
 def zoom(img, z, fx=0.5, fy=0.5):
@@ -308,43 +312,48 @@ def zoom_between(frame, target, k):
     return zoom(frame, 1 + (z - 1) * k, 0.5 + (fx - 0.5) * k, 0.5 + (fy - 0.5) * k)
 
 
-def scene_picker(t, dur):
-    k = ease((t - (PICKER_SEARCH_AT - 0.6)) / 0.7) * (1 - ease((t - PICKER_APPLY_AT) / 0.5))
-    img = zoom_between(PICKER.at(t), SEARCH_ZOOM, k)
-    if t < PICKER_APPLY_AT:
-        caption(img, t, PICKER_APPLY_AT, "Find a theme by name", keys=["Ctrl", "Super", "T"], accent=CYAN)
+def scene_cursors(t, dur):
+    img = zoom_between(CURSORS.at(t), CURSORS_ZOOM, ease((t - 0.3) / 0.9))
+    if t < CURSORS_TYPE_AT:
+        caption(img, t, CURSORS_TYPE_AT, "Edit in several places at once", keys=["Shift", "Q"], accent=CYAN)
     else:
-        caption(img, t - PICKER_APPLY_AT, dur - PICKER_APPLY_AT, "Press Enter, and it's applied",
-                "Fixed: it could apply the theme selected before you typed", accent=EMERALD)
+        caption(img, t - CURSORS_TYPE_AT, dur - CURSORS_TYPE_AT, "Type once, and every line changes",
+                "New in Neovim 0.13", accent=CYAN)
     return img
 
 
-def scene_remove(t, dur):
-    k = ease((t - REMOVE_ZOOM_AT) / 0.8) * (1 - ease((t - REMOVE_GONE_AT) / 0.6))
-    img = zoom_between(REMOVE.at(t), BUTTONS_ZOOM, k)
-    # At the top: the picker's buttons are at the bottom.
-    if t < REMOVE_GONE_AT:
-        caption(img, t, REMOVE_GONE_AT, "Remove the theme you're using", keys=["R"], accent=VIOLET, top=True)
+def scene_projects(t, dur):
+    img = zoom_between(PROJECTS.at(t), PROJECTS_ZOOM, ease((t - 0.3) / 0.9))
+    if t < PROJECTS_FILES_AT:
+        caption(img, t, PROJECTS_FILES_AT, "Find a project in Neovim", keys=["Space", "F", "P"],
+                accent=VIOLET, in_turn=True)
     else:
-        caption(img, t - REMOVE_GONE_AT, dur - REMOVE_GONE_AT, "Back to OhMyDebn's default theme",
-                "Fixed: the desktop kept the removed theme's look", accent=EMERALD, top=True)
+        caption(img, t - PROJECTS_FILES_AT, dur - PROJECTS_FILES_AT, "Then open one of its files",
+                "Fixed: the project list didn't work", accent=EMERALD)
     return img
 
 
-def scene_cliamp(t, dur):
-    img = zoom_between(CLIAMP.at(t), CLIAMP_ZOOM, ease((t - 0.8) / 0.9))
-    caption(img, t, dur, "Updated: cliamp 3, a music player", "Some music services are now plugins",
-            keys=["Ctrl", "Alt", "M"], accent=CYAN)
+def scene_aether(t, dur):
+    k = ease((t - 0.9) / 0.8) * (1 - ease((t - AETHER_APPLY_AT) / 0.7))
+    img = zoom_between(AETHER.at(t), AETHER_ZOOM, k)
+    if t < AETHER_PICK_AT:
+        caption(img, t, AETHER_PICK_AT, "Build your own theme", keys=["Ctrl", "Shift", "A"], accent=VIOLET)
+    elif t < AETHER_APPLY_AT:
+        caption(img, t - AETHER_PICK_AT, AETHER_APPLY_AT - AETHER_PICK_AT, "Aether takes the colors from a wallpaper",
+                accent=VIOLET)
+    else:
+        caption(img, t - AETHER_APPLY_AT, dur - AETHER_APPLY_AT, "And your whole desktop wears them",
+                "Fixed: Aether offered an upgrade that broke it", accent=EMERALD)
     return img
 
 
 FIXES = [
-    ("Ubuntu and Zorin OS log into Cinnamon after installing", EMERALD),
-    ("Updates no longer look stuck on LMDE 7", EMERALD),
-    ("An app that can't be removed keeps getting updates", EMERALD),
-    ("Sign a PDF's hotkeys work with Caps Lock on", EMERALD),
+    ("Updates no longer stop and wait on Debian with Docker", EMERALD),
+    ("Installing Visual Studio Code also sets up its updates", EMERALD),
+    ("The menu finds your apps, even if one's entry is faulty", EMERALD),
+    ("An app you removed can be installed from the menu again", EMERALD),
 ]
-UPDATED = "Codex 0.179.0 \u00b7 Crush 1.1.0 \u00b7 LocalSend 1.19.1 \u00b7 Starship 1.28.1 and more"
+UPDATED = "Neovim 0.13.0 \u00b7 cliamp 3.1.0 \u00b7 Codex 0.180.0 \u00b7 Grok Build 1.0.118 \u00b7 Oh My Pi 19.8.9 \u00b7 Pi 1.11.0"
 FIXES_TITLE = "More fixes and updates"
 
 
@@ -403,17 +412,17 @@ if __name__ == "__main__":
 
     BACKDROP = backdrop()
     LOGO = logo(600)
-    PICKER = Clip(os.path.join(RAW, "picker.mp4"), PICKER_SEGS)
-    REMOVE = Clip(os.path.join(RAW, "remove.mp4"), REMOVE_SEGS)
-    CLIAMP = Clip(os.path.join(RAW, "cliamp.mp4"), CLIAMP_SEGS)
+    CURSORS = Clip(os.path.join(RAW, "cursors.mp4"), CURSORS_SEGS)
+    PROJECTS = Clip(os.path.join(RAW, "projects.mp4"), PROJECTS_SEGS)
+    AETHER = Clip(os.path.join(RAW, "aether.mp4"), AETHER_SEGS)
 
     scenes = [
         (scene_intro, 3.6),
         (scene_what, 8.4),
         (scene_new, 2.2),
-        (scene_picker, PICKER.length),
-        (scene_remove, REMOVE.length),
-        (scene_cliamp, CLIAMP.length),
+        (scene_cursors, CURSORS.length),
+        (scene_projects, PROJECTS.length),
+        (scene_aether, AETHER.length),
         (scene_fixes, 6.0),
         (scene_outro, 4.6),
     ]
