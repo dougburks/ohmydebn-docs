@@ -30,4 +30,6 @@ To add support for another language, use `:LazyExtras`. The language tools it ne
 
 Visual Studio Code (VS Code) is a powerful text editor with a graphical user interface. You can install it from the OhMyDebn menu via Apps > Editors > VSCode. Once installed, you can launch it from the Apps menu or by pressing `Ctrl + Super + S`.
 
+VS Code is updated along with the rest of your system when you update OhMyDebn. If yours gets no updates, the [doctor](updating.md#checking-your-installation) says so and how to fix it.
+
 ![OhMyDebn VSCode screenshot](images/ohmydebn-vscode.png)

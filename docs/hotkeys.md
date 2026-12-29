@@ -215,6 +215,16 @@ This page lists OhMyDebn's stock hotkeys.
 | `Shift + L` | Go to right file tab |
 | `Space B D` | Close file tab |
 
+### Editing in several places at once
+
+| Hotkey | Function |
+|--------|----------|
+| `Shift + Q` | Add a cursor here, or remove the one that's here |
+| `Shift + Q` with lines selected | Add a cursor on each selected line |
+| `Esc` | Remove all the extra cursors |
+
+What you type or change then happens at every cursor.
+
 ### While in sidebar
 
 | Hotkey | Function |
@@ -238,7 +248,7 @@ Stock keybindings are addressed by name. Names are the first quoted field in `/u
 
 ```bash
 # Add a keybinding, or change the stock keybinding of that name (command and/or key).
-keybinding "Slack" "/usr/share/ohmydebn/bin/ohmydebn-launch-webapp https://slack.com" "['<Super>S']"
+keybinding "Slack" "/usr/share/ohmydebn/bin/ohmydebn-launch-webapp https://slack.com" "['<Super>M']"
 keybinding "Neovim" "/usr/share/ohmydebn/bin/ohmydebn-neovim" "['<Super>V']"
 
 # Remove a stock keybinding's key.
