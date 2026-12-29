@@ -12,17 +12,25 @@ Release notes for 4.8.0 and earlier are on [GitHub](https://github.com/dougburks
 - An app you removed with `apt remove` or a software manager can be installed from the menu again. Before, OhMyDebn could still take it for installed, so its menu entry and its installer did nothing.
 - [T3 Code](ai.md#t3-code)'s usage data and diagnostic traces are now also off when you use its `t3` command or open it from a link. Before, only starting it from the menu turned them off. If you turned them on yourself, they stay on.
 - Removing T3 Code now also removes its `t3` command and its handler for T3 Code links, which no longer worked without it.
-- Updates no longer stop and wait on Debian with Docker installed. Docker brings in a tool that asks which services to restart, or tells you about a new kernel, and with the update window's details hidden the update looked stuck.
-- In [Neovim](text-editor.md#neovim), searching in the file explorer (`Space`, then `e`) and opening the project list now work. Both need a tool, `fd`, that OhMyDebn didn't install.
+- Updates no longer stop and wait on Debian with Docker installed. Docker brings in a tool that asks which services to restart, or tells you about a new kernel, and with the update window's details hidden the update looked stuck. The update to 4.22.0 itself can still ask once, so if it looks stuck, show the details and answer the question.
+- In [Neovim](text-editor.md#neovim), the project list (`Space`, then `f`, then `p`) now works. It needs a tool, `fd`, that OhMyDebn didn't install.
 - Neovim's `:checkhealth` no longer tells you to update Neovim yourself. OhMyDebn updates it for you.
 - Installing [Visual Studio Code](text-editor.md#visual-studio-code) no longer asks whether to add Microsoft's package repository. If you answered No, VS Code never got any updates. If yours doesn't, `ohmydebn-doctor` now says so and how to fix it.
 - When you [apply the power-user profile](installation.md#installation-options) to an installed system, the list of what it removes is now complete. It uses the apps' names, says that packages only they needed go too, and names any other packages your system no longer needs, which were removed without a word before. If none of the apps are installed, nothing is removed.
+- The [OhMyDebn menu](menus.md) finds your apps again if one of them came with a faulty menu entry. A single one was enough to leave the app list empty.
+- If you removed OhMyDebn with `apt remove`, running the installer again now installs it. Before, it stopped with an error.
+- On Ubuntu, Chromium can be installed from the menu again after you've removed its snap.
 
 ### Updated components
 
-Updating OhMyDebn brings you these new versions automatically.
+Updating OhMyDebn brings you these new versions automatically. The [AI tools](ai.md) are updated if you've installed them.
 
-- [Neovim](text-editor.md#neovim) updated to version 0.13.0, along with its plugins. You can now edit in several places at once: `Q` adds a cursor. Before, `Q` replayed the last recorded macro; use `@@` or `@` and the macro's letter instead.
+- [cliamp](media.md#cliamp) updated to version 3.1.0
+- [Codex](ai.md#codex) updated to version 0.180.0, which closes gaps in the sandbox that limits what its commands can reach. In some sessions, Codex now reviews actions that need approval itself instead of asking you. To be asked, put `approvals_reviewer = "user"` at the top of `~/.codex/config.toml`.
+- [Grok Build](ai.md#grok-build) updated to version 1.0.118
+- [Neovim](text-editor.md#neovim) updated to version 0.13.0, along with its plugins. You can now [edit in several places at once](hotkeys.md#editing-in-several-places-at-once): `Q` adds a cursor. Before, `Q` replayed the last recorded macro. Now use `@` and the macro's letter, then `@@` to play it again.
+- [Oh My Pi](ai.md#oh-my-pi) updated to version 19.8.9
+- [Pi](ai.md#pi) updated to version 1.11.0
 
 ## 4.21.0
 
