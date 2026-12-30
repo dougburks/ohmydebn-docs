@@ -1361,6 +1361,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#editing-in-several-places-at-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing in several places at once
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#while-in-sidebar" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1617,6 +1628,17 @@
     <span class="md-ellipsis">
       
         Navigation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#editing-in-several-places-at-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing in several places at once
       
     </span>
   </a>
@@ -2384,6 +2406,30 @@
 </tr>
 </tbody>
 </table>
+<h3 id="editing-in-several-places-at-once">Editing in several places at once</h3>
+<table>
+<thead>
+<tr>
+<th>Hotkey</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Shift + Q</code></td>
+<td>Add a cursor here, or remove the one that's here</td>
+</tr>
+<tr>
+<td><code>Shift + Q</code> with lines selected</td>
+<td>Add a cursor on each selected line</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>Remove all the extra cursors</td>
+</tr>
+</tbody>
+</table>
+<p>What you type or change then happens at every cursor.</p>
 <h3 id="while-in-sidebar">While in sidebar</h3>
 <table>
 <thead>
@@ -2425,7 +2471,7 @@
 <p>To get started, run <code>ohmydebn-keybindings-edit</code> or choose OhMyDebn Menu &gt; Setup &gt; Keybindings. That creates the file from a commented template, opens it in the editor, and applies it when you close the editor.</p>
 <p>Stock keybindings are addressed by name. Names are the first quoted field in <code>/usr/share/ohmydebn/install/keybinding/keybinding-custom.txt</code>, for example <code>"Browser"</code>, <code>"Neovim"</code> or <code>"X"</code>. The file understands three verbs:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Add a keybinding, or change the stock keybinding of that name (command and/or key).</span>
-keybinding<span class="w"> </span><span class="s2">"Slack"</span><span class="w"> </span><span class="s2">"/usr/share/ohmydebn/bin/ohmydebn-launch-webapp https://slack.com"</span><span class="w"> </span><span class="s2">"['&lt;Super&gt;S']"</span>
+keybinding<span class="w"> </span><span class="s2">"Slack"</span><span class="w"> </span><span class="s2">"/usr/share/ohmydebn/bin/ohmydebn-launch-webapp https://slack.com"</span><span class="w"> </span><span class="s2">"['&lt;Super&gt;M']"</span>
 keybinding<span class="w"> </span><span class="s2">"Neovim"</span><span class="w"> </span><span class="s2">"/usr/share/ohmydebn/bin/ohmydebn-neovim"</span><span class="w"> </span><span class="s2">"['&lt;Super&gt;V']"</span>
 
 <span class="c1"># Remove a stock keybinding's key.</span>
