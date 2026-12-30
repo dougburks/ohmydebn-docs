@@ -131,7 +131,9 @@ T3 Code automatically adapts to our [desktop themes](desktop-themes.md). If you 
 
 If T3 Code shows one of your installed agents as turned off, turn it on in T3 Code's Settings > Providers.
 
-OhMyDebn starts T3 Code with its product usage data and diagnostic traces turned off. To send them, add `export T3CODE_TELEMETRY_ENABLED=true` to `~/.profile` (or to `~/.zshrc` if you've made zsh your login shell with `chsh`), then restart T3 Code. T3 Code reads it from your login shell, which is bash unless you've changed it, even though OhMyDebn's terminals run zsh.
+In OhMyDebn's T3 Code, product usage data and diagnostic traces are turned off. To send them, add `export T3CODE_TELEMETRY_ENABLED=true` to `~/.profile` (or to `~/.zshrc` if you've made zsh your login shell with `chsh`), then restart T3 Code. T3 Code reads it from your login shell, which is bash unless you've changed it, even though OhMyDebn's terminals run zsh.
+
+T3 Code also adds a `t3` command, which runs it from a terminal, and usage data is off there too. But `t3 up`, `t3 service install` and `t3 update` download T3 Code's own copy from its makers. OhMyDebn doesn't update that copy or change its settings, so it can send usage data.
 
 ## Herdr TUI
 
