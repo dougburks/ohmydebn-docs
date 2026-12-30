@@ -14,57 +14,41 @@ What every release's posts have in common:
 - Name features as users see them: menu paths and hotkeys, never script
   names or file paths. Match the release notes' wording and claim nothing
   they don't.
+- Every post says in a sentence what OhMyDebn is, for readers who haven't
+  heard of it, and names Omarchy, which people search for. Give the
+  number of Omarchy themes this release ships (22 in 4.22.0), counted again
+  each time, since Omarchy adds and removes themes: the folders under
+  themes/ in the ohmydebn-themes-omarchy package. Don't say AI is
+  included or built in: the assistants are optional installs. Say nothing
+  that suggests OhMyDebn is a port of Omarchy or an official part of it.
 - Every post links to the release's section of the release notes:
   https://ohmydebn.org/release-notes/#<version without dots>, such as
   #4160 for 4.16.0. A feature with its own page can link there too.
 - Count every post against its limit before calling it done:
-  - X: 280 characters, with each link counted as 23 whatever its length.
   - Bluesky: 300 characters. Count links in full, to be safe.
-  - Mastodon: 500 characters on most servers (links count as 23), but
-    each server sets its own; check the one you post from.
-  - LinkedIn: 3,000 characters.
+  - LinkedIn, X and Mastodon: 3,000 characters, LinkedIn's limit. The
+    maintainer's X account allows long posts (280 characters without
+    that) and so does their Mastodon server (most stop at 500).
   - The alt text: 1,500 characters, Mastodon's limit for a video's
     description (Bluesky allows 2,000).
-- Mastodon ends with hashtags. LinkedIn is the longest: what OhMyDebn is,
-  for readers who haven't heard of it, the release's items as a list, and
-  how to get it.
+- LinkedIn, X and Mastodon share one long post: what OhMyDebn is, for
+  readers who haven't heard of it, the release's items as a list, and how
+  to get it. Mastodon's copy ends with hashtags. The post opens with one
+  sentence that names OhMyDebn and the release's biggest item, since
+  LinkedIn and X cut a post off after a few lines (X at about 280
+  characters). Not a separate catchy line above that: it reads as random
+  before anyone knows what the post is about.
 - The alt text describes what the video shows, in order, for someone who
   can't see it: no marketing, and no claims the video doesn't show.
 -->
 
 Video: `ohmydebn-<version>.mp4` (1920x1080, <length> s, H.264 with a silent audio track, <size> MB). Still: `ohmydebn-<version>-still.jpg`. <Anything about how the clips were recorded that a reader of the video should know, such as made-up passwords or a nested display.>
 
-## X
+## LinkedIn, X and Mastodon
 
-<Headline: the release's biggest gain, in one sentence.>
+OhMyDebn <version> is out today with <the biggest item, and what it does for the reader, in the same sentence>.
 
-<One or two sentences on what else is in it.>
-
-https://ohmydebn.org/release-notes/#<version without dots>
-
-## Bluesky
-
-<Usually the X post, with the extra 20 or so characters spent on one more detail.>
-
-https://ohmydebn.org/release-notes/#<version without dots>
-
-## Mastodon
-
-<Headline.>
-
-<A short paragraph on the biggest item: what it does and where to find it (menu path or hotkey).>
-
-<A sentence or two on the rest: improvements, fixes, updated components.>
-
-https://ohmydebn.org/release-notes/#<version without dots>
-
-#Linux #Debian #Cinnamon <tags for the release's topics>
-
-## LinkedIn
-
-<Headline.>
-
-OhMyDebn <version>, out today, <what it brings, in one sentence>. OhMyDebn is a debonair Linux desktop for power users: the stability of Debian or Ubuntu, the ease of use of the Cinnamon desktop, and the power of AI, containers and virtualization. It installs on <the supported distros, as installation.md lists them>.
+OhMyDebn is a debonair Linux desktop for power users, inspired by Omarchy. It combines the stability of Debian or Ubuntu, the ease of use of the Cinnamon desktop, and the power of AI, containers and virtualization. Your choice of AI assistant is a hotkey away, and <number> Omarchy themes are included by default. It installs on <the supported distros, as installation.md lists them>.
 
 New in this release:
 
@@ -75,6 +59,20 @@ New in this release:
 Already running OhMyDebn? Run ohmydebn-update. New here? Start at https://ohmydebn.org
 
 Release notes: https://ohmydebn.org/release-notes/#<version without dots>
+
+### Hashtags to add at the end on Mastodon
+
+#Linux #Debian #Omarchy #Cinnamon <tags for the release's topics>
+
+## Bluesky
+
+<Headline: the release's biggest gain, in one sentence.>
+
+<A few words on what else is in it, if they fit.>
+
+An Omarchy-inspired desktop for Debian, Ubuntu, Mint and more, with AI a hotkey away and <number> Omarchy themes by default.
+
+https://ohmydebn.org/release-notes/#<version without dots>
 
 ## Video description (alt text, for Mastodon and Bluesky)
 
